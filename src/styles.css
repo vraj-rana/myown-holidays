@@ -1,0 +1,273 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system — "Cabin" : dark luxury aircraft cabin, champagne accents.
+ * All colors are oklch semantic tokens. Never hardcode colors in components.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-cabin: var(--cabin);
+  --color-cabin-glow: var(--cabin-glow);
+  --color-sky: var(--sky);
+}
+
+:root {
+  --radius: 1.25rem;
+
+  /* Inverted Master Theme — Creamy Ivory (#F8F0E5) Background & Deep Navy (#082052) Typography */
+  --background: #F8F0E5;
+  --foreground: #082052;
+  --card: rgba(255, 255, 255, 0.75); /* Translucent white glass card */
+  --card-foreground: #082052;
+
+  --primary: #082052; /* Primary triggers/buttons use the deep navy */
+  --primary-foreground: #F8F0E5; /* Button labels use creamy ivory */
+
+  --secondary: rgba(8, 32, 82, 0.05);
+  --secondary-foreground: #082052;
+  --muted: rgba(8, 32, 82, 0.04);
+  --muted-foreground: rgba(8, 32, 82, 0.6);
+  --accent: #082052;
+  --accent-foreground: #F8F0E5;
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: #F8F0E5;
+  --border: rgba(8, 32, 82, 0.12);
+  --input: rgba(8, 32, 82, 0.08);
+  --ring: rgba(8, 32, 82, 0.25);
+
+  --cabin: #F8F0E5;
+  --cabin-glow: rgba(8, 32, 82, 0.03);
+  --sky: #082052;
+
+  --shadow-lift: 0 30px 80px -40px rgba(8, 32, 82, 0.15);
+  --ease-cinema: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Dark mode tokens — Cozy Obsidian Cabin & Ice Platinum (Landing page cabin) */
+.dark,
+.theme-dark {
+  --background: oklch(0.13 0.002 60); /* Deep Obsidian Black */
+  --foreground: oklch(0.97 0.002 60);
+  --card: oklch(0.16 0.003 60); /* Slate Obsidian Card */
+  --card-foreground: oklch(0.97 0.002 60);
+
+  /* Ice Platinum accent — pure crisp white-silver */
+  --primary: oklch(0.97 0.002 60);
+  --primary-foreground: oklch(0.13 0.002 60);
+
+  --secondary: oklch(0.18 0.003 60);
+  --secondary-foreground: oklch(0.94 0.002 60);
+  --muted: oklch(0.17 0.003 60);
+  --muted-foreground: oklch(0.68 0.002 60);
+  --accent: oklch(0.20 0.003 60);
+  --accent-foreground: oklch(0.97 0.002 60);
+  --destructive: oklch(0.58 0.2 25);
+  --destructive-foreground: oklch(0.97 0.005 85);
+  --border: oklch(0.97 0.002 60 / 8%);
+  --input: oklch(0.97 0.002 60 / 10%);
+  --ring: oklch(0.97 0.002 60 / 30%);
+
+  --cabin: oklch(0.13 0.002 60);
+  --cabin-glow: oklch(0.75 0.002 60);
+  --sky: oklch(0.9 0.03 235);
+
+  --shadow-lift: 0 30px 80px -40px oklch(0 0 0 / 0.80);
+}
+
+.theme-dark {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+}
+
+@utility cabin-wall {
+  background:
+    radial-gradient(
+      ellipse 62% 78% at 50% 50%,
+      var(--cabin-glow) 0%,
+      var(--cabin) 42%,
+      var(--background) 82%
+    );
+}
+
+@utility glass-panel {
+  background: color-mix(in oklab, var(--foreground) 6%, transparent);
+  border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+/* Jesko-style geometric display type: tight, heavy, optically large */
+@utility display-xl {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+@utility display-md {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+@utility eyebrow {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+@utility rise {
+  animation: rise-in 1.2s var(--ease-cinema) both;
+}
+
+@utility hairline {
+  border-top: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility mesh-glow {
+  background: radial-gradient(circle at 10% 20%, oklch(0.55 0.09 235 / 7%) 0%, transparent 40%),
+              radial-gradient(circle at 90% 80%, oklch(0.5 0.022 66 / 7%) 0%, transparent 40%);
+}
+
+@utility glassmorphic {
+  background: color-mix(in oklab, var(--card) 68%, transparent);
+  border: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent);
+  backdrop-filter: blur(12px) saturate(110%);
+}
+
+@utility hover-glow {
+  transition: all 0.5s var(--ease-cinema);
+  &:hover {
+    border-color: color-mix(in oklab, var(--primary) 35%, transparent);
+    box-shadow: 0 10px 30px -10px color-mix(in oklab, var(--primary) 12%, transparent);
+  }
+}
+
+@keyframes cloud-drift-horizontal {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 200% 0%;
+  }
+}
+
+@utility cloud-drift-bg {
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.03) 25%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.03) 75%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: cloud-drift-horizontal 12s linear infinite;
+}
+
+@keyframes shine-continuous {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@utility badge-shine {
+  position: relative;
+  overflow: hidden;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.25) 50%,
+      transparent 70%
+    );
+    background-size: 200% 100%;
+    animation: shine-continuous 3.5s infinite linear;
+    pointer-events: none;
+  }
+}
+
+
+
+

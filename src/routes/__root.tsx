@@ -7,7 +7,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 
@@ -76,8 +76,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "My Own Holidays — Premium Visa & Immigration Consultancy" },
       {
         name: "description",
-        content:
-          "Premium visa solutions for the USA, Canada, United Kingdom, Japan and Europe.",
+        content: "Premium visa solutions for the USA, Canada, United Kingdom, Japan and Europe.",
       },
       { name: "author", content: "My Own Holidays" },
       { property: "og:type", content: "website" },

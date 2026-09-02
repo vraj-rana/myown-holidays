@@ -13,13 +13,15 @@ export function DestinationVerificationGuide({ data }: DestinationVerificationGu
   const activeQA = qa.find((item) => item.id === activeQAId) || qa[0];
 
   return (
-    <section id="interview-guide" data-nav-theme="light" className="relative bg-[#F8F0E5] text-[#082052] px-8 py-20 md:px-12 md:py-24 border-t border-[#082052]/5">
-      
+    <section
+      id="interview-guide"
+      data-nav-theme="light"
+      className="relative bg-[#F8F0E5] text-[#082052] px-8 py-20 md:px-12 md:py-24 border-t border-[#082052]/5"
+    >
       {/* Background Mesh Accent Pop */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_35%,rgba(8,32,82,0.02)_0%,transparent_50%)] pointer-events-none" />
 
       <div className="mx-auto max-w-[1350px] space-y-16 relative z-10">
-        
         {/* Header Block: KNOW YOUR VERIFICATION */}
         <div className="text-left space-y-3 max-w-2xl">
           <h2 className="display-md text-[clamp(2.1rem,4.5vw,3.6rem)] text-[#082052] font-bold leading-tight font-display tracking-tight uppercase">
@@ -32,10 +34,8 @@ export function DestinationVerificationGuide({ data }: DestinationVerificationGu
 
         {/* Two-Column Dialog Layout */}
         <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] items-start text-left">
-          
           {/* Left Side: Consular Counter Interview Station (Dark counter window) */}
           <div className="relative border border-[#082052]/10 bg-[#082052] text-white rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl min-h-[340px] flex flex-col justify-between overflow-hidden">
-            
             {/* Visual Speaker Grill Illustration */}
             <div className="absolute top-6 right-6 flex flex-col items-center gap-1 opacity-25 select-none">
               <Volume2 className="h-4.5 w-4.5 text-white" />
@@ -112,9 +112,7 @@ export function DestinationVerificationGuide({ data }: DestinationVerificationGu
               })}
             </div>
           </div>
-
         </div>
-
       </div>
     </section>
   );

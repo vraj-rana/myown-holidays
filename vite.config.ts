@@ -1,11 +1,11 @@
-import { defineConfig } from "vite";
+import { defineConfig, type UserConfig } from "vite";
 import path from "node:path";
 import tailwindcss from "@tailwindcss/vite";
 import tsConfigPaths from "vite-tsconfig-paths";
 import viteReact from "@vitejs/plugin-react";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 
-export default defineConfig(async ({ command, mode }) => {
+export default defineConfig(async ({ command }): Promise<UserConfig> => {
   const plugins = [
     tailwindcss(),
     tsConfigPaths({ projects: ["./tsconfig.json"] }),
@@ -15,11 +15,11 @@ export default defineConfig(async ({ command, mode }) => {
         behavior: "error",
         client: {
           files: ["**/server/**"],
-          specifiers: ["server-only"]
-        }
-      }
+          specifiers: ["server-only"],
+        },
+      },
     }),
-    viteReact()
+    viteReact(),
   ];
 
   if (command === "build") {
@@ -31,7 +31,7 @@ export default defineConfig(async ({ command, mode }) => {
     css: { transformer: "lightningcss" },
     resolve: {
       alias: {
-        "@": path.resolve(__dirname, "./src")
+        "@": path.resolve(import.meta.dirname, "./src"),
       },
       dedupe: [
         "react",
@@ -39,8 +39,8 @@ export default defineConfig(async ({ command, mode }) => {
         "react/jsx-runtime",
         "react/jsx-dev-runtime",
         "@tanstack/react-query",
-        "@tanstack/query-core"
-      ]
+        "@tanstack/query-core",
+      ],
     },
     optimizeDeps: {
       include: [
@@ -48,13 +48,13 @@ export default defineConfig(async ({ command, mode }) => {
         "react-dom",
         "react-dom/client",
         "react/jsx-runtime",
-        "react/jsx-dev-runtime"
-      ]
+        "react/jsx-dev-runtime",
+      ],
     },
     server: {
       host: "::",
-      port: 8080
+      port: 8080,
     },
-    plugins
+    plugins: plugins as any,
   };
 });

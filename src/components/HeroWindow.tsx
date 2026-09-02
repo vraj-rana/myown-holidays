@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { BadgeCheck } from "lucide-react";
-import { useTheme } from "@/components/theme";
 
 import frameAsset from "@/assets/window-frame.png";
 import cloudSeaAsset from "@/assets/cloud-sea.png";
@@ -40,7 +38,6 @@ const HOLD = 2000;
 const WIPE = 1000;
 
 export function HeroWindow() {
-  const { theme } = useTheme();
   const sectionRef = useRef<HTMLElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLImageElement>(null);
@@ -52,8 +49,6 @@ export function HeroWindow() {
   const cap1Ref = useRef<HTMLDivElement>(null);
   const cap2Ref = useRef<HTMLDivElement>(null);
   const cap3Ref = useRef<HTMLDivElement>(null);
-
-
 
   const [index, setIndex] = useState(0);
   const [wiping, setWiping] = useState(false);
@@ -109,16 +104,28 @@ export function HeroWindow() {
 
       tl.to(contentRef.current, { opacity: 0, y: -40, duration: 0.12 }, 0)
         .to(scrollCloudRef.current, { opacity: 1, duration: 0.16 }, 0.02)
-        .to(scrollCloudRef.current, { xPercent: -15, yPercent: -8, scale: 1.25, duration: 0.82 }, 0.18)
+        .to(
+          scrollCloudRef.current,
+          { xPercent: -15, yPercent: -8, scale: 1.25, duration: 0.82 },
+          0.18,
+        )
         .to(".scene-blur", { opacity: 0, duration: 0.12 }, 0.02)
-        .to(wrapRef.current, { scale: 9.0, rotation: -3, xPercent: -2, yPercent: -1, duration: 0.82 }, 0.18)
+        .to(
+          wrapRef.current,
+          { scale: 9.0, rotation: -3, xPercent: -2, yPercent: -1, duration: 0.82 },
+          0.18,
+        )
         .to(".scene-img", { scale: 0.18, duration: 0.82 }, 0.18)
         .to(frameRef.current, { opacity: 0, filter: "blur(6px)", duration: 0.45 }, 0.45)
         .to(wallRef.current, { opacity: 0, filter: "blur(4px)", duration: 0.45 }, 0.45)
-        .to(fullCloudRef.current, { opacity: 1, scale: 1.35, xPercent: -18, yPercent: -10, duration: 0.45 }, 0.45)
+        .to(
+          fullCloudRef.current,
+          { opacity: 1, scale: 1.35, xPercent: -18, yPercent: -10, duration: 0.45 },
+          0.45,
+        )
         // Instantaneous, rock-solid opacity fade (0 lag, 0 font jitter)
         .to(cap1Ref.current, { opacity: 1, duration: 0.05 }, 0.46)
-        .to(cap1Ref.current, { opacity: 0, duration: 0.05 }, 0.60)
+        .to(cap1Ref.current, { opacity: 0, duration: 0.05 }, 0.6)
         .to(cap2Ref.current, { opacity: 1, duration: 0.05 }, 0.62)
         .to(cap2Ref.current, { opacity: 0, duration: 0.05 }, 0.76)
         .to(cap3Ref.current, { opacity: 1, duration: 0.05 }, 0.78)
@@ -128,7 +135,6 @@ export function HeroWindow() {
 
     return () => ctx.revert();
   }, []);
-
 
   /* Logo travels from the centre of the hero up into the navbar */
   useEffect(() => {
@@ -182,7 +188,7 @@ export function HeroWindow() {
                     <path d="M 0.438 0.202 L 0.573 0.202 C 0.597 0.202, 0.614 0.320, 0.614 0.4915 C 0.614 0.663, 0.597 0.781, 0.573 0.781 L 0.438 0.781 C 0.414 0.781, 0.395 0.663, 0.395 0.4915 C 0.395 0.320, 0.414 0.202, 0.438 0.202 Z" />
                   </clipPath>
                 </defs>
-               </svg>
+              </svg>
 
               {/* Everything below is clipped to the exact window opening */}
               <div
@@ -272,7 +278,9 @@ export function HeroWindow() {
           <div className="pointer-events-auto mx-auto flex w-full max-w-[1350px] px-0 justify-end">
             <div className="rise flex max-w-md flex-col items-end gap-5 text-right">
               <div>
-                <p className="display-md text-[clamp(1.4rem,2.5vw,2.2rem)]">Where do you wanna go?</p>
+                <p className="display-md text-[clamp(1.4rem,2.5vw,2.2rem)]">
+                  Where do you wanna go?
+                </p>
                 <p className="display-md mt-1 h-[1.2em] text-[clamp(1.5rem,2.8vw,2.5rem)] text-primary font-semibold">
                   <span key={ROTATING[rotate]} className="inline-block rise">
                     {ROTATING[rotate]}
@@ -289,8 +297,6 @@ export function HeroWindow() {
             </div>
           </div>
         </div>
-
-
 
         {/* Flying into the clouds */}
         <div
@@ -310,7 +316,8 @@ export function HeroWindow() {
             className="absolute inset-0 flex items-center justify-center px-8 text-center opacity-0 will-change-[opacity]"
           >
             <p className="display-xl max-w-4xl text-[clamp(1.5rem,3.4vw,2.8rem)] font-bold leading-[1.4] text-[#082052] drop-shadow-sm">
-              My Own Holidays is a trusted travel company, helping people explore the world since 2006.
+              My Own Holidays is a trusted travel company, helping people explore the world since
+              2006.
             </p>
           </div>
           <div
@@ -326,7 +333,8 @@ export function HeroWindow() {
             className="absolute inset-0 flex items-center justify-center px-8 text-center opacity-0 will-change-[opacity]"
           >
             <p className="display-xl max-w-4xl text-[clamp(1.5rem,3.4vw,2.8rem)] font-bold leading-[1.4] text-[#082052] drop-shadow-sm">
-              we combine years of experience with passionate expertise to make every journey seamless, memorable, and stress-free.
+              we combine years of experience with passionate expertise to make every journey
+              seamless, memorable, and stress-free.
             </p>
           </div>
         </div>

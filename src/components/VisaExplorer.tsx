@@ -1,7 +1,23 @@
 import { useState, useMemo, useEffect } from "react";
 import { Link } from "@tanstack/react-router";
-import { Search, Compass, Clock, SlidersHorizontal, ArrowUpRight, Globe2, ChevronDown } from "lucide-react";
-import { VISAS, Visa, getIndianVisaDetails, VisaEligibility, getVisaDocumentCategory, getVisaDeliveryTimeCategory, getPassportEligibility } from "@/data/visas";
+import {
+  Search,
+  Compass,
+  Clock,
+  SlidersHorizontal,
+  ArrowUpRight,
+  Globe2,
+  ChevronDown,
+} from "lucide-react";
+import {
+  VISAS,
+  Visa,
+  getIndianVisaDetails,
+  VisaEligibility,
+  getVisaDocumentCategory,
+  getVisaDeliveryTimeCategory,
+  getPassportEligibility,
+} from "@/data/visas";
 
 const VISA_TYPES = ["All", "Schengen", "Sticker", "E-Visa"];
 
@@ -10,7 +26,7 @@ const PASSPORTS = [
   { code: "US", label: "🇺🇸 US Passport" },
   { code: "UK", label: "🇬🇧 UK Passport" },
   { code: "Canada", label: "🇨🇦 Canadian Passport" },
-  { code: "Singapore", label: "🇸🇬 Singaporean Passport" }
+  { code: "Singapore", label: "🇸🇬 Singaporean Passport" },
 ];
 
 // Helper to parse price string to number for sorting
@@ -37,84 +53,84 @@ const parseProcessingTime = (timeStr: string): number => {
 
 const DESTINATION_SLUG_MAP: Record<string, string> = {
   // Batch 1: Sticker Visa
-  "USA": "usa",
+  USA: "usa",
   "United Kingdom": "uk",
-  "Canada": "canada",
-  "Australia": "australia",
-  "China": "china",
-  "Japan": "japan",
-  "Turkey": "turkey",
-  "Brazil": "brazil",
-  "Philippines": "philippines",
-  "Vietnam": "vietnam",
-  "Bangladesh": "bangladesh",
-  "Cyprus": "cyprus",
-  "Ireland": "ireland",
-  "Taiwan": "taiwan",
+  Canada: "canada",
+  Australia: "australia",
+  China: "china",
+  Japan: "japan",
+  Turkey: "turkey",
+  Brazil: "brazil",
+  Philippines: "philippines",
+  Vietnam: "vietnam",
+  Bangladesh: "bangladesh",
+  Cyprus: "cyprus",
+  Ireland: "ireland",
+  Taiwan: "taiwan",
 
   // Batch 2: Schengen
   "Europe (Schengen)": "europe",
-  "Switzerland": "switzerland",
-  "France": "france",
-  "Germany": "germany",
-  "Italy": "italy",
-  "Netherlands": "netherlands",
-  "Portugal": "portugal",
-  "Poland": "poland",
-  "Austria": "austria",
-  "Spain": "spain",
-  "Hungary": "hungary",
-  "Belgium": "belgium",
-  "Bulgaria": "bulgaria",
-  "Croatia": "croatia",
-  "Denmark": "denmark",
-  "Greece": "greece",
-  "Estonia": "estonia",
-  "Finland": "finland",
-  "Latvia": "latvia",
-  "Luxembourg": "luxembourg",
-  "Malta": "malta",
-  "Romania": "romania",
-  "Sweden": "sweden",
-  "Norway": "norway",
-  "Iceland": "iceland",
-  "Liechtenstein": "liechtenstein",
+  Switzerland: "switzerland",
+  France: "france",
+  Germany: "germany",
+  Italy: "italy",
+  Netherlands: "netherlands",
+  Portugal: "portugal",
+  Poland: "poland",
+  Austria: "austria",
+  Spain: "spain",
+  Hungary: "hungary",
+  Belgium: "belgium",
+  Bulgaria: "bulgaria",
+  Croatia: "croatia",
+  Denmark: "denmark",
+  Greece: "greece",
+  Estonia: "estonia",
+  Finland: "finland",
+  Latvia: "latvia",
+  Luxembourg: "luxembourg",
+  Malta: "malta",
+  Romania: "romania",
+  Sweden: "sweden",
+  Norway: "norway",
+  Iceland: "iceland",
+  Liechtenstein: "liechtenstein",
   "Czech Republic": "czech-republic",
-  "Lithuania": "lithuania",
+  Lithuania: "lithuania",
 
   // Batch 3: e-Visa
-  "Dubai": "dubai",
+  Dubai: "dubai",
   "Dubai (UAE)": "dubai",
-  "Singapore": "singapore",
-  "Malaysia": "malaysia",
-  "Thailand": "thailand",
-  "Indonesia": "indonesia",
-  "Azerbaijan": "azerbaijan",
-  "Georgia": "georgia",
-  "Russia": "russia",
+  Singapore: "singapore",
+  Malaysia: "malaysia",
+  Thailand: "thailand",
+  Indonesia: "indonesia",
+  Azerbaijan: "azerbaijan",
+  Georgia: "georgia",
+  Russia: "russia",
   "Sri Lanka": "sri-lanka",
-  "Egypt": "egypt",
-  "Kenya": "kenya",
-  "Oman": "oman",
-  "Kazakhstan": "kazakhstan",
-  "Uzbekistan": "uzbekistan",
-  "Morocco": "morocco",
-  "Cambodia": "cambodia",
-  "Armenia": "armenia",
+  Egypt: "egypt",
+  Kenya: "kenya",
+  Oman: "oman",
+  Kazakhstan: "kazakhstan",
+  Uzbekistan: "uzbekistan",
+  Morocco: "morocco",
+  Cambodia: "cambodia",
+  Armenia: "armenia",
   "Hong Kong": "hong-kong",
-  "Bahrain": "bahrain",
-  "Qatar": "qatar",
-  "Kuwait": "kuwait",
+  Bahrain: "bahrain",
+  Qatar: "qatar",
+  Kuwait: "kuwait",
   "Saudi Arabia": "saudi-arabia",
-  "Jordan": "jordan",
-  "Kyrgyzstan": "kyrgyzstan",
-  "Tajikistan": "tajikistan",
+  Jordan: "jordan",
+  Kyrgyzstan: "kyrgyzstan",
+  Tajikistan: "tajikistan",
 
   // Batch 4: Final 4 Destinations
   "New Zealand": "new-zealand",
   "South Africa": "south-africa",
   "South Korea": "south-korea",
-  "Colombia": "colombia",
+  Colombia: "colombia",
 };
 
 export function VisaExplorer() {
@@ -167,11 +183,12 @@ export function VisaExplorer() {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
+        if (!entry) return;
         const stuck = !entry.isIntersecting && entry.boundingClientRect.top <= 0;
         setIsSticky(stuck);
         window.dispatchEvent(new CustomEvent("search-sticky-change", { detail: stuck }));
       },
-      { threshold: 0 }
+      { threshold: 0 },
     );
 
     observer.observe(sentinel);
@@ -192,7 +209,14 @@ export function VisaExplorer() {
         sortBy: string;
         passport: string;
       }>;
-      const { search: s, visaType: v, document: d, deliveryTime: t, sortBy: sb, passport: p } = customEvent.detail;
+      const {
+        search: s,
+        visaType: v,
+        document: d,
+        deliveryTime: t,
+        sortBy: sb,
+        passport: p,
+      } = customEvent.detail;
       console.log("VisaExplorer heard sync:", customEvent.detail);
       if (s !== undefined) setSearch(s);
       if (v !== undefined) setSelectedVisaType(v);
@@ -210,8 +234,15 @@ export function VisaExplorer() {
     console.log("VisaExplorer updateSearch dispatching:", s);
     window.dispatchEvent(
       new CustomEvent("visa-explorer-sync", {
-        detail: { search: s, visaType: selectedVisaType, document: selectedDoc, deliveryTime: selectedTime, passport, sortBy }
-      })
+        detail: {
+          search: s,
+          visaType: selectedVisaType,
+          document: selectedDoc,
+          deliveryTime: selectedTime,
+          passport,
+          sortBy,
+        },
+      }),
     );
   };
   const updateVisaType = (v: string) => {
@@ -219,8 +250,15 @@ export function VisaExplorer() {
     console.log("VisaExplorer updateVisaType dispatching:", v);
     window.dispatchEvent(
       new CustomEvent("visa-explorer-sync", {
-        detail: { search, visaType: v, document: selectedDoc, deliveryTime: selectedTime, passport, sortBy }
-      })
+        detail: {
+          search,
+          visaType: v,
+          document: selectedDoc,
+          deliveryTime: selectedTime,
+          passport,
+          sortBy,
+        },
+      }),
     );
   };
   const updateDoc = (d: string) => {
@@ -228,8 +266,15 @@ export function VisaExplorer() {
     console.log("VisaExplorer updateDoc dispatching:", d);
     window.dispatchEvent(
       new CustomEvent("visa-explorer-sync", {
-        detail: { search, visaType: selectedVisaType, document: d, deliveryTime: selectedTime, passport, sortBy }
-      })
+        detail: {
+          search,
+          visaType: selectedVisaType,
+          document: d,
+          deliveryTime: selectedTime,
+          passport,
+          sortBy,
+        },
+      }),
     );
   };
   const updateTime = (t: string) => {
@@ -237,8 +282,15 @@ export function VisaExplorer() {
     console.log("VisaExplorer updateTime dispatching:", t);
     window.dispatchEvent(
       new CustomEvent("visa-explorer-sync", {
-        detail: { search, visaType: selectedVisaType, document: selectedDoc, deliveryTime: t, passport, sortBy }
-      })
+        detail: {
+          search,
+          visaType: selectedVisaType,
+          document: selectedDoc,
+          deliveryTime: t,
+          passport,
+          sortBy,
+        },
+      }),
     );
   };
   const updateSortBy = (sb: string) => {
@@ -246,8 +298,15 @@ export function VisaExplorer() {
     console.log("VisaExplorer updateSortBy dispatching:", sb);
     window.dispatchEvent(
       new CustomEvent("visa-explorer-sync", {
-        detail: { search, visaType: selectedVisaType, document: selectedDoc, deliveryTime: selectedTime, passport, sortBy: sb }
-      })
+        detail: {
+          search,
+          visaType: selectedVisaType,
+          document: selectedDoc,
+          deliveryTime: selectedTime,
+          passport,
+          sortBy: sb,
+        },
+      }),
     );
   };
   const updatePassport = (p: string) => {
@@ -255,8 +314,15 @@ export function VisaExplorer() {
     console.log("VisaExplorer updatePassport dispatching:", p);
     window.dispatchEvent(
       new CustomEvent("visa-explorer-sync", {
-        detail: { search, visaType: selectedVisaType, document: selectedDoc, deliveryTime: selectedTime, passport: p, sortBy }
-      })
+        detail: {
+          search,
+          visaType: selectedVisaType,
+          document: selectedDoc,
+          deliveryTime: selectedTime,
+          passport: p,
+          sortBy,
+        },
+      }),
     );
   };
 
@@ -270,7 +336,7 @@ export function VisaExplorer() {
         (v) =>
           v.name.toLowerCase().includes(q) ||
           v.region.toLowerCase().includes(q) ||
-          v.visaType.toLowerCase().includes(q)
+          v.visaType.toLowerCase().includes(q),
       );
     }
 
@@ -281,15 +347,19 @@ export function VisaExplorer() {
 
     // Document filter
     if (selectedDoc !== "Any Documents") {
-      result = result.filter(v => {
-        const docCat = getVisaDocumentCategory(v.name, v.visaType, getPassportEligibility(v.name, passport, v.visaType));
+      result = result.filter((v) => {
+        const docCat = getVisaDocumentCategory(
+          v.name,
+          v.visaType,
+          getPassportEligibility(v.name, passport, v.visaType),
+        );
         return docCat === selectedDoc;
       });
     }
 
     // Delivery Time filter
     if (selectedTime !== "Any Delivery Time") {
-      result = result.filter(v => {
+      result = result.filter((v) => {
         const timeCat = getVisaDeliveryTimeCategory(v.processing);
         return timeCat === selectedTime;
       });
@@ -329,7 +399,7 @@ export function VisaExplorer() {
                   className="w-full bg-transparent py-2 pl-10 pr-4 text-sm outline-none text-[#1E325E] placeholder:text-[#1E325E]/40 font-semibold"
                 />
               </div>
-              <button 
+              <button
                 type="button"
                 className="rounded-xl bg-[#1E325E] px-5 py-2.5 text-[0.62rem] font-bold uppercase tracking-wider text-white hover:opacity-90 transition-all duration-300 shrink-0 cursor-pointer shadow-md"
               >
@@ -361,17 +431,24 @@ export function VisaExplorer() {
                 onChange={(e) => updateSortBy(e.target.value)}
                 className="rounded-2xl border border-transparent bg-[#F8F0E5] px-4 py-3.5 text-sm outline-none cursor-pointer transition-all duration-300 focus:ring-4 focus:ring-white/10 text-[#1E325E] font-semibold shadow-sm"
               >
-                <option value="default" className="bg-[#F8F0E5] text-[#1E325E]">Default Order</option>
-                <option value="price-asc" className="bg-[#F8F0E5] text-[#1E325E]">Price: Low to High</option>
-                <option value="price-desc" className="bg-[#F8F0E5] text-[#1E325E]">Price: High to Low</option>
-                <option value="fastest" className="bg-[#F8F0E5] text-[#1E325E]">Fastest Processing</option>
+                <option value="default" className="bg-[#F8F0E5] text-[#1E325E]">
+                  Default Order
+                </option>
+                <option value="price-asc" className="bg-[#F8F0E5] text-[#1E325E]">
+                  Price: Low to High
+                </option>
+                <option value="price-desc" className="bg-[#F8F0E5] text-[#1E325E]">
+                  Price: High to Low
+                </option>
+                <option value="fastest" className="bg-[#F8F0E5] text-[#1E325E]">
+                  Fastest Processing
+                </option>
               </select>
             </div>
           </div>
 
           {/* Lower row: Custom Dropdown Selectors */}
           <div className="grid gap-4 sm:grid-cols-3 border-t border-white/10 pt-6">
-            
             {/* Visa Type Dropdown */}
             <div className="relative text-left w-full z-30">
               <label className="text-[0.68rem] font-bold uppercase tracking-[0.06em] text-white/50 block mb-1.5 pl-1">
@@ -387,11 +464,16 @@ export function VisaExplorer() {
               </button>
               {activeDropdown === "type" && (
                 <>
-                  <div className="fixed inset-0 z-40 bg-transparent" onClick={() => setActiveDropdown(null)} />
+                  <div
+                    className="fixed inset-0 z-40 bg-transparent"
+                    onClick={() => setActiveDropdown(null)}
+                  />
                   <div className="absolute top-full mt-2 left-0 w-full bg-white rounded-2xl border border-[#082052]/15 shadow-xl p-3 z-50">
                     {["All", "Schengen", "Sticker", "E-Visa"].map((type) => {
                       const isActive = selectedVisaType === type;
-                      const count = VISAS.filter(v => type === "All" || v.visaType === type).length;
+                      const count = VISAS.filter(
+                        (v) => type === "All" || v.visaType === type,
+                      ).length;
                       return (
                         <button
                           key={type}
@@ -404,7 +486,11 @@ export function VisaExplorer() {
                         >
                           <span className="flex items-center gap-2.5">
                             {isActive && <span className="h-3 w-3 rounded-full bg-[#4F46E5]" />}
-                            <span className={isActive ? "text-[#082052] font-extrabold" : "text-[#082052]/80"}>
+                            <span
+                              className={
+                                isActive ? "text-[#082052] font-extrabold" : "text-[#082052]/80"
+                              }
+                            >
                               {type === "All" ? "All Types" : type}
                             </span>
                           </span>
@@ -432,17 +518,28 @@ export function VisaExplorer() {
               </button>
               {activeDropdown === "doc" && (
                 <>
-                  <div className="fixed inset-0 z-40 bg-transparent" onClick={() => setActiveDropdown(null)} />
+                  <div
+                    className="fixed inset-0 z-40 bg-transparent"
+                    onClick={() => setActiveDropdown(null)}
+                  />
                   <div className="absolute top-full mt-2 left-0 w-full bg-white rounded-2xl border border-[#082052]/15 shadow-xl p-3 z-50">
                     {[
                       "Any Documents",
                       "Only Passport",
                       "Passport & Bank Statements",
                       "Passport, Bank Statements & Income Tax Return",
-                      "With US/UK/Schengen visa"
+                      "With US/UK/Schengen visa",
                     ].map((docOpt) => {
                       const isActive = selectedDoc === docOpt;
-                      const count = VISAS.filter(v => docOpt === "Any Documents" || getVisaDocumentCategory(v.name, v.visaType, getPassportEligibility(v.name, passport, v.visaType)) === docOpt).length;
+                      const count = VISAS.filter(
+                        (v) =>
+                          docOpt === "Any Documents" ||
+                          getVisaDocumentCategory(
+                            v.name,
+                            v.visaType,
+                            getPassportEligibility(v.name, passport, v.visaType),
+                          ) === docOpt,
+                      ).length;
                       return (
                         <button
                           key={docOpt}
@@ -455,11 +552,17 @@ export function VisaExplorer() {
                         >
                           <span className="flex items-center gap-2.5">
                             {isActive && <span className="h-3 w-3 rounded-full bg-[#4F46E5]" />}
-                            <span className={isActive ? "text-[#082052] font-extrabold" : "text-[#082052]/85"}>
+                            <span
+                              className={
+                                isActive ? "text-[#082052] font-extrabold" : "text-[#082052]/85"
+                              }
+                            >
                               {docOpt}
                             </span>
                           </span>
-                          <span className="text-[#082052]/40 text-xs font-black font-mono shrink-0 ml-2">• {count}</span>
+                          <span className="text-[#082052]/40 text-xs font-black font-mono shrink-0 ml-2">
+                            • {count}
+                          </span>
                         </button>
                       );
                     })}
@@ -483,7 +586,10 @@ export function VisaExplorer() {
               </button>
               {activeDropdown === "time" && (
                 <>
-                  <div className="fixed inset-0 z-40 bg-transparent" onClick={() => setActiveDropdown(null)} />
+                  <div
+                    className="fixed inset-0 z-40 bg-transparent"
+                    onClick={() => setActiveDropdown(null)}
+                  />
                   <div className="absolute top-full mt-2 left-0 w-full bg-white rounded-2xl border border-[#082052]/15 shadow-xl p-3 z-50">
                     {[
                       "Any Delivery Time",
@@ -491,10 +597,14 @@ export function VisaExplorer() {
                       "Under 24 hours",
                       "5-7 days",
                       "1-2 weeks",
-                      "3-4 weeks"
+                      "3-4 weeks",
                     ].map((timeOpt) => {
                       const isActive = selectedTime === timeOpt;
-                      const count = VISAS.filter(v => timeOpt === "Any Delivery Time" || getVisaDeliveryTimeCategory(v.processing) === timeOpt).length;
+                      const count = VISAS.filter(
+                        (v) =>
+                          timeOpt === "Any Delivery Time" ||
+                          getVisaDeliveryTimeCategory(v.processing) === timeOpt,
+                      ).length;
                       return (
                         <button
                           key={timeOpt}
@@ -507,11 +617,17 @@ export function VisaExplorer() {
                         >
                           <span className="flex items-center gap-2.5">
                             {isActive && <span className="h-3 w-3 rounded-full bg-[#4F46E5]" />}
-                            <span className={isActive ? "text-[#082052] font-extrabold" : "text-[#082052]/85"}>
+                            <span
+                              className={
+                                isActive ? "text-[#082052] font-extrabold" : "text-[#082052]/85"
+                              }
+                            >
                               {timeOpt}
                             </span>
                           </span>
-                          <span className="text-[#082052]/40 text-xs font-black font-mono shrink-0 ml-2">• {count}</span>
+                          <span className="text-[#082052]/40 text-xs font-black font-mono shrink-0 ml-2">
+                            • {count}
+                          </span>
                         </button>
                       );
                     })}
@@ -547,7 +663,8 @@ export function VisaExplorer() {
                   {/* Default metadata */}
                   <div className="absolute inset-x-0 bottom-0 p-6 transition-all duration-500 ease-out group-hover:-translate-y-2 group-hover:opacity-0">
                     <p className="eyebrow text-white/65">
-                      {c.region} • <span className="text-primary-foreground/90 font-bold">{c.visaType}</span>
+                      {c.region} •{" "}
+                      <span className="text-primary-foreground/90 font-bold">{c.visaType}</span>
                     </p>
                     <h3 className="display-md mt-2 text-2xl text-white">{c.name}</h3>
                   </div>
@@ -558,7 +675,7 @@ export function VisaExplorer() {
                       {c.region} • <span className="text-primary font-bold">{c.visaType}</span>
                     </p>
                     <h3 className="display-md text-2xl mt-1">{c.name}</h3>
-                    
+
                     <div className="mt-4 border-t border-border/60 pt-4">
                       <p className="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-foreground/45">
                         Consultation Fee
@@ -573,7 +690,8 @@ export function VisaExplorer() {
 
                     {DESTINATION_SLUG_MAP[c.name] ? (
                       <Link
-                        to={`/visa/${DESTINATION_SLUG_MAP[c.name]}`}
+                        to="/visa/$country"
+                        params={{ country: DESTINATION_SLUG_MAP[c.name]! }}
                         className="mt-6 inline-flex w-full justify-center items-center gap-2 rounded-2xl bg-primary text-primary-foreground px-6 py-3.5 text-[0.68rem] font-bold uppercase tracking-[0.2em] transition-all duration-300 hover:opacity-90 cursor-pointer text-center"
                       >
                         Apply now
@@ -615,7 +733,8 @@ export function VisaExplorer() {
           <Compass className="mx-auto h-12 w-12 text-muted-foreground/40 animate-pulse" />
           <h3 className="display-md mt-4 text-xl">No Destinations Found</h3>
           <p className="text-sm text-muted-foreground mt-2 max-w-sm mx-auto">
-            We couldn't find any visa options matching "{search}". Try searching for another country or clearing your filters.
+            We couldn't find any visa options matching "{search}". Try searching for another country
+            or clearing your filters.
           </p>
           <button
             type="button"
@@ -633,10 +752,15 @@ export function VisaExplorer() {
 
       {/* Slide-over Advisory Modal */}
       {selectedVisaForApply && (
-        <div className="fixed inset-0 z-50 overflow-hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div
+          className="fixed inset-0 z-50 overflow-hidden"
+          aria-labelledby="modal-title"
+          role="dialog"
+          aria-modal="true"
+        >
           {/* Backdrop overlay */}
-          <div 
-            className="fixed inset-0 bg-background/80 backdrop-blur-sm transition-opacity duration-300 cursor-pointer animate-fade-in" 
+          <div
+            className="fixed inset-0 bg-background/80 backdrop-blur-sm transition-opacity duration-300 cursor-pointer animate-fade-in"
             onClick={() => setSelectedVisaForApply(null)}
           />
 
@@ -659,7 +783,12 @@ export function VisaExplorer() {
                   >
                     <span className="sr-only">Close panel</span>
                     <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                        d="M6 18L18 6M6 6l12 12"
+                      />
                     </svg>
                   </button>
                 </div>
@@ -670,12 +799,20 @@ export function VisaExplorer() {
                     {/* Visa Metadata Cards */}
                     <div className="grid grid-cols-2 gap-4">
                       <div className="rounded-xl border border-border p-3.5 bg-background/40">
-                        <p className="text-[0.55rem] font-bold uppercase tracking-wider text-muted-foreground">Price Estimate</p>
-                        <p className="display-md mt-1 text-lg text-primary">{selectedVisaForApply.price}</p>
+                        <p className="text-[0.55rem] font-bold uppercase tracking-wider text-muted-foreground">
+                          Price Estimate
+                        </p>
+                        <p className="display-md mt-1 text-lg text-primary">
+                          {selectedVisaForApply.price}
+                        </p>
                       </div>
                       <div className="rounded-xl border border-border p-3.5 bg-background/40">
-                        <p className="text-[0.55rem] font-bold uppercase tracking-wider text-muted-foreground">Processing Time</p>
-                        <p className="display-md mt-1 text-lg text-foreground">{selectedVisaForApply.processing}</p>
+                        <p className="text-[0.55rem] font-bold uppercase tracking-wider text-muted-foreground">
+                          Processing Time
+                        </p>
+                        <p className="display-md mt-1 text-lg text-foreground">
+                          {selectedVisaForApply.processing}
+                        </p>
                       </div>
                     </div>
 
@@ -686,8 +823,14 @@ export function VisaExplorer() {
                           Required Documents (Indian Citizens)
                         </h4>
                         <ul className="space-y-2.5">
-                          {getIndianVisaDetails(selectedVisaForApply.name, selectedVisaForApply.visaType).reqs.map((req, idx) => (
-                            <li key={idx} className="flex gap-2.5 items-start text-xs text-muted-foreground leading-relaxed">
+                          {getIndianVisaDetails(
+                            selectedVisaForApply.name,
+                            selectedVisaForApply.visaType,
+                          ).reqs.map((req, idx) => (
+                            <li
+                              key={idx}
+                              className="flex gap-2.5 items-start text-xs text-muted-foreground leading-relaxed"
+                            >
                               <span className="mt-0.5 text-primary">✔</span>
                               {req}
                             </li>
@@ -723,7 +866,7 @@ export function VisaExplorer() {
                     )}
 
                     {/* Application Form */}
-                    <form 
+                    <form
                       onSubmit={(e) => {
                         e.preventDefault();
                         setShowSuccess(true);
@@ -734,7 +877,9 @@ export function VisaExplorer() {
                         Get Started with My Own Holidays
                       </h4>
                       <div>
-                        <label className="block text-[0.65rem] font-bold uppercase tracking-wider text-muted-foreground mb-1.5">Full Name</label>
+                        <label className="block text-[0.65rem] font-bold uppercase tracking-wider text-muted-foreground mb-1.5">
+                          Full Name
+                        </label>
                         <input
                           type="text"
                           required
@@ -746,7 +891,9 @@ export function VisaExplorer() {
                       </div>
                       <div className="grid grid-cols-2 gap-4">
                         <div>
-                          <label className="block text-[0.65rem] font-bold uppercase tracking-wider text-muted-foreground mb-1.5">Email</label>
+                          <label className="block text-[0.65rem] font-bold uppercase tracking-wider text-muted-foreground mb-1.5">
+                            Email
+                          </label>
                           <input
                             type="email"
                             required
@@ -757,7 +904,9 @@ export function VisaExplorer() {
                           />
                         </div>
                         <div>
-                          <label className="block text-[0.65rem] font-bold uppercase tracking-wider text-muted-foreground mb-1.5">Phone Number</label>
+                          <label className="block text-[0.65rem] font-bold uppercase tracking-wider text-muted-foreground mb-1.5">
+                            Phone Number
+                          </label>
                           <input
                             type="tel"
                             required
@@ -769,7 +918,9 @@ export function VisaExplorer() {
                         </div>
                       </div>
                       <div>
-                        <label className="block text-[0.65rem] font-bold uppercase tracking-wider text-muted-foreground mb-1.5">Tentative Travel Date</label>
+                        <label className="block text-[0.65rem] font-bold uppercase tracking-wider text-muted-foreground mb-1.5">
+                          Tentative Travel Date
+                        </label>
                         <input
                           type="date"
                           required
@@ -794,7 +945,9 @@ export function VisaExplorer() {
                     </div>
                     <h3 className="display-md text-xl">Enquiry Submitted!</h3>
                     <p className="text-xs text-muted-foreground max-w-sm mx-auto leading-relaxed">
-                      Thank you for submitting your advisory request. A visa manager from <strong>My Own Holidays</strong> will contact you via Phone & Email within 2 hours to coordinate your documentation review.
+                      Thank you for submitting your advisory request. A visa manager from{" "}
+                      <strong>My Own Holidays</strong> will contact you via Phone & Email within 2
+                      hours to coordinate your documentation review.
                     </p>
                     <button
                       type="button"

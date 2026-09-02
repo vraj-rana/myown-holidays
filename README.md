@@ -4,31 +4,31 @@ Build a luxury, modern, cinematic landing page for a premium Visa & Immigration 
 
 Overall Theme
 
- Minimalistic
+Minimalistic
 
- Premium
+Premium
 
- Elegant
+Elegant
 
- Luxury travel
+Luxury travel
 
- Dark cabin aesthetic
+Dark cabin aesthetic
 
- Smooth cinematic animations
+Smooth cinematic animations
 
- Large typography
+Large typography
 
- Plenty of whitespace
+Plenty of whitespace
 
- Apple-inspired UI
+Apple-inspired UI
 
- Glassmorphism used subtly
+Glassmorphism used subtly
 
- Rounded corners
+Rounded corners
 
- No flashy gradients
+No flashy gradients
 
- Professional corporate feel
+Professional corporate feel
 
 Hero Section
 
@@ -124,15 +124,15 @@ Logo on the left.
 
 Menu on the right:
 
- Home
+Home
 
- Countries
+Countries
 
- Services
+Services
 
- About
+About
 
- Contact
+Contact
 
 CTA Button:
 
@@ -172,21 +172,21 @@ No distracting textures.
 
 Motion
 
- Smooth easing
+Smooth easing
 
- GSAP-quality animations
+GSAP-quality animations
 
- Scroll-driven transitions
+Scroll-driven transitions
 
- No abrupt movement
+No abrupt movement
 
- Premium cinematic timing
+Premium cinematic timing
 
- Slow elegant fades
+Slow elegant fades
 
- Smooth scaling
+Smooth scaling
 
- Cloud transitions should feel soft and realistic
+Cloud transitions should feel soft and realistic
 
 Responsive
 
@@ -198,29 +198,29 @@ On mobile, reduce the window size while preserving proportions.
 
 Tech Stack
 
- React
+React
 
- Vite
+Vite
 
- Tailwind CSS
+Tailwind CSS
 
- GSAP + ScrollTrigger
+GSAP + ScrollTrigger
 
- Framer Motion where appropriate
+Framer Motion where appropriate
 
- Fully responsive
+Fully responsive
 
- Clean component structure
+Clean component structure
 
- Optimized for performance
+Optimized for performance
 
 Important Notes
 
- The airplane window is not animated; it acts as a static frame.
+The airplane window is not animated; it acts as a static frame.
 
- Only the video visible through the transparent center changes.
+Only the video visible through the transparent center changes.
 
- The hero section should feel immersive and luxurious, creating the sensation of looking out of an aircraft window while showcasing destinations before transitioning seamlessly into the rest of the website.
+The hero section should feel immersive and luxurious, creating the sensation of looking out of an aircraft window while showcasing destinations before transitioning seamlessly into the rest of the website.
 both window and ending cloud zoomed in picture i have provided
 
 ## Development

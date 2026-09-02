@@ -60,9 +60,9 @@ export interface DestinationData {
   visaType: string;
   price: string;
   lastVerified: string;
-  hasInterview?: boolean;
-  visaOnArrival?: boolean;
-  visaOnArrivalBadge?: string;
+  hasInterview?: boolean | undefined;
+  visaOnArrival?: boolean | undefined;
+  visaOnArrivalBadge?: string | undefined;
   officialSources: OfficialSource[];
   hero: {
     eyebrow: string;

@@ -4,9 +4,7 @@ interface VisaOnArrivalStampProps {
   className?: string;
 }
 
-export const VisaOnArrivalStamp: React.FC<VisaOnArrivalStampProps> = ({
-  className = ""
-}) => {
+export const VisaOnArrivalStamp: React.FC<VisaOnArrivalStampProps> = ({ className = "" }) => {
   return (
     <div
       className={`relative inline-block select-none pointer-events-none drop-shadow-[0_10px_20px_rgba(0,0,0,0.45)] transition-transform duration-300 hover:scale-105 ${className}`}

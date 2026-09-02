@@ -21,7 +21,6 @@
   --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
 
-
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -50,27 +49,27 @@
   --radius: 1.25rem;
 
   /* Inverted Master Theme — Creamy Ivory (#F8F0E5) Background & Deep Navy (#082052) Typography */
-  --background: #F8F0E5;
+  --background: #f8f0e5;
   --foreground: #082052;
   --card: rgba(255, 255, 255, 0.75); /* Translucent white glass card */
   --card-foreground: #082052;
 
   --primary: #082052; /* Primary triggers/buttons use the deep navy */
-  --primary-foreground: #F8F0E5; /* Button labels use creamy ivory */
+  --primary-foreground: #f8f0e5; /* Button labels use creamy ivory */
 
   --secondary: rgba(8, 32, 82, 0.05);
   --secondary-foreground: #082052;
   --muted: rgba(8, 32, 82, 0.04);
   --muted-foreground: rgba(8, 32, 82, 0.6);
   --accent: #082052;
-  --accent-foreground: #F8F0E5;
+  --accent-foreground: #f8f0e5;
   --destructive: oklch(0.55 0.2 25);
-  --destructive-foreground: #F8F0E5;
+  --destructive-foreground: #f8f0e5;
   --border: rgba(8, 32, 82, 0.12);
   --input: rgba(8, 32, 82, 0.08);
   --ring: rgba(8, 32, 82, 0.25);
 
-  --cabin: #F8F0E5;
+  --cabin: #f8f0e5;
   --cabin-glow: rgba(8, 32, 82, 0.03);
   --sky: #082052;
 
@@ -94,7 +93,7 @@
   --secondary-foreground: oklch(0.94 0.002 60);
   --muted: oklch(0.17 0.003 60);
   --muted-foreground: oklch(0.68 0.002 60);
-  --accent: oklch(0.20 0.003 60);
+  --accent: oklch(0.2 0.003 60);
   --accent-foreground: oklch(0.97 0.002 60);
   --destructive: oklch(0.58 0.2 25);
   --destructive-foreground: oklch(0.97 0.005 85);
@@ -106,14 +105,13 @@
   --cabin-glow: oklch(0.75 0.002 60);
   --sky: oklch(0.9 0.03 235);
 
-  --shadow-lift: 0 30px 80px -40px oklch(0 0 0 / 0.80);
+  --shadow-lift: 0 30px 80px -40px oklch(0 0 0 / 0.8);
 }
 
 .theme-dark {
   background-color: var(--background);
   color: var(--foreground);
 }
-
 
 @layer base {
   * {
@@ -140,13 +138,12 @@
 }
 
 @utility cabin-wall {
-  background:
-    radial-gradient(
-      ellipse 62% 78% at 50% 50%,
-      var(--cabin-glow) 0%,
-      var(--cabin) 42%,
-      var(--background) 82%
-    );
+  background: radial-gradient(
+    ellipse 62% 78% at 50% 50%,
+    var(--cabin-glow) 0%,
+    var(--cabin) 42%,
+    var(--background) 82%
+  );
 }
 
 @utility glass-panel {
@@ -198,8 +195,9 @@
 }
 
 @utility mesh-glow {
-  background: radial-gradient(circle at 10% 20%, oklch(0.55 0.09 235 / 7%) 0%, transparent 40%),
-              radial-gradient(circle at 90% 80%, oklch(0.5 0.022 66 / 7%) 0%, transparent 40%);
+  background:
+    radial-gradient(circle at 10% 20%, oklch(0.55 0.09 235 / 7%) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, oklch(0.5 0.022 66 / 7%) 0%, transparent 40%);
 }
 
 @utility glassmorphic {
@@ -251,7 +249,7 @@
   position: relative;
   overflow: hidden;
   &::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     width: 200%;
@@ -267,7 +265,3 @@
     pointer-events: none;
   }
 }
-
-
-
-

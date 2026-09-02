@@ -5,7 +5,7 @@ import { Preloader } from "@/components/Preloader";
 
 import { HeroWindow } from "@/components/HeroWindow";
 import { Countries, Contact } from "@/components/Sections";
-import { Testimonials } from "@/components/visa/Testimonials";
+import { Testimonials } from "@/components/Testimonials";
 
 export const Route = createFileRoute("/")({
   head: () => ({

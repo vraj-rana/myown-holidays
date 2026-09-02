@@ -1,5 +1,15 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, ArrowDown, FileText, Calendar, Clock, MapPin, Check, Shield, Fingerprint, Plane } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowDown,
+  FileText,
+  Calendar,
+  Clock,
+  MapPin,
+  Check,
+  Shield,
+  Fingerprint,
+} from "lucide-react";
 import { DestinationData } from "@/data/destinations/types";
 import { VisaOnArrivalStamp } from "./VisaOnArrivalStamp";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
@@ -42,30 +52,30 @@ export function DestinationHero({ data, onStartClick }: DestinationHeroProps) {
   const activeLocation = images && images.length > 0 ? images[carouselIdx]?.location : data.country;
 
   return (
-    <section data-nav-theme="dark" className="relative min-h-screen lg:h-screen lg:max-h-screen text-white overflow-hidden flex items-center pt-24 lg:pt-20 pb-6 px-6 md:px-12 lg:px-16">
-      
+    <section
+      data-nav-theme="dark"
+      className="relative min-h-screen lg:h-screen lg:max-h-screen text-white overflow-hidden flex items-center pt-24 lg:pt-20 pb-6 px-6 md:px-12 lg:px-16"
+    >
       {/* Background image: Destination landmark skyline */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-1000 scale-[1.02] select-none pointer-events-none z-0"
         style={{
-          backgroundImage: `url(${data.hero.bgImage})`
+          backgroundImage: `url(${data.hero.bgImage})`,
         }}
       />
-      
+
       {/* Cinematic gradient overlay, slightly stronger behind left text for text legibility */}
       <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 to-black/20 z-10" />
       <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60 z-10" />
 
       {/* Grid container with items-stretch to align left and right column baselines */}
       <div className="relative mx-auto max-w-[1350px] w-full grid gap-8 lg:gap-12 lg:grid-cols-[1.25fr_0.75fr] items-center h-full max-h-[calc(100vh-5.5rem)] z-20">
-        
         {/* Left Column: flex column layout to space out the headline and bottom info-box */}
         <div className="flex flex-col justify-between h-full max-h-[600px] py-2 max-w-[880px] w-full text-left">
-          
           {/* Center: Title block vertically centered */}
           <div className="flex-1 flex flex-col justify-center select-none py-6 lg:py-8">
             {/* Main Heading in Raptor Mono font */}
-            <h1 
+            <h1
               style={{ fontFamily: "'Raptor Mono', 'Space Mono', monospace" }}
               className="text-[clamp(2.9rem,6.8vw,4.8rem)] font-bold tracking-tight uppercase drop-shadow-xl leading-[1.18] text-white"
             >
@@ -80,17 +90,20 @@ export function DestinationHero({ data, onStartClick }: DestinationHeroProps) {
           {/* Bottom: Info Box aligned with strict grid columns and matched baselines */}
           <div className="border border-white/10 rounded-[20px] bg-black/8 backdrop-blur-md px-5 py-4.5 sm:px-6 sm:py-5 shadow-2xl relative z-10 w-full overflow-x-auto scrollbar-none">
             <div className="grid grid-cols-4 w-full min-w-[720px] lg:min-w-0 items-start">
-              
               {data.hero.quickInfo.map((info, idx) => {
                 const IconComponent = iconMap[info.icon] || FileText;
                 const isFirst = idx === 0;
                 const isLast = idx === data.hero.quickInfo.length - 1;
-                
+
                 return (
                   <div
                     key={idx}
                     className={`flex items-start gap-3 text-left ${
-                      isFirst ? "pr-3.5 border-r border-white/10" : isLast ? "pl-3.5" : "px-3.5 border-r border-white/10"
+                      isFirst
+                        ? "pr-3.5 border-r border-white/10"
+                        : isLast
+                          ? "pl-3.5"
+                          : "px-3.5 border-r border-white/10"
                     }`}
                   >
                     <div className="w-10 h-10 flex items-center justify-center border border-white/15 rounded-full shrink-0 mt-0.5">
@@ -107,7 +120,6 @@ export function DestinationHero({ data, onStartClick }: DestinationHeroProps) {
                   </div>
                 );
               })}
-
             </div>
           </div>
         </div>
@@ -115,7 +127,6 @@ export function DestinationHero({ data, onStartClick }: DestinationHeroProps) {
         {/* Right Column: Floating Embassy Card */}
         <div className="flex justify-center lg:justify-end">
           <div className="w-full max-w-[400px] border border-white/15 bg-black/8 backdrop-blur-lg rounded-3xl p-5 sm:p-6 space-y-4 sm:space-y-4.5 shadow-2xl relative text-left animate-fade-in flex flex-col justify-between">
-            
             {/* Visa on Arrival Stamp Badge attached to the left edge of the card (as circled by user) */}
             {data.visaOnArrival && (
               <div className="absolute top-10 sm:top-12 -left-12 sm:-left-16 z-30 w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 pointer-events-none drop-shadow-2xl animate-fade-in">
@@ -150,7 +161,7 @@ export function DestinationHero({ data, onStartClick }: DestinationHeroProps) {
                 );
               })}
               <div className="absolute inset-0 bg-black/10" />
-              
+
               {/* Location Badge */}
               <div className="absolute top-3 left-3 bg-black/60 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10 text-[0.7rem] font-bold tracking-wider uppercase text-white flex items-center gap-1.5 transition-all duration-300">
                 <MapPin className="h-3.5 w-3.5 text-blue-300" />
@@ -165,14 +176,19 @@ export function DestinationHero({ data, onStartClick }: DestinationHeroProps) {
                   {data.hero.cardTitle}
                 </h3>
               </div>
-              
+
               <ul className="space-y-2.5 font-sans">
                 {data.hero.checklist.map((item, idx) => (
-                  <li key={idx} className="flex items-center gap-3 text-[13.5px] sm:text-[14.5px] text-white/95 font-semibold leading-tight">
+                  <li
+                    key={idx}
+                    className="flex items-center gap-3 text-[13.5px] sm:text-[14.5px] text-white/95 font-semibold leading-tight"
+                  >
                     <div className="h-5 w-5 rounded-full border border-blue-500/25 bg-blue-500/10 flex items-center justify-center shrink-0">
                       <Check className="h-3 w-3 text-blue-300" strokeWidth={2.75} />
                     </div>
-                    <span className="truncate block" title={item}>{item}</span>
+                    <span className="truncate block" title={item}>
+                      {item}
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -204,10 +220,8 @@ export function DestinationHero({ data, onStartClick }: DestinationHeroProps) {
                 <WhatsAppIcon className="h-4 w-4 text-slate-950 shrink-0" />
               </button>
             </div>
-
           </div>
         </div>
-
       </div>
     </section>
   );

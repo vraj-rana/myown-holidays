@@ -1,6 +1,6 @@
 export function formatVisaLabel(country: string, rawVisaType?: string): string {
   const normCountry = country.trim();
-  
+
   // Special case for Europe / Schengen Hub
   if (normCountry.toLowerCase() === "europe" || normCountry.toLowerCase() === "schengen") {
     return "Schengen Visa";

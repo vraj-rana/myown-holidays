@@ -9,7 +9,7 @@ export function ConsultationWizard() {
     phone: "",
     destination: "United Kingdom",
     timeline: "3months",
-    message: ""
+    message: "",
   });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -166,7 +166,8 @@ export function ConsultationWizard() {
               <div className="flex items-start gap-2.5 text-xs text-muted-foreground bg-muted/40 p-4 rounded-2xl border border-border/40">
                 <ShieldCheck className="h-4.5 w-4.5 text-primary shrink-0 mt-0.5" />
                 <p className="leading-relaxed">
-                  Your details are secured under ISO standards. Information is solely shared with licensed consultants allocated to your case.
+                  Your details are secured under ISO standards. Information is solely shared with
+                  licensed consultants allocated to your case.
                 </p>
               </div>
 
@@ -185,7 +186,9 @@ export function ConsultationWizard() {
               <div>
                 <h4 className="display-md text-2xl">Case Assigned Successfully</h4>
                 <p className="text-sm text-muted-foreground mt-3 leading-relaxed max-w-sm mx-auto">
-                  Thank you, <strong>{form.name}</strong>. A dedicated visa consultant is reviewing your profile and will contact you via email (<strong>{form.email}</strong>) or phone within four hours.
+                  Thank you, <strong>{form.name}</strong>. A dedicated visa consultant is reviewing
+                  your profile and will contact you via email (<strong>{form.email}</strong>) or
+                  phone within four hours.
                 </p>
               </div>
 

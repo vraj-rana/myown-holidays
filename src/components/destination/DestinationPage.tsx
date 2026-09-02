@@ -26,10 +26,7 @@ export function DestinationPage({ data }: DestinationPageProps) {
       <SiteNav />
 
       {/* 1. Cinematic Destination Hero */}
-      <DestinationHero
-        data={data}
-        onStartClick={handleStartJourney}
-      />
+      <DestinationHero data={data} onStartClick={handleStartJourney} />
 
       {/* 2. Process Snapshot Section (4 Cream Cards) */}
       <DestinationSnapshot data={data} />

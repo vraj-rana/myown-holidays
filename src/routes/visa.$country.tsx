@@ -12,10 +12,12 @@ export const Route = createFileRoute("/visa/$country")({
   },
   head: ({ loaderData }) => ({
     meta: [
-      { title: `${loaderData.country} Visa for Indian Citizens — My Own Holidays` },
+      {
+        title: `${loaderData?.country || "Destination"} Visa for Indian Citizens — My Own Holidays`,
+      },
       {
         name: "description",
-        content: `Expert visa advisory and preparation assistance for ${loaderData.country} ${loaderData.visaType}. Guided by My Own Holidays.`,
+        content: `Expert visa advisory and preparation assistance for ${loaderData?.country || "your destination"} ${loaderData?.visaType || "Visa"}. Guided by My Own Holidays.`,
       },
     ],
   }),

@@ -31,10 +31,13 @@ export function Preloader() {
             className="h-auto w-[160px] sm:w-[190px] object-contain brightness-0 invert"
           />
         </div>
-        
+
         {/* Minimal sweep progress bar */}
         <div className="mt-8 h-[2px] w-24 bg-white/10 rounded-full overflow-hidden relative">
-          <div className="absolute inset-y-0 left-0 bg-white rounded-full animate-[loading-bar_1.8s_ease-in-out_infinite]" style={{ width: '40%' }} />
+          <div
+            className="absolute inset-y-0 left-0 bg-white rounded-full animate-[loading-bar_1.8s_ease-in-out_infinite]"
+            style={{ width: "40%" }}
+          />
         </div>
       </div>
 

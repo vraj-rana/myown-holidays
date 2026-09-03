@@ -2,8 +2,6 @@
 @source "../src";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
-
 /*
  * Design system — "Cabin" : dark luxury aircraft cabin, champagne accents.
  * All colors are oklch semantic tokens. Never hardcode colors in components.
@@ -46,9 +44,10 @@
 }
 
 :root {
+  color-scheme: light;
   --radius: 1.25rem;
 
-  /* Inverted Master Theme — Creamy Ivory (#F8F0E5) Background & Deep Navy (#082052) Typography */
+  /* Master Theme — Creamy Ivory (#F8F0E5) Background & Deep Navy (#082052) Typography */
   --background: #f8f0e5;
   --foreground: #082052;
   --card: rgba(255, 255, 255, 0.75); /* Translucent white glass card */
@@ -77,8 +76,7 @@
   --ease-cinema: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Dark mode tokens — Cozy Obsidian Cabin & Ice Platinum (Landing page cabin) */
-.dark,
+/* Airplane Cabin Hero & Preloader Dark Tokens (scoped strictly to .theme-dark) */
 .theme-dark {
   --background: oklch(0.13 0.002 60); /* Deep Obsidian Black */
   --foreground: oklch(0.97 0.002 60);
@@ -119,21 +117,51 @@
   }
 
   html {
+    color-scheme: light;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    scrollbar-color: rgba(8, 32, 82, 0.2) transparent;
   }
 
   body {
+    color-scheme: light;
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     overflow-x: hidden;
   }
 
+  /* Form controls, inputs, selects stay visually consistent with theme */
+  input,
+  select,
+  textarea,
+  button {
+    color-scheme: light;
+  }
+
   ::selection {
     background: var(--primary);
     color: var(--primary-foreground);
+  }
+
+  /* Universal scrollbar styling across Light/Dark OS modes */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(8, 32, 82, 0.2);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(8, 32, 82, 0.35);
   }
 }
 

@@ -2,12 +2,25 @@ import { useEffect, useState } from "react";
 import logoAsset from "@/assets/myown-logo.png";
 
 export function Preloader() {
-  const [gone, setGone] = useState(false);
+  const [gone, setGone] = useState(() => {
+    if (typeof window !== "undefined") {
+      return sessionStorage.getItem("preloader-shown") === "1";
+    }
+    return false;
+  });
   const [fading, setFading] = useState(false);
 
   useEffect(() => {
+    if (typeof window !== "undefined" && sessionStorage.getItem("preloader-shown") === "1") {
+      return;
+    }
     const a = setTimeout(() => setFading(true), 1600);
-    const b = setTimeout(() => setGone(true), 2700);
+    const b = setTimeout(() => {
+      setGone(true);
+      if (typeof window !== "undefined") {
+        sessionStorage.setItem("preloader-shown", "1");
+      }
+    }, 2700);
     return () => {
       clearTimeout(a);
       clearTimeout(b);

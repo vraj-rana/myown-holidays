@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-import frameAsset from "@/assets/window-frame.png";
-import cloudSeaAsset from "@/assets/cloud-sea.png";
+import frameAsset from "@/assets/window-frame.webp";
+import cloudSeaAsset from "@/assets/cloud-sea.webp";
 import sceneUsa from "@/assets/scene-usa.jpg";
 import sceneCanada from "@/assets/scene-canada.jpg";
 import sceneUk from "@/assets/scene-uk.jpg";

@@ -1,5 +1,4 @@
 import { SiteNav } from "@/components/SiteNav";
-import { ConsultationWizard } from "@/components/ConsultationWizard";
 import { DestinationHero } from "./DestinationHero";
 import { DestinationSnapshot } from "./DestinationSnapshot";
 import { DestinationJourneyStack } from "./DestinationJourneyStack";
@@ -48,9 +47,6 @@ export function DestinationPage({ data }: DestinationPageProps) {
 
       {/* Floating WhatsApp Widget (appears only after Hero section) */}
       <WhatsAppFloatingWidget country={data.country} visaType={data.visaType} />
-
-      {/* Consultation Drawer Modal */}
-      <ConsultationWizard />
     </main>
   );
 }

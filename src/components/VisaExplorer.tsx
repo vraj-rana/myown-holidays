@@ -144,13 +144,8 @@ export function VisaExplorer() {
   const [isSticky, setIsSticky] = useState(false);
   const [passport, setPassport] = useState("India");
 
-  // Lead / Application Modal states
+  // Lead / Application Modal state
   const [selectedVisaForApply, setSelectedVisaForApply] = useState<Visa | null>(null);
-  const [showSuccess, setShowSuccess] = useState(false);
-  const [fullName, setFullName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [travelDate, setTravelDate] = useState("");
 
   // Grid limit states to show 5 lines
   const [visibleLimit, setVisibleLimit] = useState(20);
@@ -695,7 +690,7 @@ export function VisaExplorer() {
                     ) : (
                       <button
                         type="button"
-                        onClick={() => openWhatsAppChat(c.name, c.visaType)}
+                        onClick={() => setSelectedVisaForApply(c)}
                         className="mt-3.5 inline-flex w-full justify-center items-center gap-1.5 rounded-xl bg-primary text-primary-foreground px-4 py-2.5 text-[0.65rem] font-bold uppercase tracking-[0.16em] transition-all hover:opacity-90 active:scale-[0.98] cursor-pointer"
                       >
                         Apply now
@@ -744,7 +739,7 @@ export function VisaExplorer() {
                     ) : (
                       <button
                         type="button"
-                        onClick={() => openWhatsAppChat(c.name, c.visaType)}
+                        onClick={() => setSelectedVisaForApply(c)}
                         className="mt-6 inline-flex w-full justify-center items-center gap-2 rounded-2xl bg-primary text-primary-foreground px-6 py-3.5 text-[0.68rem] font-bold uppercase tracking-[0.2em] transition-all duration-300 hover:opacity-90 cursor-pointer"
                       >
                         Apply now
@@ -835,177 +830,87 @@ export function VisaExplorer() {
                 </div>
 
                 {/* Body Content */}
-                {!showSuccess ? (
-                  <div className="py-6 space-y-6">
-                    {/* Visa Metadata Cards */}
-                    <div className="grid grid-cols-2 gap-4">
-                      <div className="rounded-xl border border-border p-3.5 bg-background/40">
-                        <p className="text-[0.55rem] font-bold uppercase tracking-wider text-muted-foreground">
-                          Price Estimate
-                        </p>
-                        <p className="display-md mt-1 text-lg text-primary">
-                          {selectedVisaForApply.price}
-                        </p>
-                      </div>
-                      <div className="rounded-xl border border-border p-3.5 bg-background/40">
-                        <p className="text-[0.55rem] font-bold uppercase tracking-wider text-muted-foreground">
-                          Processing Time
-                        </p>
-                        <p className="display-md mt-1 text-lg text-foreground">
-                          {selectedVisaForApply.processing}
-                        </p>
-                      </div>
+                <div className="py-6 space-y-6">
+                  {/* Visa Metadata Cards */}
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="rounded-xl border border-border p-3.5 bg-background/40">
+                      <p className="text-[0.55rem] font-bold uppercase tracking-wider text-muted-foreground">
+                        Price Estimate
+                      </p>
+                      <p className="display-md mt-1 text-lg text-primary">
+                        {selectedVisaForApply.price}
+                      </p>
                     </div>
+                    <div className="rounded-xl border border-border p-3.5 bg-background/40">
+                      <p className="text-[0.55rem] font-bold uppercase tracking-wider text-muted-foreground">
+                        Processing Time
+                      </p>
+                      <p className="display-md mt-1 text-lg text-foreground">
+                        {selectedVisaForApply.processing}
+                      </p>
+                    </div>
+                  </div>
 
-                    {/* Requirements Checklist */}
-                    {passport === "India" && (
-                      <div>
-                        <h4 className="text-xs font-bold uppercase tracking-wider text-foreground mb-3">
-                          Required Documents (Indian Citizens)
-                        </h4>
-                        <ul className="space-y-2.5">
-                          {getIndianVisaDetails(
-                            selectedVisaForApply.name,
-                            selectedVisaForApply.visaType,
-                          ).reqs.map((req, idx) => (
-                            <li
-                              key={idx}
-                              className="flex gap-2.5 items-start text-xs text-muted-foreground leading-relaxed"
-                            >
-                              <span className="mt-0.5 text-primary">✔</span>
-                              {req}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-
-                    {passport !== "India" && (
-                      <div>
-                        <h4 className="text-xs font-bold uppercase tracking-wider text-foreground mb-3">
-                          Standard Requirements
-                        </h4>
-                        <ul className="space-y-2.5">
-                          <li className="flex gap-2.5 items-start text-xs text-muted-foreground leading-relaxed">
-                            <span className="mt-0.5 text-primary">✔</span>
-                            Valid passport from {passport} (at least 6 months validity remaining)
-                          </li>
-                          <li className="flex gap-2.5 items-start text-xs text-muted-foreground leading-relaxed">
-                            <span className="mt-0.5 text-primary">✔</span>
-                            Confirmed travel tickets (onward/return flights)
-                          </li>
-                          <li className="flex gap-2.5 items-start text-xs text-muted-foreground leading-relaxed">
-                            <span className="mt-0.5 text-primary">✔</span>
-                            Proof of accommodation (hotel booking or invitation letter)
-                          </li>
-                          <li className="flex gap-2.5 items-start text-xs text-muted-foreground leading-relaxed">
-                            <span className="mt-0.5 text-primary">✔</span>
-                            Sufficient funds to support the stay
-                          </li>
-                        </ul>
-                      </div>
-                    )}
-
-                    {/* Application Form */}
-                    <form
-                      onSubmit={(e) => {
-                        e.preventDefault();
-                        setShowSuccess(true);
-                      }}
-                      className="space-y-4 pt-4 border-t border-border"
-                    >
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-foreground mb-2">
-                        Get Started with My Own Holidays
+                  {/* Requirements Checklist */}
+                  {passport === "India" && (
+                    <div>
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-foreground mb-3">
+                        Required Documents (Indian Citizens)
                       </h4>
-                      <div>
-                        <label className="block text-[0.65rem] font-bold uppercase tracking-wider text-muted-foreground mb-1.5">
-                          Full Name
-                        </label>
-                        <input
-                          type="text"
-                          required
-                          value={fullName}
-                          onChange={(e) => setFullName(e.target.value)}
-                          className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary/50 text-foreground"
-                          placeholder="Enter your full name"
-                        />
-                      </div>
-                      <div className="grid grid-cols-2 gap-4">
-                        <div>
-                          <label className="block text-[0.65rem] font-bold uppercase tracking-wider text-muted-foreground mb-1.5">
-                            Email
-                          </label>
-                          <input
-                            type="email"
-                            required
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary/50 text-foreground"
-                            placeholder="name@email.com"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-[0.65rem] font-bold uppercase tracking-wider text-muted-foreground mb-1.5">
-                            Phone Number
-                          </label>
-                          <input
-                            type="tel"
-                            required
-                            value={phone}
-                            onChange={(e) => setPhone(e.target.value)}
-                            className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary/50 text-foreground"
-                            placeholder="+91 XXXXX XXXXX"
-                          />
-                        </div>
-                      </div>
-                      <div>
-                        <label className="block text-[0.65rem] font-bold uppercase tracking-wider text-muted-foreground mb-1.5">
-                          Tentative Travel Date
-                        </label>
-                        <input
-                          type="date"
-                          required
-                          value={travelDate}
-                          onChange={(e) => setTravelDate(e.target.value)}
-                          className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary/50 text-foreground"
-                        />
-                      </div>
-                      <button
-                        type="submit"
-                        className="w-full mt-4 rounded-xl bg-primary py-3.5 text-center text-xs font-bold uppercase tracking-[0.15em] text-primary-foreground hover:opacity-90 transition-all duration-300 cursor-pointer"
-                      >
-                        Submit Visa Query
-                      </button>
-                    </form>
-                  </div>
-                ) : (
-                  /* Success Screen */
-                  <div className="py-16 text-center space-y-4">
-                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400">
-                      <span className="text-2xl font-bold">✔</span>
+                      <ul className="space-y-2.5">
+                        {getIndianVisaDetails(
+                          selectedVisaForApply.name,
+                          selectedVisaForApply.visaType,
+                        ).reqs.map((req, idx) => (
+                          <li
+                            key={idx}
+                            className="flex gap-2.5 items-start text-xs text-muted-foreground leading-relaxed"
+                          >
+                            <span className="mt-0.5 text-primary">✔</span>
+                            {req}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                    <h3 className="display-md text-xl">Enquiry Submitted!</h3>
-                    <p className="text-xs text-muted-foreground max-w-sm mx-auto leading-relaxed">
-                      Thank you for submitting your advisory request. A visa manager from{" "}
-                      <strong>My Own Holidays</strong> will contact you via Phone & Email within 2
-                      hours to coordinate your documentation review.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedVisaForApply(null);
-                        setShowSuccess(false);
-                        setFullName("");
-                        setEmail("");
-                        setPhone("");
-                        setTravelDate("");
-                      }}
-                      className="mt-6 rounded-full border border-border px-6 py-2.5 text-[0.68rem] font-bold uppercase tracking-[0.15em] hover:bg-primary hover:text-primary-foreground transition-all duration-300 cursor-pointer"
-                    >
-                      Close Window
-                    </button>
-                  </div>
-                )}
+                  )}
+
+                  {passport !== "India" && (
+                    <div>
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-foreground mb-3">
+                        Standard Requirements
+                      </h4>
+                      <ul className="space-y-2.5">
+                        <li className="flex gap-2.5 items-start text-xs text-muted-foreground leading-relaxed">
+                          <span className="mt-0.5 text-primary">✔</span>
+                          Valid passport from {passport} (at least 6 months validity remaining)
+                        </li>
+                        <li className="flex gap-2.5 items-start text-xs text-muted-foreground leading-relaxed">
+                          <span className="mt-0.5 text-primary">✔</span>
+                          Confirmed travel tickets (onward/return flights)
+                        </li>
+                        <li className="flex gap-2.5 items-start text-xs text-muted-foreground leading-relaxed">
+                          <span className="mt-0.5 text-primary">✔</span>
+                          Proof of accommodation (hotel booking or invitation letter)
+                        </li>
+                        <li className="flex gap-2.5 items-start text-xs text-muted-foreground leading-relaxed">
+                          <span className="mt-0.5 text-primary">✔</span>
+                          Sufficient funds to support the stay
+                        </li>
+                      </ul>
+                    </div>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      openWhatsAppChat(selectedVisaForApply.name, selectedVisaForApply.visaType);
+                      setSelectedVisaForApply(null);
+                    }}
+                    className="w-full mt-4 rounded-xl bg-primary py-3.5 text-center text-xs font-bold uppercase tracking-[0.15em] text-primary-foreground hover:opacity-90 transition-all duration-300 cursor-pointer"
+                  >
+                    Continue on WhatsApp
+                  </button>
+                </div>
               </div>
             </div>
           </div>

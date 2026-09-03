@@ -51,10 +51,51 @@ export function DestinationHero({ data, onStartClick }: DestinationHeroProps) {
 
   const activeLocation = images && images.length > 0 ? images[carouselIdx]?.location : data.country;
 
+  const renderQuickInfoBox = (extraClass = "") => (
+    <div
+      className={`border border-white/10 rounded-2xl sm:rounded-[20px] bg-black/8 backdrop-blur-md p-3.5 sm:p-5 shadow-2xl relative z-10 w-full ${extraClass}`}
+    >
+      <div className="grid grid-cols-2 sm:grid-cols-4 w-full gap-2.5 sm:gap-0 items-start">
+        {data.hero.quickInfo.map((info, idx) => {
+          const IconComponent = iconMap[info.icon] || FileText;
+          const isLast = idx === data.hero.quickInfo.length - 1;
+
+          return (
+            <div
+              key={idx}
+              className={`flex items-start gap-2 sm:gap-3 text-left min-w-0 ${
+                idx === 0
+                  ? "sm:pr-3.5 sm:border-r sm:border-white/10"
+                  : isLast
+                    ? "sm:pl-3.5"
+                    : "sm:px-3.5 sm:border-r sm:border-white/10"
+              }`}
+            >
+              <div className="w-7 h-7 sm:w-10 sm:h-10 flex items-center justify-center border border-white/15 rounded-full shrink-0 mt-0.5">
+                <IconComponent
+                  className="h-3.5 w-3.5 sm:h-4.5 sm:w-4.5 text-white/75"
+                  strokeWidth={1.25}
+                />
+              </div>
+              <div className="flex flex-col justify-start w-full min-w-0 flex-1">
+                <span className="text-[10px] sm:text-[12px] text-white/45 block font-sans font-normal tracking-normal leading-none h-[16px] sm:h-[18px] flex items-center truncate">
+                  {info.label}
+                </span>
+                <span className="text-[12px] sm:text-[15px] font-bold text-white leading-snug block font-sans break-words line-clamp-2 mt-0.5 sm:mt-1">
+                  {info.value}
+                </span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+
   return (
     <section
       data-nav-theme="dark"
-      className="relative min-h-screen lg:h-screen lg:max-h-screen text-white overflow-hidden flex items-center pt-24 lg:pt-20 pb-6 px-6 md:px-12 lg:px-16"
+      className="relative min-h-screen text-white overflow-hidden flex items-center pt-24 lg:pt-20 pb-10 px-4 sm:px-8 md:px-16"
     >
       {/* Background image: Destination landmark skyline */}
       <div
@@ -69,15 +110,15 @@ export function DestinationHero({ data, onStartClick }: DestinationHeroProps) {
       <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60 z-10" />
 
       {/* Grid container with items-stretch to align left and right column baselines */}
-      <div className="relative mx-auto max-w-[1350px] w-full grid gap-8 lg:gap-12 lg:grid-cols-[1.25fr_0.75fr] items-center h-full max-h-[calc(100vh-5.5rem)] z-20">
-        {/* Left Column: flex column layout to space out the headline and bottom info-box */}
-        <div className="flex flex-col justify-between h-full max-h-[600px] py-2 max-w-[880px] w-full text-left">
+      <div className="relative mx-auto max-w-[1350px] w-full grid gap-6 sm:gap-8 lg:gap-12 lg:grid-cols-[1.25fr_0.75fr] items-center h-full z-20">
+        {/* Left Column: Title on top, Info Box on bottom on desktop; Title only on mobile */}
+        <div className="flex flex-col justify-between h-full py-2 max-w-[880px] w-full text-left order-1">
           {/* Center: Title block vertically centered */}
-          <div className="flex-1 flex flex-col justify-center select-none py-6 lg:py-8">
+          <div className="flex-1 flex flex-col justify-center select-none py-4 sm:py-6 lg:py-8">
             {/* Main Heading in Raptor Mono font */}
             <h1
               style={{ fontFamily: "'Raptor Mono', 'Space Mono', monospace" }}
-              className="text-[clamp(2.9rem,6.8vw,4.8rem)] font-bold tracking-tight uppercase drop-shadow-xl leading-[1.18] text-white"
+              className="text-[clamp(2.2rem,6.8vw,4.8rem)] font-bold tracking-tight uppercase drop-shadow-xl leading-[1.18] text-white"
             >
               {data.hero.titleLines.map((line, idx) => (
                 <span key={idx} className="block">
@@ -87,49 +128,16 @@ export function DestinationHero({ data, onStartClick }: DestinationHeroProps) {
             </h1>
           </div>
 
-          {/* Bottom: Info Box aligned with strict grid columns and matched baselines */}
-          <div className="border border-white/10 rounded-[20px] bg-black/8 backdrop-blur-md px-5 py-4.5 sm:px-6 sm:py-5 shadow-2xl relative z-10 w-full overflow-x-auto scrollbar-none">
-            <div className="grid grid-cols-4 w-full min-w-[720px] lg:min-w-0 items-start">
-              {data.hero.quickInfo.map((info, idx) => {
-                const IconComponent = iconMap[info.icon] || FileText;
-                const isFirst = idx === 0;
-                const isLast = idx === data.hero.quickInfo.length - 1;
-
-                return (
-                  <div
-                    key={idx}
-                    className={`flex items-start gap-3 text-left ${
-                      isFirst
-                        ? "pr-3.5 border-r border-white/10"
-                        : isLast
-                          ? "pl-3.5"
-                          : "px-3.5 border-r border-white/10"
-                    }`}
-                  >
-                    <div className="w-10 h-10 flex items-center justify-center border border-white/15 rounded-full shrink-0 mt-0.5">
-                      <IconComponent className="h-4.5 w-4.5 text-white/75" strokeWidth={1.25} />
-                    </div>
-                    <div className="flex flex-col justify-start w-full">
-                      <span className="text-[12px] text-white/45 block font-sans font-normal tracking-normal leading-none h-[18px] flex items-center">
-                        {info.label}
-                      </span>
-                      <span className="text-[14px] sm:text-[15px] font-bold text-white leading-snug block font-sans break-words line-clamp-2 mt-1">
-                        {info.value}
-                      </span>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+          {/* Desktop Info Box (hidden on mobile so carousel card comes first) */}
+          <div className="hidden lg:block w-full">{renderQuickInfoBox()}</div>
         </div>
 
-        {/* Right Column: Floating Embassy Card */}
-        <div className="flex justify-center lg:justify-end">
-          <div className="w-full max-w-[400px] border border-white/15 bg-black/8 backdrop-blur-lg rounded-3xl p-5 sm:p-6 space-y-4 sm:space-y-4.5 shadow-2xl relative text-left animate-fade-in flex flex-col justify-between">
-            {/* Visa on Arrival Stamp Badge attached to the left edge of the card (as circled by user) */}
+        {/* Right Column: Floating Embassy Card (Order 2 on mobile, so it is ABOVE the info box) */}
+        <div className="w-full flex justify-center lg:justify-end order-2">
+          <div className="w-full max-w-[380px] lg:max-w-[400px] border border-white/15 bg-black/8 backdrop-blur-lg rounded-3xl p-4 sm:p-5 lg:p-6 space-y-3.5 sm:space-y-4 lg:space-y-4.5 shadow-2xl relative text-left animate-fade-in flex flex-col justify-between">
+            {/* Visa on Arrival Stamp Badge attached to the left edge of the card */}
             {data.visaOnArrival && (
-              <div className="absolute top-10 sm:top-12 -left-12 sm:-left-16 z-30 w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 pointer-events-none drop-shadow-2xl animate-fade-in">
+              <div className="absolute top-2 sm:top-12 -left-2 sm:-left-12 z-30 w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32 pointer-events-none drop-shadow-2xl animate-fade-in">
                 <VisaOnArrivalStamp />
               </div>
             )}
@@ -195,14 +203,14 @@ export function DestinationHero({ data, onStartClick }: DestinationHeroProps) {
             </div>
 
             {/* Split Action Buttons Row */}
-            <div className="flex gap-3 w-full pt-1">
+            <div className="flex gap-2 sm:gap-3 w-full pt-1">
               {/* VIEW DETAILS */}
               <button
                 onClick={handleRequirementsClick}
-                className="flex-1 inline-flex justify-center items-center gap-1.5 rounded-xl border border-white/20 hover:bg-white/10 text-white py-3.5 px-3 text-[0.72rem] sm:text-[0.75rem] font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer shadow-md"
+                className="flex-1 inline-flex justify-center items-center gap-1 sm:gap-1.5 rounded-xl border border-white/20 hover:bg-white/10 text-white py-3 sm:py-3.5 px-2 sm:px-3 text-[0.68rem] sm:text-[0.75rem] font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer shadow-md"
               >
                 VIEW DETAILS
-                <ArrowDown className="h-3.5 w-3.5 text-white" strokeWidth={2.5} />
+                <ArrowDown className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-white" strokeWidth={2.5} />
               </button>
 
               {/* START APPLICATION (WHATSAPP) */}
@@ -214,13 +222,18 @@ export function DestinationHero({ data, onStartClick }: DestinationHeroProps) {
                     openWhatsAppChat(data.country, data.visaType);
                   }
                 }}
-                className="flex-1 inline-flex justify-center items-center gap-1.5 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-slate-950 py-3.5 px-3 text-[0.72rem] sm:text-[0.75rem] font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer shadow-lg shadow-[#25D366]/20 hover:shadow-[#25D366]/40 active:scale-[0.98]"
+                className="flex-1 inline-flex justify-center items-center gap-1 sm:gap-1.5 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-slate-950 py-3 sm:py-3.5 px-2 sm:px-3 text-[0.68rem] sm:text-[0.75rem] font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer shadow-lg shadow-[#25D366]/20 hover:shadow-[#25D366]/40 active:scale-[0.98]"
               >
                 <span>START NOW</span>
-                <WhatsAppIcon className="h-4 w-4 text-slate-950 shrink-0" />
+                <WhatsAppIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-slate-950 shrink-0" />
               </button>
             </div>
           </div>
+        </div>
+
+        {/* Mobile Info Box (Order 3: placed under the carousel card on screens < lg) */}
+        <div className="block lg:hidden order-3 w-full max-w-[380px] mx-auto">
+          {renderQuickInfoBox()}
         </div>
       </div>
     </section>

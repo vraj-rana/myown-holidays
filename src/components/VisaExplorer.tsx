@@ -217,7 +217,6 @@ export function VisaExplorer() {
         sortBy: sb,
         passport: p,
       } = customEvent.detail;
-      console.log("VisaExplorer heard sync:", customEvent.detail);
       if (s !== undefined) setSearch(s);
       if (v !== undefined) setSelectedVisaType(v);
       if (d !== undefined) setSelectedDoc(d || "Any Documents");
@@ -231,7 +230,6 @@ export function VisaExplorer() {
 
   const updateSearch = (s: string) => {
     setSearch(s);
-    console.log("VisaExplorer updateSearch dispatching:", s);
     window.dispatchEvent(
       new CustomEvent("visa-explorer-sync", {
         detail: {
@@ -247,7 +245,6 @@ export function VisaExplorer() {
   };
   const updateVisaType = (v: string) => {
     setSelectedVisaType(v);
-    console.log("VisaExplorer updateVisaType dispatching:", v);
     window.dispatchEvent(
       new CustomEvent("visa-explorer-sync", {
         detail: {
@@ -263,7 +260,6 @@ export function VisaExplorer() {
   };
   const updateDoc = (d: string) => {
     setSelectedDoc(d);
-    console.log("VisaExplorer updateDoc dispatching:", d);
     window.dispatchEvent(
       new CustomEvent("visa-explorer-sync", {
         detail: {
@@ -279,7 +275,6 @@ export function VisaExplorer() {
   };
   const updateTime = (t: string) => {
     setSelectedTime(t);
-    console.log("VisaExplorer updateTime dispatching:", t);
     window.dispatchEvent(
       new CustomEvent("visa-explorer-sync", {
         detail: {
@@ -295,7 +290,6 @@ export function VisaExplorer() {
   };
   const updateSortBy = (sb: string) => {
     setSortBy(sb);
-    console.log("VisaExplorer updateSortBy dispatching:", sb);
     window.dispatchEvent(
       new CustomEvent("visa-explorer-sync", {
         detail: {
@@ -311,7 +305,6 @@ export function VisaExplorer() {
   };
   const updatePassport = (p: string) => {
     setPassport(p);
-    console.log("VisaExplorer updatePassport dispatching:", p);
     window.dispatchEvent(
       new CustomEvent("visa-explorer-sync", {
         detail: {
@@ -383,37 +376,37 @@ export function VisaExplorer() {
       <div id="search-sticky-sentinel" className="h-px w-full pointer-events-none" />
 
       {/* Search & Filters Controls: Solid #1E325E background with white text */}
-      <div className="bg-[#1E325E] text-white rounded-3xl p-6 md:p-8 shadow-xl mb-12 border border-[#1E325E]">
-        <div className="flex flex-col gap-6">
+      <div className="bg-[#1E325E] text-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 md:p-6 shadow-lg mb-6 sm:mb-8 border border-[#1E325E]">
+        <div className="flex flex-col gap-3 sm:gap-4">
           {/* Upper row: Search, Passport, and Sort */}
-          <div className="grid gap-4 md:grid-cols-[1fr_auto_auto]">
+          <div className="grid gap-2.5 sm:gap-3 grid-cols-1 sm:grid-cols-2 md:grid-cols-[1fr_auto_auto]">
             {/* Search bar */}
-            <div className="relative flex-1 flex items-center bg-[#F8F0E5] rounded-2xl border border-transparent shadow-sm transition-all duration-300 focus-within:ring-4 focus-within:ring-white/10 overflow-hidden pr-2 py-1.5 pl-1.5">
+            <div className="relative col-span-1 sm:col-span-2 md:col-span-1 flex items-center bg-[#F8F0E5] rounded-xl sm:rounded-2xl border border-transparent shadow-sm transition-all duration-300 focus-within:ring-4 focus-within:ring-white/10 overflow-hidden pr-1.5 py-1 pl-1">
               <div className="relative flex-1 flex items-center">
-                <Search className="absolute left-3.5 h-4 w-4 text-[#1E325E]/60" />
+                <Search className="absolute left-3 h-3.5 w-3.5 text-[#1E325E]/60" />
                 <input
                   type="text"
                   placeholder="Search destinations..."
                   value={search}
                   onChange={(e) => updateSearch(e.target.value)}
-                  className="w-full bg-transparent py-2 pl-10 pr-4 text-sm outline-none text-[#1E325E] placeholder:text-[#1E325E]/40 font-semibold"
+                  className="w-full bg-transparent py-1.5 pl-8 pr-3 text-xs sm:text-sm outline-none text-[#1E325E] placeholder:text-[#1E325E]/40 font-semibold"
                 />
               </div>
               <button
                 type="button"
-                className="rounded-xl bg-[#1E325E] px-5 py-2.5 text-[0.62rem] font-bold uppercase tracking-wider text-white hover:opacity-90 transition-all duration-300 shrink-0 cursor-pointer shadow-md"
+                className="rounded-lg sm:rounded-xl bg-[#1E325E] px-3.5 sm:px-4 py-1.5 sm:py-2 text-[0.62rem] font-bold uppercase tracking-wider text-white hover:opacity-90 transition-all duration-300 shrink-0 cursor-pointer shadow-sm"
               >
                 Search
               </button>
             </div>
 
             {/* Passport Selector */}
-            <div className="flex items-center gap-3 shrink-0">
-              <Globe2 className="h-4 w-4 text-white/60 hidden sm:block" />
+            <div className="flex items-center gap-2 w-full sm:w-auto">
+              <Globe2 className="h-4 w-4 text-white/60 hidden md:block shrink-0" />
               <select
                 value={passport}
                 onChange={(e) => updatePassport(e.target.value)}
-                className="rounded-2xl border border-transparent bg-[#F8F0E5] px-4 py-3.5 text-sm outline-none cursor-pointer transition-all duration-300 focus:ring-4 focus:ring-white/10 text-[#1E325E] font-semibold shadow-sm"
+                className="w-full sm:w-auto rounded-xl sm:rounded-2xl border border-transparent bg-[#F8F0E5] px-3 sm:px-3.5 py-2 sm:py-2.5 text-xs outline-none cursor-pointer transition-all duration-300 focus:ring-4 focus:ring-white/10 text-[#1E325E] font-semibold shadow-sm"
               >
                 {PASSPORTS.map((p) => (
                   <option key={p.code} value={p.code} className="bg-[#F8F0E5] text-[#1E325E]">
@@ -424,12 +417,12 @@ export function VisaExplorer() {
             </div>
 
             {/* Sort selection */}
-            <div className="flex items-center gap-3 shrink-0">
-              <SlidersHorizontal className="h-4 w-4 text-white/60" />
+            <div className="flex items-center gap-2 w-full sm:w-auto">
+              <SlidersHorizontal className="h-4 w-4 text-white/60 hidden md:block shrink-0" />
               <select
                 value={sortBy}
                 onChange={(e) => updateSortBy(e.target.value)}
-                className="rounded-2xl border border-transparent bg-[#F8F0E5] px-4 py-3.5 text-sm outline-none cursor-pointer transition-all duration-300 focus:ring-4 focus:ring-white/10 text-[#1E325E] font-semibold shadow-sm"
+                className="w-full sm:w-auto rounded-xl sm:rounded-2xl border border-transparent bg-[#F8F0E5] px-3 sm:px-3.5 py-2 sm:py-2.5 text-xs outline-none cursor-pointer transition-all duration-300 focus:ring-4 focus:ring-white/10 text-[#1E325E] font-semibold shadow-sm"
               >
                 <option value="default" className="bg-[#F8F0E5] text-[#1E325E]">
                   Default Order
@@ -448,19 +441,19 @@ export function VisaExplorer() {
           </div>
 
           {/* Lower row: Custom Dropdown Selectors */}
-          <div className="grid gap-4 sm:grid-cols-3 border-t border-white/10 pt-6">
+          <div className="grid gap-2.5 sm:gap-3 grid-cols-1 sm:grid-cols-3 border-t border-white/10 pt-3 sm:pt-4">
             {/* Visa Type Dropdown */}
             <div className="relative text-left w-full z-30">
-              <label className="text-[0.68rem] font-bold uppercase tracking-[0.06em] text-white/50 block mb-1.5 pl-1">
+              <label className="text-[0.62rem] font-bold uppercase tracking-[0.06em] text-white/50 block mb-1 pl-1">
                 Visa Type
               </label>
               <button
                 type="button"
                 onClick={() => setActiveDropdown(activeDropdown === "type" ? null : "type")}
-                className="w-full flex items-center justify-between rounded-2xl border border-transparent bg-[#F8F0E5] px-5 py-4 text-[0.95rem] font-bold outline-none cursor-pointer text-[#1E325E] shadow-sm hover:bg-[#F8F0E5]/90 transition-all text-left"
+                className="w-full flex items-center justify-between rounded-xl sm:rounded-2xl border border-transparent bg-[#F8F0E5] px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-bold outline-none cursor-pointer text-[#1E325E] shadow-sm hover:bg-[#F8F0E5]/90 transition-all text-left"
               >
                 <span>{selectedVisaType === "All" ? "All Types" : selectedVisaType}</span>
-                <ChevronDown className="h-4.5 w-4.5 text-[#1E325E]/60" />
+                <ChevronDown className="h-4 w-4 text-[#1E325E]/60" />
               </button>
               {activeDropdown === "type" && (
                 <>
@@ -468,7 +461,7 @@ export function VisaExplorer() {
                     className="fixed inset-0 z-40 bg-transparent"
                     onClick={() => setActiveDropdown(null)}
                   />
-                  <div className="absolute top-full mt-2 left-0 w-full bg-white rounded-2xl border border-[#082052]/15 shadow-xl p-3 z-50">
+                  <div className="absolute top-full mt-2 left-0 w-full bg-white rounded-2xl border border-[#082052]/15 shadow-xl p-3 z-50 max-h-72 overflow-y-auto">
                     {["All", "Schengen", "Sticker", "E-Visa"].map((type) => {
                       const isActive = selectedVisaType === type;
                       const count = VISAS.filter(
@@ -505,16 +498,16 @@ export function VisaExplorer() {
 
             {/* Required Documents Dropdown */}
             <div className="relative text-left w-full z-30">
-              <label className="text-[0.68rem] font-bold uppercase tracking-[0.06em] text-white/50 block mb-1.5 pl-1">
+              <label className="text-[0.62rem] font-bold uppercase tracking-[0.06em] text-white/50 block mb-1 pl-1">
                 Documents Required
               </label>
               <button
                 type="button"
                 onClick={() => setActiveDropdown(activeDropdown === "doc" ? null : "doc")}
-                className="w-full flex items-center justify-between rounded-2xl border border-transparent bg-[#F8F0E5] px-5 py-4 text-[0.95rem] font-bold outline-none cursor-pointer text-[#1E325E] shadow-sm hover:bg-[#F8F0E5]/90 transition-all text-left"
+                className="w-full flex items-center justify-between rounded-xl sm:rounded-2xl border border-transparent bg-[#F8F0E5] px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-bold outline-none cursor-pointer text-[#1E325E] shadow-sm hover:bg-[#F8F0E5]/90 transition-all text-left"
               >
                 <span className="truncate">{selectedDoc}</span>
-                <ChevronDown className="h-4.5 w-4.5 text-[#1E325E]/60" />
+                <ChevronDown className="h-4 w-4 text-[#1E325E]/60" />
               </button>
               {activeDropdown === "doc" && (
                 <>
@@ -522,7 +515,7 @@ export function VisaExplorer() {
                     className="fixed inset-0 z-40 bg-transparent"
                     onClick={() => setActiveDropdown(null)}
                   />
-                  <div className="absolute top-full mt-2 left-0 w-full bg-white rounded-2xl border border-[#082052]/15 shadow-xl p-3 z-50">
+                  <div className="absolute top-full mt-2 left-0 w-full bg-white rounded-2xl border border-[#082052]/15 shadow-xl p-3 z-50 max-h-72 overflow-y-auto">
                     {[
                       "Any Documents",
                       "Only Passport",
@@ -573,16 +566,16 @@ export function VisaExplorer() {
 
             {/* Delivery Time Dropdown */}
             <div className="relative text-left w-full z-30">
-              <label className="text-[0.68rem] font-bold uppercase tracking-[0.06em] text-white/50 block mb-1.5 pl-1">
+              <label className="text-[0.62rem] font-bold uppercase tracking-[0.06em] text-white/50 block mb-1 pl-1">
                 Visa Delivery Time
               </label>
               <button
                 type="button"
                 onClick={() => setActiveDropdown(activeDropdown === "time" ? null : "time")}
-                className="w-full flex items-center justify-between rounded-2xl border border-transparent bg-[#F8F0E5] px-5 py-4 text-[0.95rem] font-bold outline-none cursor-pointer text-[#1E325E] shadow-sm hover:bg-[#F8F0E5]/90 transition-all text-left"
+                className="w-full flex items-center justify-between rounded-xl sm:rounded-2xl border border-transparent bg-[#F8F0E5] px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-bold outline-none cursor-pointer text-[#1E325E] shadow-sm hover:bg-[#F8F0E5]/90 transition-all text-left"
               >
                 <span>{selectedTime}</span>
-                <ChevronDown className="h-4.5 w-4.5 text-[#1E325E]/60" />
+                <ChevronDown className="h-4 w-4 text-[#1E325E]/60" />
               </button>
               {activeDropdown === "time" && (
                 <>
@@ -590,7 +583,7 @@ export function VisaExplorer() {
                     className="fixed inset-0 z-40 bg-transparent"
                     onClick={() => setActiveDropdown(null)}
                   />
-                  <div className="absolute top-full mt-2 left-0 w-full bg-white rounded-2xl border border-[#082052]/15 shadow-xl p-3 z-50">
+                  <div className="absolute top-full mt-2 left-0 w-full bg-white rounded-2xl border border-[#082052]/15 shadow-xl p-3 z-50 max-h-72 overflow-y-auto">
                     {[
                       "Any Delivery Time",
                       "Instant",
@@ -648,20 +641,73 @@ export function VisaExplorer() {
               return (
                 <article
                   key={c.name}
-                  className="group relative isolate overflow-hidden rounded-3xl border border-border bg-background hover-glow transition-all duration-500"
+                  className="group relative isolate overflow-hidden rounded-3xl border border-border bg-card hover-glow transition-all duration-500 flex flex-col justify-between"
                 >
-                  <div className="relative h-[19rem] overflow-hidden">
+                  <div className="relative h-48 md:h-[19rem] overflow-hidden shrink-0">
                     <img
                       src={c.img}
                       alt={`${c.name} visa`}
                       loading="lazy"
                       className="h-full w-full object-cover transition-all duration-[1200ms] ease-out group-hover:scale-110 group-hover:opacity-85"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent transition-opacity duration-700" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent hidden md:block transition-opacity duration-700" />
+                    {/* Mobile category badge overlay on photo */}
+                    <div className="absolute top-3 left-3 md:hidden">
+                      <span className="rounded-full bg-black/60 backdrop-blur-md px-3 py-1 text-[0.6rem] font-bold text-white uppercase tracking-wider">
+                        {c.visaType}
+                      </span>
+                    </div>
                   </div>
 
-                  {/* Default metadata */}
-                  <div className="absolute inset-x-0 bottom-0 p-6 transition-all duration-500 ease-out group-hover:-translate-y-2 group-hover:opacity-0">
+                  {/* Mobile Always-Visible Content (phones & tablets under md) */}
+                  <div className="p-4 sm:p-5 flex flex-col justify-between flex-1 md:hidden bg-background">
+                    <div>
+                      <p className="text-[0.62rem] font-semibold uppercase tracking-wider text-muted-foreground">
+                        {c.region}
+                      </p>
+                      <h3 className="display-md text-xl font-bold mt-0.5 text-foreground">
+                        {c.name}
+                      </h3>
+                      <div className="mt-2.5 flex items-center justify-between border-t border-border/50 pt-2.5">
+                        <div>
+                          <span className="text-[0.55rem] font-bold uppercase tracking-wider text-foreground/45">
+                            Consultation
+                          </span>
+                          <p className="display-md text-base text-primary font-bold">{c.price}</p>
+                        </div>
+                        <p className="inline-flex items-center gap-1 text-[0.65rem] text-muted-foreground font-medium">
+                          <Clock className="h-3 w-3" aria-hidden="true" />
+                          {c.processing}
+                        </p>
+                      </div>
+                    </div>
+
+                    {DESTINATION_SLUG_MAP[c.name] ? (
+                      <Link
+                        to="/visa/$country"
+                        params={{ country: DESTINATION_SLUG_MAP[c.name]! }}
+                        className="mt-3.5 inline-flex w-full justify-center items-center gap-1.5 rounded-xl bg-primary text-primary-foreground px-4 py-2.5 text-[0.65rem] font-bold uppercase tracking-[0.16em] transition-all hover:opacity-90 active:scale-[0.98] text-center"
+                      >
+                        Apply now
+                        <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                      </Link>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedVisaForApply(c);
+                          setShowSuccess(false);
+                        }}
+                        className="mt-3.5 inline-flex w-full justify-center items-center gap-1.5 rounded-xl bg-primary text-primary-foreground px-4 py-2.5 text-[0.65rem] font-bold uppercase tracking-[0.16em] transition-all hover:opacity-90 active:scale-[0.98] cursor-pointer"
+                      >
+                        Apply now
+                        <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                      </button>
+                    )}
+                  </div>
+
+                  {/* Desktop Default metadata (>= md) */}
+                  <div className="hidden md:block absolute inset-x-0 bottom-0 p-6 transition-all duration-500 ease-out group-hover:-translate-y-2 group-hover:opacity-0">
                     <p className="eyebrow text-white/65">
                       {c.region} •{" "}
                       <span className="text-primary-foreground/90 font-bold">{c.visaType}</span>
@@ -669,8 +715,8 @@ export function VisaExplorer() {
                     <h3 className="display-md mt-2 text-2xl text-white">{c.name}</h3>
                   </div>
 
-                  {/* Reveal hover details */}
-                  <div className="absolute inset-0 flex translate-y-4 flex-col justify-end bg-background/92 p-6 opacity-0 backdrop-blur-[4px] transition-all duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100">
+                  {/* Desktop Reveal hover details (>= md) */}
+                  <div className="hidden md:flex absolute inset-0 translate-y-4 flex-col justify-end bg-background/92 p-6 opacity-0 backdrop-blur-[4px] transition-all duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100">
                     <p className="eyebrow text-muted-foreground">
                       {c.region} • <span className="text-primary font-bold">{c.visaType}</span>
                     </p>
@@ -765,8 +811,8 @@ export function VisaExplorer() {
           />
 
           {/* Modal Panel Container */}
-          <div className="fixed inset-y-0 right-0 flex max-w-full pl-10">
-            <div className="w-screen max-w-[460px] transform bg-card border-l border-border shadow-2xl p-6 md:p-8 flex flex-col justify-between transition-transform duration-300 ease-in-out h-full overflow-y-auto">
+          <div className="fixed inset-y-0 right-0 flex max-w-full pl-0 sm:pl-10">
+            <div className="w-screen max-w-full sm:max-w-[460px] transform bg-card border-l border-border shadow-2xl p-5 sm:p-6 md:p-8 flex flex-col justify-between transition-transform duration-300 ease-in-out h-full overflow-y-auto">
               <div>
                 {/* Header */}
                 <div className="flex items-center justify-between pb-6 border-b border-border">

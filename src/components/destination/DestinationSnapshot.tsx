@@ -331,16 +331,16 @@ export function DestinationSnapshot({ data }: DestinationSnapshotProps) {
     <section
       id="destination-snapshot"
       data-nav-theme="dark"
-      className="relative bg-[#082052] text-white px-8 py-20 md:px-12 md:py-28 border-t border-white/5 overflow-hidden"
+      className="relative bg-[#082052] text-white px-4 sm:px-8 md:px-12 py-16 md:py-28 border-t border-white/5 overflow-hidden"
     >
       {/* Background visual detail */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(255,255,255,0.015)_0%,transparent_60%)] pointer-events-none" />
 
-      <div className="mx-auto max-w-[1350px] space-y-12 relative z-10">
+      <div className="mx-auto max-w-[1350px] space-y-8 sm:space-y-12 relative z-10">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 text-left border-b border-white/10 pb-6">
           <div>
-            <h2 className="display-md text-[clamp(2.5rem,5vw,3.6rem)] text-white font-extrabold leading-none font-display tracking-tight uppercase">
+            <h2 className="display-md text-[clamp(1.9rem,5vw,3.6rem)] text-white font-extrabold leading-tight sm:leading-none font-display tracking-tight uppercase">
               {data.snapshot.title}
             </h2>
           </div>
@@ -350,11 +350,11 @@ export function DestinationSnapshot({ data }: DestinationSnapshotProps) {
         </div>
 
         {/* 4-Column Journey Grid (Cream Cards) */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 text-left">
+        <div className="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4 text-left">
           {data.snapshot.cards.map((card, idx) => (
             <div
               key={idx}
-              className="bg-[#F8F0E5] text-[#082052] rounded-[32px] p-6 flex flex-col justify-between h-[470px] border border-[#082052]/5 hover:shadow-xl transition-all duration-300 relative"
+              className="bg-[#F8F0E5] text-[#082052] rounded-2xl sm:rounded-[32px] p-5 sm:p-6 flex flex-col justify-between min-h-[420px] sm:min-h-[470px] border border-[#082052]/5 hover:shadow-xl transition-all duration-300 relative"
             >
               <div className="space-y-4">
                 {/* Header Info */}

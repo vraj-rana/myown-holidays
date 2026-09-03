@@ -18,18 +18,18 @@ export function DestinationFAQ({ faq, country }: DestinationFAQProps) {
     <section
       id="faq"
       data-nav-theme="dark"
-      className="relative bg-[#082052] text-white px-8 py-20 md:px-12 md:py-28 border-t border-white/5"
+      className="relative bg-[#082052] text-white px-4 sm:px-8 md:px-12 py-16 md:py-28 border-t border-white/5"
     >
       {/* Background glow accent */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_70%,rgba(255,255,255,0.015)_0%,transparent_50%)] pointer-events-none" />
 
-      <div className="mx-auto max-w-[850px] space-y-12 text-left relative z-10">
+      <div className="mx-auto max-w-[850px] space-y-8 sm:space-y-12 text-left relative z-10">
         {/* Title */}
         <div className="space-y-3">
-          <h2 className="display-md text-[clamp(1.8rem,4vw,2.8rem)] text-white font-bold leading-tight font-display uppercase tracking-tight">
+          <h2 className="display-md text-[clamp(1.6rem,4vw,2.8rem)] text-white font-bold leading-tight font-display uppercase tracking-tight">
             Frequently Asked Questions
           </h2>
-          <p className="text-base text-white/70 font-sans">
+          <p className="text-sm sm:text-base text-white/70 font-sans">
             Quick verified answers about the {country} visitor visa application process.
           </p>
         </div>
@@ -46,7 +46,7 @@ export function DestinationFAQ({ faq, country }: DestinationFAQProps) {
                 <button
                   type="button"
                   onClick={() => toggleIdx(idx)}
-                  className="w-full flex items-center justify-between p-5 text-left font-bold text-sm sm:text-base cursor-pointer text-[#082052]"
+                  className="w-full flex items-center justify-between p-4 sm:p-5 text-left font-bold text-sm sm:text-base cursor-pointer text-[#082052]"
                 >
                   <span className="pr-4">{item.q}</span>
                   <ChevronDown
@@ -58,10 +58,10 @@ export function DestinationFAQ({ faq, country }: DestinationFAQProps) {
 
                 <div
                   className={`transition-all duration-500 overflow-hidden ${
-                    isOpen ? "max-h-[300px] border-t border-[#082052]/10" : "max-h-0"
+                    isOpen ? "max-h-[800px] border-t border-[#082052]/10" : "max-h-0"
                   }`}
                 >
-                  <p className="p-5 text-sm sm:text-base text-[#082052]/75 leading-relaxed">
+                  <p className="p-4 sm:p-5 text-xs sm:text-base text-[#082052]/75 leading-relaxed">
                     {item.a}
                   </p>
                 </div>

@@ -35,7 +35,7 @@ export function WhatsAppFloatingWidget({ country, visaType }: WhatsAppFloatingWi
   return (
     <aside
       aria-label="WhatsApp Application Assistant"
-      className={`fixed bottom-6 right-6 z-40 transition-all duration-500 ease-out ${
+      className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 transition-all duration-500 ease-out ${
         isVisible
           ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
           : "opacity-0 translate-y-6 scale-90 pointer-events-none"

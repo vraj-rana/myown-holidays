@@ -3,7 +3,10 @@ import { VisaExplorer } from "./VisaExplorer";
 
 export function Countries() {
   return (
-    <section id="countries" className="relative bg-background px-8 pb-20 pt-20 md:px-16">
+    <section
+      id="countries"
+      className="relative bg-background px-4 sm:px-8 md:px-16 pb-16 pt-16 md:pb-20 md:pt-20"
+    >
       <div className="mx-auto max-w-[1350px]">
         <VisaExplorer />
       </div>
@@ -50,22 +53,22 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="relative bg-background px-8 py-24 md:px-16 md:py-32 border-t border-[#082052]/5"
+      className="relative bg-background px-4 sm:px-8 md:px-16 py-16 md:py-32 border-t border-[#082052]/5"
     >
       <div className="mx-auto max-w-[1350px]">
         {/* Header */}
-        <div className="text-left mb-16">
+        <div className="text-left mb-10 sm:mb-16">
           <h2 className="display-md text-[clamp(2.1rem,4.5vw,3.6rem)] text-[#082052] font-bold leading-tight font-display tracking-tight uppercase">
             contact us
           </h2>
         </div>
 
         {/* 3-Column Side-by-Side Grid */}
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:gap-6 lg:gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
           {BRANCHES.map((b) => (
             <div
               key={b.id}
-              className="group p-6 bg-white border border-[#082052]/10 rounded-2xl shadow-sm hover:shadow-md hover:border-[#082052]/20 transition-all duration-300 flex flex-col justify-between"
+              className="group p-5 sm:p-6 bg-white border border-[#082052]/10 rounded-2xl shadow-sm hover:shadow-md hover:border-[#082052]/20 transition-all duration-300 flex flex-col justify-between"
             >
               <div>
                 <h3 className="text-base font-bold text-[#082052] flex items-center gap-2 font-display">
@@ -107,7 +110,7 @@ export function Contact() {
         </div>
 
         {/* Subtle branding footer divider */}
-        <div className="hairline mt-24 flex flex-wrap items-center justify-between gap-4 py-8">
+        <div className="hairline mt-16 sm:mt-24 flex flex-col sm:flex-row items-center justify-between gap-4 py-8 text-center sm:text-left">
           <span className="display-md text-lg text-[#082052]">MyOwn Holidays®</span>
           <span className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-[#082052]/40">
             Visa &amp; immigration worldwide

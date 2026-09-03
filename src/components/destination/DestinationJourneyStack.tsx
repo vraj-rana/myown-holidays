@@ -470,29 +470,38 @@ export function DestinationJourneyStack({ data }: DestinationJourneyStackProps) 
   const steps = data.journey.steps;
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (!containerRef.current) return;
-      const rect = containerRef.current.getBoundingClientRect();
-      const viewHeight = window.innerHeight;
+    let rafId: number | null = null;
 
-      if (rect.top <= 0 && rect.bottom >= viewHeight) {
-        const totalScrollable = rect.height - viewHeight;
-        const currentScrolled = -rect.top;
-        const progress = currentScrolled / totalScrollable;
-        const stepIndex = Math.min(
-          steps.length - 1,
-          Math.max(0, Math.floor(progress * steps.length)),
-        );
-        setActiveStep(stepIndex);
-      } else if (rect.top > 0) {
-        setActiveStep(0);
-      } else if (rect.bottom < viewHeight) {
-        setActiveStep(steps.length - 1);
-      }
+    const handleScroll = () => {
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = null;
+        if (!containerRef.current) return;
+        const rect = containerRef.current.getBoundingClientRect();
+        const viewHeight = window.innerHeight;
+
+        if (rect.top <= 0 && rect.bottom >= viewHeight) {
+          const totalScrollable = rect.height - viewHeight;
+          const currentScrolled = -rect.top;
+          const progress = currentScrolled / totalScrollable;
+          const stepIndex = Math.min(
+            steps.length - 1,
+            Math.max(0, Math.floor(progress * steps.length)),
+          );
+          setActiveStep(stepIndex);
+        } else if (rect.top > 0) {
+          setActiveStep(0);
+        } else if (rect.bottom < viewHeight) {
+          setActiveStep(steps.length - 1);
+        }
+      });
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
   }, [steps.length]);
 
   return (
@@ -502,7 +511,7 @@ export function DestinationJourneyStack({ data }: DestinationJourneyStackProps) 
       data-nav-theme="light"
       className="relative w-full h-auto lg:h-[450vh] bg-background"
     >
-      <style dangerouslySetInnerHTML={{ __html: animationStyles }} />
+      <style>{animationStyles}</style>
 
       {/* Background Mesh Accent Pop */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_50%,rgba(86,5,145,0.035)_0%,transparent_50%)] pointer-events-none" />

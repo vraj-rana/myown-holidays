@@ -24,8 +24,24 @@ export function ConsultationWizard() {
     return () => window.removeEventListener("open-consultation", handleOpen);
   }, []);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen]);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setForm((f) => ({
+      ...f,
+      name: f.name.trim(),
+      email: f.email.trim(),
+      phone: f.phone.trim(),
+      message: f.message.trim(),
+    }));
     setLoading(true);
 
     // Simulate advisory routing
@@ -47,18 +63,25 @@ export function ConsultationWizard() {
       />
 
       {/* Drawer panel */}
-      <div className="theme-dark fixed inset-y-0 right-0 z-50 flex w-full max-w-lg flex-col border-l border-border bg-background shadow-lift transition-transform duration-500 ease-out animate-in slide-in-from-right">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="consultation-heading"
+        className="theme-dark fixed inset-y-0 right-0 z-50 flex w-full max-w-lg flex-col border-l border-border bg-background shadow-lift transition-transform duration-500 ease-out animate-in slide-in-from-right"
+      >
         {/* Header */}
         <div className="flex items-center justify-between border-b border-border/50 px-6 py-6 md:px-8">
           <div>
             <span className="eyebrow">Priority Desk</span>
-            <h3 className="display-md text-2xl mt-1">Request Consultation</h3>
+            <h3 id="consultation-heading" className="display-md text-2xl mt-1">
+              Request Consultation
+            </h3>
           </div>
           <button
             type="button"
             onClick={() => setIsOpen(false)}
-            className="rounded-full border border-border p-2 hover:bg-muted transition-colors duration-300"
-            aria-label="Close panel"
+            className="rounded-full border border-border p-2 hover:bg-muted transition-colors duration-300 cursor-pointer"
+            aria-label="Close consultation panel"
           >
             <X className="h-4 w-4" />
           </button>
@@ -69,12 +92,17 @@ export function ConsultationWizard() {
           {!submitted ? (
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid gap-2">
-                <label className="text-[0.68rem] font-bold uppercase tracking-wider text-foreground/60">
+                <label
+                  htmlFor="consult-name"
+                  className="text-[0.68rem] font-bold uppercase tracking-wider text-foreground/60"
+                >
                   Full Name
                 </label>
                 <input
+                  id="consult-name"
                   type="text"
                   required
+                  maxLength={80}
                   placeholder="e.g. Alexander Mercer"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -84,12 +112,17 @@ export function ConsultationWizard() {
 
               <div className="grid gap-6 sm:grid-cols-2">
                 <div className="grid gap-2">
-                  <label className="text-[0.68rem] font-bold uppercase tracking-wider text-foreground/60">
+                  <label
+                    htmlFor="consult-email"
+                    className="text-[0.68rem] font-bold uppercase tracking-wider text-foreground/60"
+                  >
                     Email Address
                   </label>
                   <input
+                    id="consult-email"
                     type="email"
                     required
+                    maxLength={120}
                     placeholder="name@domain.com"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
@@ -98,12 +131,18 @@ export function ConsultationWizard() {
                 </div>
 
                 <div className="grid gap-2">
-                  <label className="text-[0.68rem] font-bold uppercase tracking-wider text-foreground/60">
+                  <label
+                    htmlFor="consult-phone"
+                    className="text-[0.68rem] font-bold uppercase tracking-wider text-foreground/60"
+                  >
                     Contact Number
                   </label>
                   <input
+                    id="consult-phone"
                     type="tel"
                     required
+                    maxLength={25}
+                    pattern="[0-9+() -]{7,25}"
                     placeholder="+44 (0) 7700 900077"
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
@@ -114,10 +153,14 @@ export function ConsultationWizard() {
 
               <div className="grid gap-6 sm:grid-cols-2">
                 <div className="grid gap-2">
-                  <label className="text-[0.68rem] font-bold uppercase tracking-wider text-foreground/60">
+                  <label
+                    htmlFor="consult-dest"
+                    className="text-[0.68rem] font-bold uppercase tracking-wider text-foreground/60"
+                  >
                     Target Destination
                   </label>
                   <select
+                    id="consult-dest"
                     value={form.destination}
                     onChange={(e) => setForm({ ...form, destination: e.target.value })}
                     className="w-full rounded-xl border border-border bg-background/50 px-4 py-3.5 text-sm outline-none transition-all focus:border-primary/50 cursor-pointer"
@@ -134,10 +177,14 @@ export function ConsultationWizard() {
                 </div>
 
                 <div className="grid gap-2">
-                  <label className="text-[0.68rem] font-bold uppercase tracking-wider text-foreground/60">
+                  <label
+                    htmlFor="consult-timeline"
+                    className="text-[0.68rem] font-bold uppercase tracking-wider text-foreground/60"
+                  >
                     Relocation Timeline
                   </label>
                   <select
+                    id="consult-timeline"
                     value={form.timeline}
                     onChange={(e) => setForm({ ...form, timeline: e.target.value })}
                     className="w-full rounded-xl border border-border bg-background/50 px-4 py-3.5 text-sm outline-none transition-all focus:border-primary/50 cursor-pointer"
@@ -151,11 +198,16 @@ export function ConsultationWizard() {
               </div>
 
               <div className="grid gap-2">
-                <label className="text-[0.68rem] font-bold uppercase tracking-wider text-foreground/60">
+                <label
+                  htmlFor="consult-message"
+                  className="text-[0.68rem] font-bold uppercase tracking-wider text-foreground/60"
+                >
                   Case Details / Message
                 </label>
                 <textarea
+                  id="consult-message"
                   rows={4}
+                  maxLength={1000}
                   placeholder="Share details about your education, current profession, or any visa specific inquiries..."
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}

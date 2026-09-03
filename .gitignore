@@ -14,11 +14,17 @@ dist-ssr
 .vinxi
 .tanstack/**
 .nitro
-*.local
-
-# Wrangler / Cloudflare
-.wrangler/
+# Environment variables & secrets
+.env
+.env.*
+*.env
+.env.local
+.env.*.local
+!.env.example
 .dev.vars
+
+# Cloudflare Wrangler
+.wrangler/
 
 # Editor directories and files
 .vscode/*

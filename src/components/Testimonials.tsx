@@ -80,19 +80,19 @@ const row2: TestimonialItem[] = [
 
 function TestimonialCard({ quote, name, subtitle, initials, colorClass }: TestimonialItem) {
   return (
-    <div className="w-[300px] sm:w-[360px] md:w-[410px] h-[210px] sm:h-[220px] md:h-[235px] flex flex-col justify-between p-6 sm:p-7 md:p-8 bg-white border border-[#1E325E]/10 rounded-2xl sm:rounded-3xl shadow-sm shadow-[#1E325E]/5 hover:shadow-md hover:shadow-[#1E325E]/10 hover:scale-[1.01] transition-all duration-300 shrink-0">
+    <div className="w-[270px] sm:w-[350px] md:w-[410px] min-h-[200px] sm:h-[220px] md:h-[235px] flex flex-col justify-between p-5 sm:p-7 md:p-8 bg-white border border-[#1E325E]/10 rounded-2xl sm:rounded-3xl shadow-sm shadow-[#1E325E]/5 hover:shadow-md hover:shadow-[#1E325E]/10 hover:scale-[1.01] transition-all duration-300 shrink-0">
       <div>
         <Quote
-          className="h-6 w-6 text-[#1E325E]/25 rotate-180 mb-3 sm:mb-4 shrink-0"
+          className="h-5 w-5 sm:h-6 sm:w-6 text-[#1E325E]/25 rotate-180 mb-2.5 sm:mb-4 shrink-0"
           strokeWidth={2.5}
         />
         <p className="text-xs sm:text-[0.9rem] font-medium text-[#1E325E] leading-relaxed font-sans line-clamp-4">
           "{quote}"
         </p>
       </div>
-      <div className="flex items-center gap-3 border-t border-[#1E325E]/10 pt-4 mt-auto">
+      <div className="flex items-center gap-3 border-t border-[#1E325E]/10 pt-3.5 sm:pt-4 mt-auto">
         <div
-          className={`h-9 w-9 rounded-full flex items-center justify-center text-xs font-black tracking-wider shrink-0 ${colorClass}`}
+          className={`h-8 w-8 sm:h-9 sm:w-9 rounded-full flex items-center justify-center text-xs font-black tracking-wider shrink-0 ${colorClass}`}
         >
           {initials}
         </div>
@@ -100,7 +100,7 @@ function TestimonialCard({ quote, name, subtitle, initials, colorClass }: Testim
           <p className="text-xs sm:text-[0.9rem] font-bold text-[#1E325E] truncate font-sans">
             {name}
           </p>
-          <p className="text-[0.68rem] sm:text-xs font-bold text-[#1E325E]/60 truncate font-sans mt-0.5">
+          <p className="text-[0.65rem] sm:text-xs font-bold text-[#1E325E]/60 truncate font-sans mt-0.5">
             {subtitle}
           </p>
         </div>
@@ -114,7 +114,7 @@ export function Testimonials() {
     <section
       id="testimonials"
       data-nav-theme="dark"
-      className="relative w-full min-h-screen bg-[#1E325E] text-white overflow-hidden border-t border-b border-[#082052]/10 px-8 md:px-16 flex flex-col justify-center py-20 md:py-32"
+      className="relative w-full min-h-screen bg-[#1E325E] text-white overflow-hidden border-t border-b border-[#082052]/10 px-0 flex flex-col justify-center py-16 md:py-28"
     >
       <style>{`
         @keyframes marquee-left {
@@ -155,47 +155,45 @@ export function Testimonials() {
         }
       `}</style>
 
-      <div className="relative max-w-[1350px] mx-auto overflow-hidden">
-        {/* Background Mesh Accent Pop */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_65%,rgba(8,32,82,0.015)_0%,transparent_50%)] pointer-events-none" />
+      {/* Background Mesh Accent Pop */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_65%,rgba(8,32,82,0.015)_0%,transparent_50%)] pointer-events-none" />
 
-        <div className="relative z-10 space-y-16">
-          {/* Section Header */}
-          <div className="text-left space-y-3 max-w-2xl px-8 md:px-12">
-            <h2 className="display-md text-[clamp(2.1rem,4.5vw,3.6rem)] text-white font-bold leading-tight font-display tracking-tight uppercase">
-              what our clients say
-            </h2>
+      {/* Section Header */}
+      <div className="relative z-10 w-full max-w-[1350px] mx-auto px-4 sm:px-8 md:px-16 mb-8 sm:mb-12">
+        <div className="text-left space-y-3 max-w-2xl">
+          <h2 className="display-md text-[clamp(1.8rem,4.5vw,3.6rem)] text-white font-bold leading-tight font-display tracking-tight uppercase">
+            what our clients say
+          </h2>
+        </div>
+      </div>
+
+      {/* Dual-Row Testimonial Carousel - 100% Edge-to-Edge */}
+      <div className="relative w-full overflow-hidden space-y-6 sm:space-y-8 marquee-container z-10">
+        {/* Top Row: Right to Left */}
+        <div className="relative overflow-hidden w-full py-2">
+          <div className="flex w-max gap-4 sm:gap-6 marquee-track animate-marquee-left hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]">
+            {/* Original Set */}
+            {row1.map((item, idx) => (
+              <TestimonialCard key={`r1-orig-${idx}`} {...item} />
+            ))}
+            {/* Duplicated Set for Infinite Loop */}
+            {row1.map((item, idx) => (
+              <TestimonialCard key={`r1-dup-${idx}`} {...item} />
+            ))}
           </div>
+        </div>
 
-          {/* Dual-Row Testimonial Carousel */}
-          <div className="relative w-full space-y-6 sm:space-y-8 marquee-container">
-            {/* Top Row: Right to Left */}
-            <div className="relative overflow-hidden w-full py-2">
-              <div className="flex w-max gap-6 marquee-track animate-marquee-left hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]">
-                {/* Original Set */}
-                {row1.map((item, idx) => (
-                  <TestimonialCard key={`r1-orig-${idx}`} {...item} />
-                ))}
-                {/* Duplicated Set for Infinite Loop */}
-                {row1.map((item, idx) => (
-                  <TestimonialCard key={`r1-dup-${idx}`} {...item} />
-                ))}
-              </div>
-            </div>
-
-            {/* Bottom Row: Left to Right */}
-            <div className="relative overflow-hidden w-full py-2">
-              <div className="flex w-max gap-6 marquee-track animate-marquee-right hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]">
-                {/* Original Set */}
-                {row2.map((item, idx) => (
-                  <TestimonialCard key={`r2-orig-${idx}`} {...item} />
-                ))}
-                {/* Duplicated Set for Infinite Loop */}
-                {row2.map((item, idx) => (
-                  <TestimonialCard key={`r2-dup-${idx}`} {...item} />
-                ))}
-              </div>
-            </div>
+        {/* Bottom Row: Left to Right */}
+        <div className="relative overflow-hidden w-full py-2">
+          <div className="flex w-max gap-4 sm:gap-6 marquee-track animate-marquee-right hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]">
+            {/* Original Set */}
+            {row2.map((item, idx) => (
+              <TestimonialCard key={`r2-orig-${idx}`} {...item} />
+            ))}
+            {/* Duplicated Set for Infinite Loop */}
+            {row2.map((item, idx) => (
+              <TestimonialCard key={`r2-dup-${idx}`} {...item} />
+            ))}
           </div>
         </div>
       </div>

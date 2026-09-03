@@ -1,14 +1,12 @@
 import { defineConfig, type UserConfig } from "vite";
 import path from "node:path";
 import tailwindcss from "@tailwindcss/vite";
-import tsConfigPaths from "vite-tsconfig-paths";
 import viteReact from "@vitejs/plugin-react";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 
 export default defineConfig(async ({ command }): Promise<UserConfig> => {
   const plugins = [
     tailwindcss(),
-    tsConfigPaths({ projects: ["./tsconfig.json"] }),
     tanstackStart({
       server: { entry: "server" },
       importProtection: {
@@ -30,6 +28,7 @@ export default defineConfig(async ({ command }): Promise<UserConfig> => {
   return {
     css: { transformer: "lightningcss" },
     resolve: {
+      tsconfigPaths: true,
       alias: {
         "@": path.resolve(import.meta.dirname, "./src"),
       },

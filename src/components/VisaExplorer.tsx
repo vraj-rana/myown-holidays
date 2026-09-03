@@ -18,6 +18,7 @@ import {
   getVisaDeliveryTimeCategory,
   getPassportEligibility,
 } from "@/data/visas";
+import { openWhatsAppChat } from "@/utils/whatsapp";
 
 const VISA_TYPES = ["All", "Schengen", "Sticker", "E-Visa"];
 
@@ -694,10 +695,7 @@ export function VisaExplorer() {
                     ) : (
                       <button
                         type="button"
-                        onClick={() => {
-                          setSelectedVisaForApply(c);
-                          setShowSuccess(false);
-                        }}
+                        onClick={() => openWhatsAppChat(c.name, c.visaType)}
                         className="mt-3.5 inline-flex w-full justify-center items-center gap-1.5 rounded-xl bg-primary text-primary-foreground px-4 py-2.5 text-[0.65rem] font-bold uppercase tracking-[0.16em] transition-all hover:opacity-90 active:scale-[0.98] cursor-pointer"
                       >
                         Apply now
@@ -746,10 +744,7 @@ export function VisaExplorer() {
                     ) : (
                       <button
                         type="button"
-                        onClick={() => {
-                          setSelectedVisaForApply(c);
-                          setShowSuccess(false);
-                        }}
+                        onClick={() => openWhatsAppChat(c.name, c.visaType)}
                         className="mt-6 inline-flex w-full justify-center items-center gap-2 rounded-2xl bg-primary text-primary-foreground px-6 py-3.5 text-[0.68rem] font-bold uppercase tracking-[0.2em] transition-all duration-300 hover:opacity-90 cursor-pointer"
                       >
                         Apply now

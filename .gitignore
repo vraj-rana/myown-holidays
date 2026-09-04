@@ -23,8 +23,9 @@ dist-ssr
 !.env.example
 .dev.vars
 
-# Cloudflare Wrangler
+# Cloudflare Wrangler & Vercel
 .wrangler/
+.vercel/
 
 # Editor directories and files
 .vscode/*

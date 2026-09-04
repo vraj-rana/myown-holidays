@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import {
   Search,
   Compass,
@@ -135,6 +135,7 @@ const DESTINATION_SLUG_MAP: Record<string, string> = {
 };
 
 export function VisaExplorer() {
+  const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const [selectedVisaType, setSelectedVisaType] = useState("All");
   const [selectedDoc, setSelectedDoc] = useState("Any Documents");
@@ -149,6 +150,18 @@ export function VisaExplorer() {
 
   // Grid limit states to show 5 lines
   const [visibleLimit, setVisibleLimit] = useState(20);
+
+  const handleCardClick = (visa: Visa) => {
+    const slug = DESTINATION_SLUG_MAP[visa.name];
+    if (slug) {
+      navigate({
+        to: "/visa/$country",
+        params: { country: slug },
+      });
+    } else {
+      setSelectedVisaForApply(visa);
+    }
+  };
 
   useEffect(() => {
     const handleResize = () => {
@@ -637,7 +650,8 @@ export function VisaExplorer() {
               return (
                 <article
                   key={c.name}
-                  className="group relative isolate overflow-hidden rounded-3xl border border-border bg-card hover-glow transition-all duration-500 flex flex-col justify-between"
+                  onClick={() => handleCardClick(c)}
+                  className="group relative isolate overflow-hidden rounded-3xl border border-border bg-card hover-glow transition-all duration-500 flex flex-col justify-between cursor-pointer active:scale-[0.99]"
                 >
                   <div className="relative h-48 md:h-[19rem] overflow-hidden shrink-0">
                     <img
@@ -682,6 +696,7 @@ export function VisaExplorer() {
                       <Link
                         to="/visa/$country"
                         params={{ country: DESTINATION_SLUG_MAP[c.name]! }}
+                        onClick={(e) => e.stopPropagation()}
                         className="mt-3.5 inline-flex w-full justify-center items-center gap-1.5 rounded-xl bg-primary text-primary-foreground px-4 py-2.5 text-[0.65rem] font-bold uppercase tracking-[0.16em] transition-all hover:opacity-90 active:scale-[0.98] text-center"
                       >
                         Apply now
@@ -690,7 +705,10 @@ export function VisaExplorer() {
                     ) : (
                       <button
                         type="button"
-                        onClick={() => setSelectedVisaForApply(c)}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedVisaForApply(c);
+                        }}
                         className="mt-3.5 inline-flex w-full justify-center items-center gap-1.5 rounded-xl bg-primary text-primary-foreground px-4 py-2.5 text-[0.65rem] font-bold uppercase tracking-[0.16em] transition-all hover:opacity-90 active:scale-[0.98] cursor-pointer"
                       >
                         Apply now
@@ -731,6 +749,7 @@ export function VisaExplorer() {
                       <Link
                         to="/visa/$country"
                         params={{ country: DESTINATION_SLUG_MAP[c.name]! }}
+                        onClick={(e) => e.stopPropagation()}
                         className="mt-6 inline-flex w-full justify-center items-center gap-2 rounded-2xl bg-primary text-primary-foreground px-6 py-3.5 text-[0.68rem] font-bold uppercase tracking-[0.2em] transition-all duration-300 hover:opacity-90 cursor-pointer text-center"
                       >
                         Apply now
@@ -739,7 +758,10 @@ export function VisaExplorer() {
                     ) : (
                       <button
                         type="button"
-                        onClick={() => setSelectedVisaForApply(c)}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedVisaForApply(c);
+                        }}
                         className="mt-6 inline-flex w-full justify-center items-center gap-2 rounded-2xl bg-primary text-primary-foreground px-6 py-3.5 text-[0.68rem] font-bold uppercase tracking-[0.2em] transition-all duration-300 hover:opacity-90 cursor-pointer"
                       >
                         Apply now

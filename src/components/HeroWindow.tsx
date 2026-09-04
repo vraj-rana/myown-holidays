@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ChevronDown } from "lucide-react";
 
 import frameAsset from "@/assets/window-frame.webp";
 import cloudSeaAsset from "@/assets/cloud-sea.webp";
@@ -298,40 +299,76 @@ export function HeroWindow() {
 
         <div
           ref={contentRef}
-          className="pointer-events-none absolute inset-0 flex flex-col justify-between px-4 sm:px-8 md:px-16 py-16 sm:py-24 md:py-28"
+          className="pointer-events-none absolute inset-0 flex flex-col justify-between px-4 sm:px-8 md:px-16 pt-[16.5vh] pb-[16vh] sm:pt-[17vh] sm:pb-[16.5vh] md:py-28"
         >
           <div className="pointer-events-auto mx-auto w-full max-w-[1350px] px-0 text-left">
-            <h1 className="display-xl rise max-w-[16ch] text-[clamp(1.35rem,4.2vw,2.92rem)] md:text-[clamp(1.5rem,3.2vw,2.92rem)] leading-[1.2] md:leading-[1.22]">
+            <h1 className="display-xl rise max-w-[16ch] text-[clamp(1.15rem,3.6vw,2.92rem)] md:text-[clamp(1.5rem,3.2vw,2.92rem)] leading-[1.18] md:leading-[1.22]">
               Your Journey,
               <br />
               Our Commitment to
               <br />
               Excellence
-              <span className="mt-[0.55em] block">
+              <span className="mt-[0.45em] sm:mt-[0.55em] block text-[0.88em]">
                 – <span style={{ color: "#4F46E5" }}>My Own Holidays</span>
               </span>
             </h1>
           </div>
 
-          <div className="pointer-events-auto mx-auto flex w-full max-w-[1350px] px-0 justify-end">
-            <div className="rise flex max-w-md flex-col items-end gap-3 sm:gap-5 text-right">
+          <div className="pointer-events-auto mx-auto flex w-full max-w-[1350px] px-0 items-end justify-between">
+            {/* Scroll down indicator button (desktop & tablet) */}
+            <div className="hidden sm:flex items-center">
+              <button
+                type="button"
+                onClick={() => {
+                  window.scrollTo({
+                    top: window.innerHeight * 1.5,
+                    behavior: "smooth",
+                  });
+                }}
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 backdrop-blur-md px-4 py-2 text-[0.62rem] font-bold uppercase tracking-[0.2em] text-white/90 hover:text-white hover:bg-white/20 transition-all cursor-pointer shadow-lg active:scale-95"
+              >
+                <span>Scroll to explore</span>
+                <ChevronDown className="h-3.5 w-3.5 animate-bounce text-white" />
+              </button>
+            </div>
+
+            {/* Destination Selector & CTA + Mobile Scroll Guide */}
+            <div className="rise flex max-w-md flex-col items-end gap-2.5 sm:gap-4 md:gap-5 text-right ml-auto">
               <div>
-                <p className="display-md text-[clamp(1.15rem,3.2vw,2.2rem)] md:text-[clamp(1.4rem,2.5vw,2.2rem)]">
+                <p className="display-md text-[clamp(1rem,2.8vw,2.2rem)] md:text-[clamp(1.4rem,2.5vw,2.2rem)]">
                   Where do you wanna go?
                 </p>
-                <p className="display-md mt-1 h-[1.2em] text-[clamp(1.3rem,3.8vw,2.5rem)] md:text-[clamp(1.5rem,2.8vw,2.5rem)] text-primary font-semibold">
+                <p className="display-md mt-0.5 sm:mt-1 h-[1.2em] text-[clamp(1.15rem,3.4vw,2.5rem)] md:text-[clamp(1.5rem,2.8vw,2.5rem)] text-primary font-semibold">
                   <span key={ROTATING[rotate]} className="inline-block rise">
                     {ROTATING[rotate]}
                   </span>
                 </p>
               </div>
 
-              <a
-                href="#countries"
-                className="max-w-full truncate rounded-full bg-primary px-5 sm:px-7 py-2.5 sm:py-3 text-[0.62rem] sm:text-[0.68rem] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-primary-foreground transition-opacity duration-500 hover:opacity-80"
-              >
-                CHOOSE YOUR VISA DESTINATION
-              </a>
+              <div className="flex flex-col items-end gap-1.5 w-full">
+                <a
+                  href="#countries"
+                  className="max-w-full truncate rounded-full bg-primary px-4 sm:px-7 py-2 sm:py-3 text-[0.6rem] sm:text-[0.68rem] font-semibold uppercase tracking-[0.14em] sm:tracking-[0.2em] text-primary-foreground transition-opacity duration-500 hover:opacity-80 text-center"
+                >
+                  CHOOSE YOUR VISA DESTINATION
+                </a>
+
+                {/* Mobile scroll indicator attached inside window bounds */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    window.scrollTo({
+                      top: window.innerHeight * 1.5,
+                      behavior: "smooth",
+                    });
+                  }}
+                  className="inline-flex sm:hidden items-center gap-1 text-[0.58rem] font-bold uppercase tracking-[0.18em] text-white/80 hover:text-white transition-colors cursor-pointer pt-0.5"
+                  aria-label="Scroll to explore"
+                >
+                  <span>Scroll down</span>
+                  <ChevronDown className="h-3 w-3 animate-bounce text-white" />
+                </button>
+              </div>
             </div>
           </div>
         </div>

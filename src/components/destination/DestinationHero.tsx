@@ -55,33 +55,33 @@ export function DestinationHero({ data, onStartClick }: DestinationHeroProps) {
     <div
       className={`border border-white/10 rounded-2xl sm:rounded-[20px] bg-black/8 backdrop-blur-md p-3.5 sm:p-5 shadow-2xl relative z-10 w-full ${extraClass}`}
     >
-      <div className="grid grid-cols-2 sm:grid-cols-4 w-full gap-2.5 sm:gap-0 items-start">
+      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 w-full gap-3 sm:gap-4 xl:gap-0 items-start">
         {data.hero.quickInfo.map((info, idx) => {
           const IconComponent = iconMap[info.icon] || FileText;
-          const isLast = idx === data.hero.quickInfo.length - 1;
+          const isLastXl = idx === data.hero.quickInfo.length - 1;
 
           return (
             <div
               key={idx}
-              className={`flex items-start gap-2 sm:gap-3 text-left min-w-0 ${
+              className={`flex items-start gap-2.5 sm:gap-3 text-left min-w-0 ${
                 idx === 0
-                  ? "sm:pr-3.5 sm:border-r sm:border-white/10"
-                  : isLast
-                    ? "sm:pl-3.5"
-                    : "sm:px-3.5 sm:border-r sm:border-white/10"
+                  ? "xl:pr-3.5 xl:border-r xl:border-white/10"
+                  : isLastXl
+                    ? "xl:pl-3.5"
+                    : "xl:px-3.5 xl:border-r xl:border-white/10"
               }`}
             >
-              <div className="w-7 h-7 sm:w-10 sm:h-10 flex items-center justify-center border border-white/15 rounded-full shrink-0 mt-0.5">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 xl:w-10 xl:h-10 flex items-center justify-center border border-white/15 rounded-full shrink-0 mt-0.5 bg-white/5">
                 <IconComponent
-                  className="h-3.5 w-3.5 sm:h-4.5 sm:w-4.5 text-white/75"
-                  strokeWidth={1.25}
+                  className="h-4 w-4 sm:h-4.5 sm:w-4.5 text-white/80"
+                  strokeWidth={1.5}
                 />
               </div>
               <div className="flex flex-col justify-start w-full min-w-0 flex-1">
-                <span className="text-[10px] sm:text-[12px] text-white/45 block font-sans font-normal tracking-normal leading-none h-[16px] sm:h-[18px] flex items-center truncate">
+                <span className="text-[11px] sm:text-[12px] text-white/50 block font-sans font-medium tracking-normal leading-tight truncate">
                   {info.label}
                 </span>
-                <span className="text-[12px] sm:text-[15px] font-bold text-white leading-snug block font-sans break-words line-clamp-2 mt-0.5 sm:mt-1">
+                <span className="text-[12px] sm:text-[14px] xl:text-[15px] font-bold text-white leading-snug block font-sans break-words mt-0.5 sm:mt-1">
                   {info.value}
                 </span>
               </div>
@@ -232,7 +232,7 @@ export function DestinationHero({ data, onStartClick }: DestinationHeroProps) {
         </div>
 
         {/* Mobile Info Box (Order 3: placed under the carousel card on screens < lg) */}
-        <div className="block lg:hidden order-3 w-full max-w-[380px] mx-auto">
+        <div className="block lg:hidden order-3 w-full max-w-[420px] sm:max-w-[620px] md:max-w-[760px] mx-auto">
           {renderQuickInfoBox()}
         </div>
       </div>

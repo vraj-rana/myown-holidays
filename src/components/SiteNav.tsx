@@ -305,11 +305,11 @@ export function SiteNav() {
         >
           <nav className="relative mx-auto flex max-w-[1350px] items-center justify-between py-3 sm:py-3.5 md:py-6">
             {/* Brand Logo in White / Navy */}
-            <Link to="/" className="cursor-pointer block shrink-0">
+            <Link to="/" className="inline-flex items-center cursor-pointer shrink-0">
               <img
                 src={logoAsset}
                 alt="MY OWN Holidays"
-                className="h-7.5 sm:h-8.5 md:h-auto w-auto md:w-[135px] transition-all duration-500"
+                className="h-[32px] sm:h-[36px] md:h-[54px] w-auto transition-all duration-500"
                 style={{
                   filter: overHero ? "brightness(0) invert(1)" : "none",
                 }}
@@ -395,7 +395,7 @@ export function SiteNav() {
             {/* Brand slot — hero logo animates into this exact size on index */}
             <div
               id="navbar-brand-slot"
-              className="h-[30px] w-[72px] sm:h-[32px] sm:w-[76px] md:h-[54px] md:w-[130px] shrink-0 flex items-center justify-start pointer-events-none"
+              className="h-[32px] w-[76px] sm:h-[36px] sm:w-[86px] md:h-[54px] md:w-[130px] shrink-0 flex items-center justify-start pointer-events-none"
             />
 
             {/* logo: starts centered on hero, rides up into this bar on scroll (home only) */}

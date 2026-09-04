@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://myownholidays.com/sitemap.xml
+Sitemap: https://myownvisa.in/sitemap.xml

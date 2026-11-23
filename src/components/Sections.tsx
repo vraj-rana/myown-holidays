@@ -28,16 +28,14 @@ const BRANCHES = [
   {
     id: "surat",
     name: "Surat",
-    address:
-      "SF 10, Aagam Emporia, University Rd, Near S D Jain School, Vesu, Surat - 395007",
+    address: "SF 10, Aagam Emporia, University Rd, Near S D Jain School, Vesu, Surat - 395007",
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=SF+10+Aagam+Emporia+University+Rd+Vesu+Surat+Gujarat+395007",
   },
   {
     id: "bardoli",
     name: "Bardoli",
-    address:
-      "Central Plaza, 2nd Floor, Opp. Krishna Mall, Station Road, Bardoli - 394601",
+    address: "Central Plaza, 2nd Floor, Opp. Krishna Mall, Station Road, Bardoli - 394601",
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Central+Plaza+Opp+Krishna+Mall+Station+road+Bardoli+Gujarat+394601",
   },
@@ -236,9 +234,7 @@ export function Contact() {
             Refund Policy
           </Link>
         </div>
-        <div>
-          © 2026 My Own Holidays. All rights reserved.
-        </div>
+        <div>© 2026 My Own Holidays. All rights reserved.</div>
       </div>
 
       {/* Giant Clash Display Wordmark touching screen end to end (Reference: THEFIRSTTHELAST) */}

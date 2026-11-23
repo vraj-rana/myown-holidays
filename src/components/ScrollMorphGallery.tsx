@@ -191,10 +191,10 @@ export function ScrollMorphGallery() {
 
   // 2. Morph Progress: 0 (Circle) -> 1 (Rainbow Bottom Arc) mapped across 0.20 to 0.75 of scroll
   // Generous travel ensures the full morph unfolds smoothly at a comfortable reading pace
-  const morphProgress = useTransform(smoothProgress, [0.20, 0.75], [0, 1]);
+  const morphProgress = useTransform(smoothProgress, [0.2, 0.75], [0, 1]);
 
   // 3. Arc Rotation (Shuffle): Starts after morph completes (0.70 to 1.0 of scroll)
-  const scrollRotate = useTransform(smoothProgress, [0.70, 1.0], [0, 360]);
+  const scrollRotate = useTransform(smoothProgress, [0.7, 1.0], [0, 360]);
 
   // Mouse Parallax across container
   const mouseX = useMotionValue(0);
@@ -338,7 +338,7 @@ export function ScrollMorphGallery() {
               const minDimension = Math.min(containerSize.width, containerSize.height);
 
               // A. Circle calculation: comfortable radius leaving clear breathing space between cards
-              const circleRadius = Math.min(minDimension * 0.40, 390);
+              const circleRadius = Math.min(minDimension * 0.4, 390);
               const circleAngle = (i / TOTAL_IMAGES) * 360 + circleRotValue;
               const circleRad = (circleAngle * Math.PI) / 180;
               const circlePos = {

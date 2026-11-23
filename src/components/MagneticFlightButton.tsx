@@ -94,8 +94,7 @@ export function MagneticFlightButton({
         el.style.setProperty("--x", `${x.toFixed(2)}px`);
         el.style.setProperty("--y", `${y.toFixed(2)}px`);
 
-        const busy =
-          Math.abs(vx) + Math.abs(vy) + Math.abs(tx - x) + Math.abs(ty - y) > 0.05;
+        const busy = Math.abs(vx) + Math.abs(vy) + Math.abs(tx - x) + Math.abs(ty - y) > 0.05;
         if (busy) {
           rAF = requestAnimationFrame(tick);
         } else {
@@ -162,7 +161,7 @@ export function MagneticFlightButton({
       e.preventDefault();
       const target = document.querySelector(href);
       if (window.__lenis) {
-        window.__lenis.scrollTo(target as HTMLElement || href, { duration: 1.2 });
+        window.__lenis.scrollTo((target as HTMLElement) || href, { duration: 1.2 });
       } else if (target) {
         (target as HTMLElement).scrollIntoView();
       } else {
@@ -183,17 +182,9 @@ export function MagneticFlightButton({
       style={style}
     >
       <span className="flight-magnet-pill">
-        <span
-          className="flight-magnet-label"
-          aria-hidden="true"
-          data-text={text}
-        >
+        <span className="flight-magnet-label" aria-hidden="true" data-text={text}>
           {characters.map((char, i) => (
-            <span
-              key={i}
-              className="flight-magnet-ch"
-              style={{ ["--i" as any]: i }}
-            >
+            <span key={i} className="flight-magnet-ch" style={{ "--i": i } as React.CSSProperties}>
               <i>{char === " " ? "\u00a0" : char}</i>
               <i>{char === " " ? "\u00a0" : char}</i>
             </span>
@@ -203,7 +194,12 @@ export function MagneticFlightButton({
 
       <span className="flight-magnet-orb" aria-hidden="true">
         <span className="flight-magnet-plane">
-          <svg viewBox="0 0 24 24" width="18" height="18" className="w-[15px] h-[15px] sm:w-[18px] sm:h-[18px]">
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            className="w-[15px] h-[15px] sm:w-[18px] sm:h-[18px]"
+          >
             <path
               fill="currentColor"
               d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"

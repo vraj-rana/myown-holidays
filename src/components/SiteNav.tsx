@@ -509,9 +509,7 @@ export function SiteNav() {
 
           <header
             className={`fixed inset-x-0 z-50 px-4 sm:px-8 md:px-16 transition-[top,opacity] duration-500 ease-in-out ${
-              hideWhenClients
-                ? "-top-32 opacity-0 pointer-events-none"
-                : "top-0 opacity-100"
+              hideWhenClients ? "-top-32 opacity-0 pointer-events-none" : "top-0 opacity-100"
             } ${darkScope ? "theme-dark" : ""}`}
             style={{ backgroundColor: "transparent" }}
           >
@@ -538,289 +536,297 @@ export function SiteNav() {
                 className="h-[28px] w-[60px] sm:h-[36px] sm:w-[86px] md:h-[54px] md:w-[130px] shrink-0 flex items-center justify-start pointer-events-none"
               />
 
-            {/* Attached Search Console: Symmetrically centered with identical distance to logo and contact */}
-            <div
-              className={`flex-1 flex items-center gap-1.5 transition-all duration-500 ease-out max-w-[200px] sm:max-w-[420px] md:max-w-[680px] lg:max-w-[720px] mx-auto rounded-2xl bg-[#1E325E] text-white p-1 md:p-1.5 border border-[#1E325E] shadow-lg min-w-0 ${
-                hideNav
-                  ? "opacity-100 translate-y-0 scale-100 pointer-events-auto w-full"
-                  : "opacity-0 -translate-y-2 scale-95 pointer-events-none w-0 overflow-hidden"
-              }`}
-            >
-              {/* Search Input */}
-              <div className="relative flex-1 min-w-[80px] sm:min-w-[120px] md:w-[170px] md:flex-initial md:shrink-0 flex items-center pl-1.5 sm:pl-2 md:pl-2.5">
-                <Search
-                  className="absolute left-2.5 sm:left-3.5 h-3.5 w-3.5 sm:h-4 sm:w-4 text-white/60"
-                  aria-hidden="true"
-                />
-                <input
-                  type="text"
-                  placeholder="Search..."
-                  aria-label="Search destinations"
-                  value={search}
-                  onChange={(e) => updateSearch(e.target.value)}
-                  className="w-full bg-transparent py-1.5 sm:py-2.5 pl-6 sm:pl-8 pr-1 sm:pr-2 text-xs font-semibold outline-none text-white placeholder:text-white/50 focus-visible:ring-1 focus-visible:ring-white/40 rounded-lg"
-                />
-              </div>
-
-              <div className="h-7 w-px bg-white/15 hidden md:block shrink-0" aria-hidden="true" />
-
-              {/* Visa Type Dropdown */}
-              <div className="relative hidden md:block text-left flex-1 min-w-[110px] z-50">
-                <button
-                  type="button"
-                  aria-haspopup="listbox"
-                  aria-expanded={activeDropdown === "type"}
-                  aria-label="Filter by visa type"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setActiveDropdown(activeDropdown === "type" ? null : "type");
-                  }}
-                  className="w-full px-4 py-1.5 cursor-pointer select-none text-left rounded-xl focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:outline-none transition-all"
-                >
-                  <p className="text-[0.62rem] font-bold uppercase tracking-wider opacity-60">
-                    Visa Type
-                  </p>
-                  <p className="text-[0.8rem] font-bold text-white flex items-center justify-between gap-1.5 mt-0.5 whitespace-nowrap">
-                    <span>{selectedVisaType === "All" ? "All Types" : selectedVisaType}</span>
-                    <ChevronDown
-                      className={`h-3.5 w-3.5 text-white/60 transition-transform duration-200 ${activeDropdown === "type" ? "rotate-180" : ""}`}
-                    />
-                  </p>
-                </button>
-                {activeDropdown === "type" && (
-                  <div
-                    role="listbox"
-                    aria-label="Visa types"
-                    onClick={(e) => e.stopPropagation()}
-                    className="absolute top-full mt-2 left-0 w-64 max-w-[calc(100vw-32px)] bg-white rounded-2xl border border-[#082052]/15 shadow-xl p-3 z-50 animate-in fade-in zoom-in-95 duration-150"
-                  >
-                    {["All", "Schengen", "Sticker", "E-Visa"].map((type) => {
-                      const isActive = selectedVisaType === type;
-                      const count = visaTypeCounts[type] ?? 0;
-                      return (
-                        <button
-                          key={type}
-                          type="button"
-                          role="option"
-                          aria-selected={isActive}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            updateVisaType(type);
-                            setActiveDropdown(null);
-                          }}
-                          className="w-full flex items-center justify-between rounded-xl px-4 py-3 text-[0.92rem] font-bold hover:bg-[#082052]/5 focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:outline-none transition-all text-left cursor-pointer"
-                        >
-                          <span className="flex items-center gap-2.5">
-                            {isActive && <span className="h-2.5 w-2.5 rounded-full bg-[#082052]" />}
-                            <span
-                              className={
-                                isActive ? "text-[#082052] font-bold" : "text-[#082052]/80"
-                              }
-                            >
-                              {type === "All" ? "All Types" : type}
-                            </span>
-                          </span>
-                          <span className="text-[#082052]/40 text-xs font-bold">{count}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-
-              <div className="h-7 w-px bg-white/15 hidden md:block shrink-0" aria-hidden="true" />
-
-              {/* Required Documents Dropdown */}
-              <div className="relative hidden md:block text-left flex-[1.4] min-w-[190px] z-50">
-                <button
-                  type="button"
-                  aria-haspopup="listbox"
-                  aria-expanded={activeDropdown === "doc"}
-                  aria-label="Filter by documents required"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setActiveDropdown(activeDropdown === "doc" ? null : "doc");
-                  }}
-                  className="w-full px-4 py-1.5 cursor-pointer select-none text-left rounded-xl focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:outline-none transition-all"
-                >
-                  <p className="text-[0.62rem] font-bold uppercase tracking-wider opacity-60">
-                    Documents
-                  </p>
-                  <p className="text-[0.8rem] font-bold text-white flex items-center justify-between gap-1.5 mt-0.5">
-                    <span className="truncate">{selectedDoc}</span>
-                    <ChevronDown
-                      className={`h-3.5 w-3.5 text-white/60 shrink-0 transition-transform duration-200 ${activeDropdown === "doc" ? "rotate-180" : ""}`}
-                    />
-                  </p>
-                </button>
-                {activeDropdown === "doc" && (
-                  <div
-                    role="listbox"
-                    aria-label="Required Documents"
-                    onClick={(e) => e.stopPropagation()}
-                    className="absolute top-full mt-2 left-1/2 -translate-x-1/2 md:left-0 md:translate-x-0 w-[380px] max-w-[calc(100vw-32px)] bg-white rounded-2xl border border-[#082052]/15 shadow-xl p-3 z-50 animate-in fade-in zoom-in-95 duration-150"
-                  >
-                    {[
-                      "Any Documents",
-                      "Only Passport",
-                      "Passport & Bank Statements",
-                      "Passport, Bank Statements & Income Tax Return",
-                      "With US/UK/Schengen visa",
-                    ].map((docOpt) => {
-                      const isActive = selectedDoc === docOpt;
-                      const count = docCounts[docOpt] ?? 0;
-                      return (
-                        <button
-                          key={docOpt}
-                          type="button"
-                          role="option"
-                          aria-selected={isActive}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            updateDoc(docOpt);
-                            setActiveDropdown(null);
-                          }}
-                          className="w-full flex items-center justify-between rounded-xl px-4 py-3 text-[0.92rem] font-bold hover:bg-[#082052]/5 focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:outline-none transition-all text-left cursor-pointer"
-                        >
-                          <span className="flex items-center gap-2.5">
-                            {isActive && <span className="h-2.5 w-2.5 rounded-full bg-[#082052]" />}
-                            <span
-                              className={
-                                isActive ? "text-[#082052] font-bold" : "text-[#082052]/85"
-                              }
-                            >
-                              {docOpt}
-                            </span>
-                          </span>
-                          <span className="text-[#082052]/40 text-xs font-bold font-sans shrink-0 ml-2">
-                            • {count}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-
-              <div className="h-7 w-px bg-white/15 hidden md:block shrink-0" aria-hidden="true" />
-
-              {/* Delivery Time Dropdown */}
-              <div className="relative hidden md:block text-left flex-1 min-w-[130px] z-50">
-                <button
-                  type="button"
-                  aria-haspopup="listbox"
-                  aria-expanded={activeDropdown === "time"}
-                  aria-label="Filter by delivery time"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setActiveDropdown(activeDropdown === "time" ? null : "time");
-                  }}
-                  className="w-full px-4 py-1.5 cursor-pointer select-none text-left rounded-xl focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:outline-none transition-all"
-                >
-                  <p className="text-[0.62rem] font-bold uppercase tracking-wider opacity-60">
-                    Delivery Time
-                  </p>
-                  <p className="text-[0.8rem] font-bold text-white flex items-center justify-between gap-1.5 mt-0.5 whitespace-nowrap">
-                    <span>{selectedTime === "Any Delivery Time" ? "Any Time" : selectedTime}</span>
-                    <ChevronDown
-                      className={`h-3.5 w-3.5 text-white/60 transition-transform duration-200 ${activeDropdown === "time" ? "rotate-180" : ""}`}
-                    />
-                  </p>
-                </button>
-                {activeDropdown === "time" && (
-                  <div
-                    role="listbox"
-                    aria-label="Delivery times"
-                    onClick={(e) => e.stopPropagation()}
-                    className="absolute top-full mt-2 right-0 w-72 max-w-[calc(100vw-32px)] bg-white rounded-2xl border border-[#082052]/15 shadow-xl p-3 z-50 animate-in fade-in zoom-in-95 duration-150"
-                  >
-                    {[
-                      "Any Delivery Time",
-                      "Instant",
-                      "Under 24 hours",
-                      "5-7 days",
-                      "1-2 weeks",
-                      "3-4 weeks",
-                    ].map((timeOpt) => {
-                      const isActive = selectedTime === timeOpt;
-                      const count = timeCounts[timeOpt] ?? 0;
-                      return (
-                        <button
-                          key={timeOpt}
-                          type="button"
-                          role="option"
-                          aria-selected={isActive}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            updateTime(timeOpt);
-                            setActiveDropdown(null);
-                          }}
-                          className="w-full flex items-center justify-between rounded-xl px-4 py-3 text-[0.92rem] font-bold hover:bg-[#082052]/5 focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:outline-none transition-all text-left cursor-pointer"
-                        >
-                          <span className="flex items-center gap-2.5">
-                            {isActive && <span className="h-2.5 w-2.5 rounded-full bg-[#082052]" />}
-                            <span
-                              className={
-                                isActive ? "text-[#082052] font-bold" : "text-[#082052]/85"
-                              }
-                            >
-                              {timeOpt === "Any Delivery Time" ? "Any Delivery Time" : timeOpt}
-                            </span>
-                          </span>
-                          <span className="text-[#082052]/40 text-xs font-bold font-sans shrink-0 ml-2">
-                            • {count}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Navigation links on the right */}
-            <div
-              className={`${hideNav ? "" : "ml-auto"} flex items-center gap-2 sm:gap-3 shrink-0`}
-            >
-              <a
-                href="/#contact"
-                className="h-9 sm:h-9.5 inline-flex items-center justify-center px-1.5 sm:px-2 text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-foreground/60 transition-colors duration-500 hover:text-foreground hidden sm:inline-flex"
+              {/* Attached Search Console: Symmetrically centered with identical distance to logo and contact */}
+              <div
+                className={`flex-1 flex items-center gap-1.5 transition-all duration-500 ease-out max-w-[200px] sm:max-w-[420px] md:max-w-[680px] lg:max-w-[720px] mx-auto rounded-2xl bg-[#1E325E] text-white p-1 md:p-1.5 border border-[#1E325E] shadow-lg min-w-0 ${
+                  hideNav
+                    ? "opacity-100 translate-y-0 scale-100 pointer-events-auto w-full"
+                    : "opacity-0 -translate-y-2 scale-95 pointer-events-none w-0 overflow-hidden"
+                }`}
               >
-                CONTACT
-              </a>
-              {!hideNav && (
+                {/* Search Input */}
+                <div className="relative flex-1 min-w-[80px] sm:min-w-[120px] md:w-[170px] md:flex-initial md:shrink-0 flex items-center pl-1.5 sm:pl-2 md:pl-2.5">
+                  <Search
+                    className="absolute left-2.5 sm:left-3.5 h-3.5 w-3.5 sm:h-4 sm:w-4 text-white/60"
+                    aria-hidden="true"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Search..."
+                    aria-label="Search destinations"
+                    value={search}
+                    onChange={(e) => updateSearch(e.target.value)}
+                    className="w-full bg-transparent py-1.5 sm:py-2.5 pl-6 sm:pl-8 pr-1 sm:pr-2 text-xs font-semibold outline-none text-white placeholder:text-white/50 focus-visible:ring-1 focus-visible:ring-white/40 rounded-lg"
+                  />
+                </div>
+
+                <div className="h-7 w-px bg-white/15 hidden md:block shrink-0" aria-hidden="true" />
+
+                {/* Visa Type Dropdown */}
+                <div className="relative hidden md:block text-left flex-1 min-w-[110px] z-50">
+                  <button
+                    type="button"
+                    aria-haspopup="listbox"
+                    aria-expanded={activeDropdown === "type"}
+                    aria-label="Filter by visa type"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setActiveDropdown(activeDropdown === "type" ? null : "type");
+                    }}
+                    className="w-full px-4 py-1.5 cursor-pointer select-none text-left rounded-xl focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:outline-none transition-all"
+                  >
+                    <p className="text-[0.62rem] font-bold uppercase tracking-wider opacity-60">
+                      Visa Type
+                    </p>
+                    <p className="text-[0.8rem] font-bold text-white flex items-center justify-between gap-1.5 mt-0.5 whitespace-nowrap">
+                      <span>{selectedVisaType === "All" ? "All Types" : selectedVisaType}</span>
+                      <ChevronDown
+                        className={`h-3.5 w-3.5 text-white/60 transition-transform duration-200 ${activeDropdown === "type" ? "rotate-180" : ""}`}
+                      />
+                    </p>
+                  </button>
+                  {activeDropdown === "type" && (
+                    <div
+                      role="listbox"
+                      aria-label="Visa types"
+                      onClick={(e) => e.stopPropagation()}
+                      className="absolute top-full mt-2 left-0 w-64 max-w-[calc(100vw-32px)] bg-white rounded-2xl border border-[#082052]/15 shadow-xl p-3 z-50 animate-in fade-in zoom-in-95 duration-150"
+                    >
+                      {["All", "Schengen", "Sticker", "E-Visa"].map((type) => {
+                        const isActive = selectedVisaType === type;
+                        const count = visaTypeCounts[type] ?? 0;
+                        return (
+                          <button
+                            key={type}
+                            type="button"
+                            role="option"
+                            aria-selected={isActive}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              updateVisaType(type);
+                              setActiveDropdown(null);
+                            }}
+                            className="w-full flex items-center justify-between rounded-xl px-4 py-3 text-[0.92rem] font-bold hover:bg-[#082052]/5 focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:outline-none transition-all text-left cursor-pointer"
+                          >
+                            <span className="flex items-center gap-2.5">
+                              {isActive && (
+                                <span className="h-2.5 w-2.5 rounded-full bg-[#082052]" />
+                              )}
+                              <span
+                                className={
+                                  isActive ? "text-[#082052] font-bold" : "text-[#082052]/80"
+                                }
+                              >
+                                {type === "All" ? "All Types" : type}
+                              </span>
+                            </span>
+                            <span className="text-[#082052]/40 text-xs font-bold">{count}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+
+                <div className="h-7 w-px bg-white/15 hidden md:block shrink-0" aria-hidden="true" />
+
+                {/* Required Documents Dropdown */}
+                <div className="relative hidden md:block text-left flex-[1.4] min-w-[190px] z-50">
+                  <button
+                    type="button"
+                    aria-haspopup="listbox"
+                    aria-expanded={activeDropdown === "doc"}
+                    aria-label="Filter by documents required"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setActiveDropdown(activeDropdown === "doc" ? null : "doc");
+                    }}
+                    className="w-full px-4 py-1.5 cursor-pointer select-none text-left rounded-xl focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:outline-none transition-all"
+                  >
+                    <p className="text-[0.62rem] font-bold uppercase tracking-wider opacity-60">
+                      Documents
+                    </p>
+                    <p className="text-[0.8rem] font-bold text-white flex items-center justify-between gap-1.5 mt-0.5">
+                      <span className="truncate">{selectedDoc}</span>
+                      <ChevronDown
+                        className={`h-3.5 w-3.5 text-white/60 shrink-0 transition-transform duration-200 ${activeDropdown === "doc" ? "rotate-180" : ""}`}
+                      />
+                    </p>
+                  </button>
+                  {activeDropdown === "doc" && (
+                    <div
+                      role="listbox"
+                      aria-label="Required Documents"
+                      onClick={(e) => e.stopPropagation()}
+                      className="absolute top-full mt-2 left-1/2 -translate-x-1/2 md:left-0 md:translate-x-0 w-[380px] max-w-[calc(100vw-32px)] bg-white rounded-2xl border border-[#082052]/15 shadow-xl p-3 z-50 animate-in fade-in zoom-in-95 duration-150"
+                    >
+                      {[
+                        "Any Documents",
+                        "Only Passport",
+                        "Passport & Bank Statements",
+                        "Passport, Bank Statements & Income Tax Return",
+                        "With US/UK/Schengen visa",
+                      ].map((docOpt) => {
+                        const isActive = selectedDoc === docOpt;
+                        const count = docCounts[docOpt] ?? 0;
+                        return (
+                          <button
+                            key={docOpt}
+                            type="button"
+                            role="option"
+                            aria-selected={isActive}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              updateDoc(docOpt);
+                              setActiveDropdown(null);
+                            }}
+                            className="w-full flex items-center justify-between rounded-xl px-4 py-3 text-[0.92rem] font-bold hover:bg-[#082052]/5 focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:outline-none transition-all text-left cursor-pointer"
+                          >
+                            <span className="flex items-center gap-2.5">
+                              {isActive && (
+                                <span className="h-2.5 w-2.5 rounded-full bg-[#082052]" />
+                              )}
+                              <span
+                                className={
+                                  isActive ? "text-[#082052] font-bold" : "text-[#082052]/85"
+                                }
+                              >
+                                {docOpt}
+                              </span>
+                            </span>
+                            <span className="text-[#082052]/40 text-xs font-bold font-sans shrink-0 ml-2">
+                              • {count}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+
+                <div className="h-7 w-px bg-white/15 hidden md:block shrink-0" aria-hidden="true" />
+
+                {/* Delivery Time Dropdown */}
+                <div className="relative hidden md:block text-left flex-1 min-w-[130px] z-50">
+                  <button
+                    type="button"
+                    aria-haspopup="listbox"
+                    aria-expanded={activeDropdown === "time"}
+                    aria-label="Filter by delivery time"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setActiveDropdown(activeDropdown === "time" ? null : "time");
+                    }}
+                    className="w-full px-4 py-1.5 cursor-pointer select-none text-left rounded-xl focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:outline-none transition-all"
+                  >
+                    <p className="text-[0.62rem] font-bold uppercase tracking-wider opacity-60">
+                      Delivery Time
+                    </p>
+                    <p className="text-[0.8rem] font-bold text-white flex items-center justify-between gap-1.5 mt-0.5 whitespace-nowrap">
+                      <span>
+                        {selectedTime === "Any Delivery Time" ? "Any Time" : selectedTime}
+                      </span>
+                      <ChevronDown
+                        className={`h-3.5 w-3.5 text-white/60 transition-transform duration-200 ${activeDropdown === "time" ? "rotate-180" : ""}`}
+                      />
+                    </p>
+                  </button>
+                  {activeDropdown === "time" && (
+                    <div
+                      role="listbox"
+                      aria-label="Delivery times"
+                      onClick={(e) => e.stopPropagation()}
+                      className="absolute top-full mt-2 right-0 w-72 max-w-[calc(100vw-32px)] bg-white rounded-2xl border border-[#082052]/15 shadow-xl p-3 z-50 animate-in fade-in zoom-in-95 duration-150"
+                    >
+                      {[
+                        "Any Delivery Time",
+                        "Instant",
+                        "Under 24 hours",
+                        "5-7 days",
+                        "1-2 weeks",
+                        "3-4 weeks",
+                      ].map((timeOpt) => {
+                        const isActive = selectedTime === timeOpt;
+                        const count = timeCounts[timeOpt] ?? 0;
+                        return (
+                          <button
+                            key={timeOpt}
+                            type="button"
+                            role="option"
+                            aria-selected={isActive}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              updateTime(timeOpt);
+                              setActiveDropdown(null);
+                            }}
+                            className="w-full flex items-center justify-between rounded-xl px-4 py-3 text-[0.92rem] font-bold hover:bg-[#082052]/5 focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:outline-none transition-all text-left cursor-pointer"
+                          >
+                            <span className="flex items-center gap-2.5">
+                              {isActive && (
+                                <span className="h-2.5 w-2.5 rounded-full bg-[#082052]" />
+                              )}
+                              <span
+                                className={
+                                  isActive ? "text-[#082052] font-bold" : "text-[#082052]/85"
+                                }
+                              >
+                                {timeOpt === "Any Delivery Time" ? "Any Delivery Time" : timeOpt}
+                              </span>
+                            </span>
+                            <span className="text-[#082052]/40 text-xs font-bold font-sans shrink-0 ml-2">
+                              • {count}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Navigation links on the right */}
+              <div
+                className={`${hideNav ? "" : "ml-auto"} flex items-center gap-2 sm:gap-3 shrink-0`}
+              >
                 <a
-                  href="#countries"
-                  className="h-9 sm:h-9.5 px-4 sm:px-5 rounded-full bg-primary text-[0.62rem] sm:text-[0.68rem] font-bold uppercase tracking-[0.18em] text-primary-foreground transition-all duration-300 hover:opacity-85 inline-flex items-center justify-center"
+                  href="/#contact"
+                  className="h-9 sm:h-9.5 inline-flex items-center justify-center px-1.5 sm:px-2 text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-foreground/60 transition-colors duration-500 hover:text-foreground hidden sm:inline-flex"
                 >
-                  DESTINATIONS
+                  CONTACT
                 </a>
-              )}
-              <div className="glass-panel badge-shine hidden lg:inline-flex h-9 sm:h-9.5 items-center gap-2 rounded-xl px-3">
-                <BadgeCheck
-                  className="h-4 w-4 sm:h-4.5 sm:w-4.5 shrink-0 text-primary"
-                  strokeWidth={2.2}
-                />
-                <span className="text-[0.58rem] sm:text-[0.65rem] font-bold uppercase leading-[1.15] tracking-[0.1em] text-foreground">
-                  VISA ON TIME
-                  <br />
-                  GUARANTEED
-                </span>
+                {!hideNav && (
+                  <a
+                    href="#countries"
+                    className="h-9 sm:h-9.5 px-4 sm:px-5 rounded-full bg-primary text-[0.62rem] sm:text-[0.68rem] font-bold uppercase tracking-[0.18em] text-primary-foreground transition-all duration-300 hover:opacity-85 inline-flex items-center justify-center"
+                  >
+                    DESTINATIONS
+                  </a>
+                )}
+                <div className="glass-panel badge-shine hidden lg:inline-flex h-9 sm:h-9.5 items-center gap-2 rounded-xl px-3">
+                  <BadgeCheck
+                    className="h-4 w-4 sm:h-4.5 sm:w-4.5 shrink-0 text-primary"
+                    strokeWidth={2.2}
+                  />
+                  <span className="text-[0.58rem] sm:text-[0.65rem] font-bold uppercase leading-[1.15] tracking-[0.1em] text-foreground">
+                    VISA ON TIME
+                    <br />
+                    GUARANTEED
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(true)}
+                  className="min-h-[44px] min-w-[44px] h-11 w-11 rounded-xl border border-foreground/15 text-foreground hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-foreground/40 focus-visible:outline-none md:hidden flex items-center justify-center cursor-pointer transition-colors p-0"
+                  aria-label="Open navigation menu"
+                  aria-expanded={mobileMenuOpen}
+                >
+                  <Menu className="h-5 w-5" />
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(true)}
-                className="min-h-[44px] min-w-[44px] h-11 w-11 rounded-xl border border-foreground/15 text-foreground hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-foreground/40 focus-visible:outline-none md:hidden flex items-center justify-center cursor-pointer transition-colors p-0"
-                aria-label="Open navigation menu"
-                aria-expanded={mobileMenuOpen}
-              >
-                <Menu className="h-5 w-5" />
-              </button>
-            </div>
-          </nav>
-        </header>
-      </>
-    )}
-  </>
-);
+            </nav>
+          </header>
+        </>
+      )}
+    </>
+  );
 }

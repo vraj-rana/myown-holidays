@@ -4,7 +4,7 @@
 **Stack**: React 19, TanStack Start (SSR / Nitro Cloudflare Preset), TanStack Router, TanStack Query, Tailwind CSS v4, Vite 8  
 **Repository Working Directory**: `c:\Users\DELL\OneDrive\Desktop\cloudscape-transitions-main`  
 **Audit & Remediation Date**: November 19, 2026  
-**Status**: **ALL REMEDIATIONS APPLIED & PRODUCTION-READY**  
+**Status**: **ALL REMEDIATIONS APPLIED & PRODUCTION-READY**
 
 ---
 
@@ -14,19 +14,20 @@ All issues identified during the pre-production audit have been resolved and ver
 
 ### Final Verification Scorecard
 
-| Assessment Dimension | Initial Status | Final Status | Automated Verification |
-| :--- | :---: | :---: | :--- |
-| **Build & Type Safety** | FAIL (7 errors) | **PASS (100%)** | `npx tsc --noEmit` exited `0` with 0 errors. Strict array index & chunking checks resolved. |
-| **Code Style & Linting** | WARN (50 errors) | **PASS (100%)** | `npm run format && npm run lint` exited `0` with 0 errors and 0 warnings. |
-| **Technical SEO & Crawlability** | HIGH RISK | **PASS (100%)** | 71 destination cards now use semantic `<Link to="/visa/$country">`; complete OG, Twitter, and canonical tags added to all routes; `<h2>` hierarchy restored. |
-| **Security & Headers** | WARN | **PASS (100%)** | CSP header deployed to `public/_headers` and `src/server.ts`. 0 CSP blocks observed in live browser DevTools across all routes. |
-| **Repository Hygiene** | 10.5 MB Bloat | **PASS (100%)** | `backup-originals/` completely deleted; added to `.gitignore`. Duplicate `will-change` utilities merged. |
+| Assessment Dimension             |  Initial Status  |  Final Status   | Automated Verification                                                                                                                                       |
+| :------------------------------- | :--------------: | :-------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Build & Type Safety**          | FAIL (7 errors)  | **PASS (100%)** | `npx tsc --noEmit` exited `0` with 0 errors. Strict array index & chunking checks resolved.                                                                  |
+| **Code Style & Linting**         | WARN (50 errors) | **PASS (100%)** | `npm run format && npm run lint` exited `0` with 0 errors and 0 warnings.                                                                                    |
+| **Technical SEO & Crawlability** |    HIGH RISK     | **PASS (100%)** | 71 destination cards now use semantic `<Link to="/visa/$country">`; complete OG, Twitter, and canonical tags added to all routes; `<h2>` hierarchy restored. |
+| **Security & Headers**           |       WARN       | **PASS (100%)** | CSP header deployed to `public/_headers` and `src/server.ts`. 0 CSP blocks observed in live browser DevTools across all routes.                              |
+| **Repository Hygiene**           |  10.5 MB Bloat   | **PASS (100%)** | `backup-originals/` completely deleted; added to `.gitignore`. Duplicate `will-change` utilities merged.                                                     |
 
 ---
 
 ## 2. Completed Remediation Details
 
 ### 2.1 TypeScript Compilation Fixes (`tsc --noEmit`)
+
 1. **`src/components/HeroWindow.tsx`**:
    - Replaced unindexed array lookups (`SCENES[nextIdx].src`, `SCENES[index].label`) with safe bounds checking and fallback:
      ```tsx
@@ -48,6 +49,7 @@ All issues identified during the pre-production audit have been resolved and ver
 ---
 
 ### 2.2 Technical SEO & Accessibility Fixes
+
 1. **Semantic Internal Linking**:
    - Converted all 71 visa destination cards in `src/components/VisaExplorer.tsx` from `<article onClick>` to `<Link to="/visa/$country" params={{ country: slug }}>`.
    - Inner "Apply now" button converted to a non-nested `<span>` within links to prevent illegal nested anchors while preserving full accessibility and hover dynamics.
@@ -65,6 +67,7 @@ All issues identified during the pre-production audit have been resolved and ver
 ---
 
 ### 2.3 Security & Content-Security-Policy (CSP)
+
 - Deployed strict CSP policy across `public/_headers` and `src/server.ts`:
   ```http
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: blob:; font-src 'self' data:; connect-src 'self' https://api.whatsapp.com https://wa.me; frame-ancestors 'self';
@@ -77,6 +80,7 @@ All issues identified during the pre-production audit have been resolved and ver
 ---
 
 ### 2.4 Code Cleanliness & Formatting
+
 1. Merged redundant `will-change-*` utility collisions in `src/components/HeroWindow.tsx` into unified `will-change-[transform,filter,opacity]` and `will-change-[transform,opacity]`.
 2. Permanently deleted 10.5 MB `backup-originals/` directory and added `backup-originals/` to `.gitignore`.
 3. Executed `npm run format` and `npm run lint` — all 50 Prettier rule errors resolved.

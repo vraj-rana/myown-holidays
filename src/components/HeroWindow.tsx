@@ -4,14 +4,19 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChevronDown } from "lucide-react";
 import { MagneticFlightButton } from "./MagneticFlightButton";
 
-import frameAsset from "@/assets/airplane_window_transparent.png";
+import frameWebp800 from "@/assets/airplane-window-800.webp";
+import frameWebp1280 from "@/assets/airplane-window-1280.webp";
+import frameWebp1920 from "@/assets/airplane-window-1920.webp";
+import frameAvif800 from "@/assets/airplane-window-800.avif";
+import frameAvif1280 from "@/assets/airplane-window-1280.avif";
+import frameAvif1920 from "@/assets/airplane-window-1920.avif";
 import cloudSeaAsset from "@/assets/cloud-sea.webp";
-import sceneUsa from "@/assets/scene-usa.jpg";
-import sceneCanada from "@/assets/scene-canada.jpg";
-import sceneUk from "@/assets/scene-uk.jpg";
-import sceneJapan from "@/assets/scene-japan.jpg";
-import sceneEurope from "@/assets/scene-europe.jpg";
-import cloudWipe from "@/assets/cloud-wipe.jpg";
+import sceneUsa from "@/assets/scene-usa.webp";
+import sceneCanada from "@/assets/scene-canada.webp";
+import sceneUk from "@/assets/scene-uk.webp";
+import sceneJapan from "@/assets/scene-japan.webp";
+import sceneEurope from "@/assets/scene-europe.webp";
+import cloudWipe from "@/assets/cloud-wipe.webp";
 
 const SCENES = [
   { src: sceneUsa, label: "United States" },
@@ -297,7 +302,10 @@ export function HeroWindow() {
                         src={scene.src}
                         alt={`View of ${scene.label} from an aircraft window`}
                         className="scene-img absolute inset-0 h-full w-full object-contain will-change-transform"
+                        loading="lazy"
                         decoding="async"
+                        width={1600}
+                        height={900}
                       />
                     </div>
                   );
@@ -328,14 +336,29 @@ export function HeroWindow() {
               </div>
 
               {/* Static cabin window frame */}
-              <img
-                ref={frameRef}
-                src={frameAsset}
-                alt=""
-                aria-hidden
-                className="pointer-events-none absolute inset-0 h-full w-full select-none"
-                decoding="async"
-              />
+              <picture className="pointer-events-none absolute inset-0 h-full w-full select-none">
+                <source
+                  type="image/avif"
+                  srcSet={`${frameAvif800} 800w, ${frameAvif1280} 1280w, ${frameAvif1920} 1920w`}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1280px) 100vw, 1920px"
+                />
+                <source
+                  type="image/webp"
+                  srcSet={`${frameWebp800} 800w, ${frameWebp1280} 1280w, ${frameWebp1920} 1920w`}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1280px) 100vw, 1920px"
+                />
+                <img
+                  ref={frameRef}
+                  src={frameWebp1920}
+                  alt=""
+                  aria-hidden
+                  width={1920}
+                  height={908}
+                  fetchPriority="high"
+                  decoding="sync"
+                  className="pointer-events-none h-full w-full select-none object-fill"
+                />
+              </picture>
 
               {/* Interactive Magnetic Flight Button (resting directly at the bottom rim of the airplane window) */}
               <div
@@ -343,10 +366,7 @@ export function HeroWindow() {
                 className="pointer-events-auto absolute left-[50.5%] top-[79.5%] -translate-x-1/2 -translate-y-1/2 z-30"
               >
                 <div style={{ transform: "translateX(14px) translateY(-5px)" }}>
-                  <MagneticFlightButton
-                    text="Book your Visa"
-                    href="#gallery"
-                  />
+                  <MagneticFlightButton text="Book your Visa" href="#gallery" />
                 </div>
               </div>
             </div>
@@ -438,7 +458,8 @@ export function HeroWindow() {
               <button
                 type="button"
                 onClick={() => {
-                  const target = document.getElementById("gallery") || document.getElementById("countries");
+                  const target =
+                    document.getElementById("gallery") || document.getElementById("countries");
                   if (window.__lenis) {
                     window.__lenis.scrollTo(target || window.innerHeight * 1.5, { duration: 1.2 });
                   } else if (target) {

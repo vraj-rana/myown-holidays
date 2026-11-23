@@ -80,7 +80,7 @@ const singaporeDestinationData = buildEvisaDestination({
       location: "Marina Bay Sands & SkyPark, Singapore",
     },
     {
-      src: "/images/destinations/638709800734795589.jpeg",
+      src: "/images/destinations/638709800734795589.webp",
       location: "Gardens by the Bay & Waterfront, Singapore",
     },
     {
@@ -140,7 +140,7 @@ const malaysiaDestinationData = buildEvisaDestination({
       location: "KLCC Park & City Skyline, Malaysia",
     },
     {
-      src: "/images/destinations/638709799954809828.jpeg",
+      src: "/images/destinations/638709799954809828.webp",
       location: "Petronas Twin Towers, Kuala Lumpur",
     },
   ],
@@ -290,7 +290,7 @@ const azerbaijanDestinationData = buildEvisaDestination({
     "https://images.unsplash.com/photo-1578895210405-907db486c111?q=80&w=1600&auto=format&fit=crop",
   carouselImages: [
     {
-      src: "/images/destinations/img_69844cc875d9a.jpg",
+      src: "/images/destinations/img_69844cc875d9a.webp",
       location: "Flame Towers & Baku Boulevard, Azerbaijan",
     },
     {

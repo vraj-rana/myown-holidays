@@ -318,9 +318,7 @@ function VisaCardItem({ c, onApplySelect }: VisaCardItemProps) {
 
         {/* Translucent Frosted Glass CTA Button */}
         <div className="mt-2 sm:mt-2.5 flex items-center justify-between px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl bg-black/25 group-hover:bg-black/40 backdrop-blur-sm border border-white/15 text-white shadow-inner transition-all duration-300">
-          <span className="text-[0.68rem] sm:text-xs font-semibold tracking-wide">
-            Explore Now
-          </span>
+          <span className="text-[0.68rem] sm:text-xs font-semibold tracking-wide">Explore Now</span>
           <ChevronRight className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-white/80 transition-transform duration-300 group-hover:translate-x-1" />
         </div>
       </div>
@@ -694,7 +692,7 @@ export function VisaExplorer() {
     selectedDoc !== "Any Documents" ||
     selectedTime !== "Any Delivery Time" ||
     sortBy !== "default" ||
-    passport !== "India"
+    passport !== "India",
   );
 
   const trendingVisas = useMemo(() => {
@@ -960,7 +958,11 @@ export function VisaExplorer() {
                     ].map((timeOpt) => {
                       const count = timeCounts[timeOpt] ?? 0;
                       return (
-                        <option key={timeOpt} value={timeOpt} className="bg-[#F8F0E5] text-[#1E325E]">
+                        <option
+                          key={timeOpt}
+                          value={timeOpt}
+                          className="bg-[#F8F0E5] text-[#1E325E]"
+                        >
                           {timeOpt} ({count})
                         </option>
                       );
@@ -974,7 +976,8 @@ export function VisaExplorer() {
             {/* Done / Apply Bar */}
             <div className="mt-4 pt-3.5 border-t border-white/10 flex items-center justify-between">
               <span className="text-xs text-white/80 font-medium">
-                Showing <strong className="text-white font-bold">{filteredVisas.length}</strong> matching destinations
+                Showing <strong className="text-white font-bold">{filteredVisas.length}</strong>{" "}
+                matching destinations
               </span>
               <button
                 type="button"
@@ -1104,8 +1107,8 @@ export function VisaExplorer() {
               <Compass className="mx-auto h-10 w-10 text-muted-foreground/40 animate-pulse" />
               <h3 className="display-md mt-4 text-lg">No Destinations Found</h3>
               <p className="text-xs sm:text-sm text-muted-foreground mt-1.5 max-w-sm mx-auto">
-                We couldn't find any visa options matching "{search}". Try searching for another country
-                or clearing your filters.
+                We couldn't find any visa options matching "{search}". Try searching for another
+                country or clearing your filters.
               </p>
               <button
                 type="button"

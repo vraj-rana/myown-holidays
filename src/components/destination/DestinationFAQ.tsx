@@ -41,27 +41,34 @@ export function DestinationFAQ({ faq, country }: DestinationFAQProps) {
             return (
               <div
                 key={idx}
-                className="border rounded-2xl overflow-hidden bg-white text-[#082052] border-transparent shadow-md transition-colors duration-300"
+                className="border rounded-2xl overflow-hidden bg-white text-[#082052] border-transparent shadow-md hover:shadow-lg transition-all duration-300"
               >
                 <button
                   type="button"
+                  id={`faq-btn-${idx}`}
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-panel-${idx}`}
                   onClick={() => toggleIdx(idx)}
-                  className="w-full flex items-center justify-between p-4 sm:p-5 text-left font-bold text-sm sm:text-base cursor-pointer text-[#082052]"
+                  className="w-full flex items-center justify-between p-4 sm:p-5 text-left font-bold text-sm sm:text-base cursor-pointer text-[#082052] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none min-h-[48px]"
                 >
                   <span className="pr-4">{item.q}</span>
                   <ChevronDown
                     className={`h-4.5 w-4.5 shrink-0 transition-transform duration-300 ${
-                      isOpen ? "rotate-180 text-[#560591]" : "rotate-0 text-[#082052]/50"
+                      isOpen ? "rotate-180 text-primary" : "rotate-0 text-[#082052]/50"
                     }`}
+                    aria-hidden="true"
                   />
                 </button>
 
                 <div
+                  id={`faq-panel-${idx}`}
+                  role="region"
+                  aria-labelledby={`faq-btn-${idx}`}
                   className={`transition-all duration-500 overflow-hidden ${
                     isOpen ? "max-h-[800px] border-t border-[#082052]/10" : "max-h-0"
                   }`}
                 >
-                  <p className="p-4 sm:p-5 text-xs sm:text-base text-[#082052]/75 leading-relaxed">
+                  <p className="p-4 sm:p-5 text-xs sm:text-base text-[#082052]/80 leading-relaxed font-sans">
                     {item.a}
                   </p>
                 </div>
@@ -73,4 +80,3 @@ export function DestinationFAQ({ faq, country }: DestinationFAQProps) {
     </section>
   );
 }
-export default DestinationFAQ;

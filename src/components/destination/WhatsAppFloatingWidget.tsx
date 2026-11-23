@@ -35,16 +35,17 @@ export function WhatsAppFloatingWidget({ country, visaType }: WhatsAppFloatingWi
   return (
     <aside
       aria-label="WhatsApp Application Assistant"
-      className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 transition-all duration-500 ease-out ${
+      className={`fixed bottom-[max(env(safe-area-inset-bottom),1rem)] right-4 sm:bottom-6 sm:right-6 z-40 transition-all duration-500 ease-out ${
         isVisible
           ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
           : "opacity-0 translate-y-6 scale-90 pointer-events-none"
       }`}
     >
       <button
+        type="button"
         onClick={handleClick}
         aria-label={`Start ${country} Visa Application on WhatsApp`}
-        className="group relative flex items-center gap-2.5 bg-[#25D366] hover:bg-[#20ba5a] text-slate-950 px-3.5 py-3.5 sm:px-4.5 sm:py-3.5 rounded-full shadow-2xl shadow-[#25D366]/35 hover:shadow-[#25D366]/55 transition-all duration-300 hover:scale-105 active:scale-95 border border-white/20 select-none cursor-pointer"
+        className="group relative flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#20ba5a] text-slate-950 px-3.5 py-3.5 sm:px-4.5 sm:py-3.5 min-h-[48px] min-w-[48px] rounded-full shadow-2xl shadow-[#25D366]/35 hover:shadow-[#25D366]/55 transition-all duration-300 hover:scale-105 active:scale-95 border border-white/20 select-none cursor-pointer focus-visible:ring-4 focus-visible:ring-emerald-400 focus-visible:outline-none"
       >
         <div className="relative flex items-center justify-center">
           <WhatsAppIcon className="w-5 h-5 sm:w-5 sm:h-5 text-slate-950 shrink-0" />
@@ -61,5 +62,3 @@ export function WhatsAppFloatingWidget({ country, visaType }: WhatsAppFloatingWi
     </aside>
   );
 }
-
-export default WhatsAppFloatingWidget;

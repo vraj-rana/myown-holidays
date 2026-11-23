@@ -1,4 +1,4 @@
-export function formatVisaLabel(country: string, rawVisaType?: string): string {
+function formatVisaLabel(country: string, rawVisaType?: string): string {
   const normCountry = country.trim();
 
   // Special case for Europe / Schengen Hub
@@ -37,7 +37,7 @@ export function formatVisaLabel(country: string, rawVisaType?: string): string {
   return `${normCountry} ${cleaned}`;
 }
 
-export function getWhatsAppUrl(country: string, visaType?: string): string {
+function getWhatsAppUrl(country: string, visaType?: string): string {
   const label = formatVisaLabel(country, visaType);
   const message = `Hi! I'd like to start my ${label} application. Please share the next steps and required documents.`;
   return `https://wa.me/919924918000?text=${encodeURIComponent(message)}`;

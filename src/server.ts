@@ -44,12 +44,40 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
-function applySecurityHeaders(res: Response): Response {
+function applyResponseHeaders(res: Response, request: Request): Response {
   const newHeaders = new Headers(res.headers);
   newHeaders.set("X-Content-Type-Options", "nosniff");
   newHeaders.set("X-Frame-Options", "SAMEORIGIN");
   newHeaders.set("Referrer-Policy", "strict-origin-when-cross-origin");
   newHeaders.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  newHeaders.set(
+    "Content-Security-Policy",
+    "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://api.whatsapp.com https://wa.me; frame-ancestors 'self' *;",
+  );
+
+  const url = new URL(request.url);
+  const pathname = url.pathname;
+
+  // Cache-Control headers:
+  // 1. Immutable 1-year cache only for hashed /assets/* and /_build/*
+  if (pathname.startsWith("/assets/") || pathname.startsWith("/_build/")) {
+    newHeaders.set("Cache-Control", "public, max-age=31536000, immutable");
+  } else if (pathname.startsWith("/fonts/") || pathname.startsWith("/images/")) {
+    newHeaders.set("Cache-Control", "public, max-age=86400, stale-while-revalidate=604800");
+  } else if (
+    pathname === "/robots.txt" ||
+    pathname === "/sitemap.xml" ||
+    pathname === "/favicon.png" ||
+    pathname.endsWith(".ico")
+  ) {
+    newHeaders.set("Cache-Control", "public, max-age=86400, stale-while-revalidate=604800");
+  } else {
+    // Dynamic SSR pages
+    if (!newHeaders.has("Cache-Control")) {
+      newHeaders.set("Cache-Control", "public, max-age=0, must-revalidate");
+    }
+  }
+
   return new Response(res.body, {
     status: res.status,
     statusText: res.statusText,
@@ -63,14 +91,15 @@ export default {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       const normalized = await normalizeCatastrophicSsrResponse(response);
-      return applySecurityHeaders(normalized);
+      return applyResponseHeaders(normalized, request);
     } catch (error) {
       console.error(error);
-      return applySecurityHeaders(
+      return applyResponseHeaders(
         new Response(renderErrorPage(), {
           status: 500,
           headers: { "content-type": "text/html; charset=utf-8" },
         }),
+        request,
       );
     }
   },

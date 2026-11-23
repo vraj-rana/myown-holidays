@@ -21,4 +21,3 @@ export function WhatsAppIcon({ className = "w-5 h-5", size, ...props }: WhatsApp
     </svg>
   );
 }
-export default WhatsAppIcon;

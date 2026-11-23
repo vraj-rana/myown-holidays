@@ -26,7 +26,6 @@ export default defineConfig(async ({ command }): Promise<UserConfig> => {
   }
 
   return {
-    css: { transformer: "lightningcss" },
     resolve: {
       tsconfigPaths: true,
       alias: {
@@ -53,6 +52,30 @@ export default defineConfig(async ({ command }): Promise<UserConfig> => {
     server: {
       host: "::",
       port: 8080,
+    },
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            const normalized = id.replace(/\\/g, "/");
+            if (normalized.includes("/node_modules/gsap/")) {
+              return "vendor-gsap";
+            }
+            if (
+              normalized.includes("/node_modules/@tanstack/react-router/") ||
+              normalized.includes("/node_modules/@tanstack/router-core/") ||
+              normalized.includes("/node_modules/@tanstack/react-query/") ||
+              normalized.includes("/node_modules/@tanstack/query-core/")
+            ) {
+              return "vendor-tanstack";
+            }
+            if (normalized.includes("/node_modules/lucide-react/")) {
+              return "vendor-lucide";
+            }
+            return undefined;
+          },
+        },
+      },
     },
     plugins: plugins as any,
   };

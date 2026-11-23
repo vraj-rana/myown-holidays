@@ -1,7 +1,7 @@
 import { buildSchengenDestination } from "./schengenHelper";
 
 // 1. Europe (Schengen Overview / Hub)
-export const europeDestinationData = buildSchengenDestination({
+const europeDestinationData = buildSchengenDestination({
   country: "Europe (Schengen)",
   countryCode: "EU",
   slug: "europe",
@@ -53,7 +53,7 @@ export const europeDestinationData = buildSchengenDestination({
 });
 
 // 2. Switzerland
-export const switzerlandDestinationData = buildSchengenDestination({
+const switzerlandDestinationData = buildSchengenDestination({
   country: "Switzerland",
   countryCode: "CH",
   slug: "switzerland",
@@ -105,7 +105,7 @@ export const switzerlandDestinationData = buildSchengenDestination({
 });
 
 // 3. France
-export const franceDestinationData = buildSchengenDestination({
+const franceDestinationData = buildSchengenDestination({
   country: "France",
   countryCode: "FR",
   slug: "france",
@@ -157,7 +157,7 @@ export const franceDestinationData = buildSchengenDestination({
 });
 
 // 4. Germany
-export const germanyDestinationData = buildSchengenDestination({
+const germanyDestinationData = buildSchengenDestination({
   country: "Germany",
   countryCode: "DE",
   slug: "germany",
@@ -208,7 +208,7 @@ export const germanyDestinationData = buildSchengenDestination({
 });
 
 // 5. Italy
-export const italyDestinationData = buildSchengenDestination({
+const italyDestinationData = buildSchengenDestination({
   country: "Italy",
   countryCode: "IT",
   slug: "italy",
@@ -260,7 +260,7 @@ export const italyDestinationData = buildSchengenDestination({
 });
 
 // 6. Netherlands
-export const netherlandsDestinationData = buildSchengenDestination({
+const netherlandsDestinationData = buildSchengenDestination({
   country: "Netherlands",
   countryCode: "NL",
   slug: "netherlands",
@@ -311,7 +311,7 @@ export const netherlandsDestinationData = buildSchengenDestination({
 });
 
 // 7. Portugal
-export const portugalDestinationData = buildSchengenDestination({
+const portugalDestinationData = buildSchengenDestination({
   country: "Portugal",
   countryCode: "PT",
   slug: "portugal",
@@ -362,7 +362,7 @@ export const portugalDestinationData = buildSchengenDestination({
 });
 
 // 8. Poland
-export const polandDestinationData = buildSchengenDestination({
+const polandDestinationData = buildSchengenDestination({
   country: "Poland",
   countryCode: "PL",
   slug: "poland",
@@ -413,7 +413,7 @@ export const polandDestinationData = buildSchengenDestination({
 });
 
 // 9. Austria
-export const austriaDestinationData = buildSchengenDestination({
+const austriaDestinationData = buildSchengenDestination({
   country: "Austria",
   countryCode: "AT",
   slug: "austria",
@@ -464,7 +464,7 @@ export const austriaDestinationData = buildSchengenDestination({
 });
 
 // 10. Spain
-export const spainDestinationData = buildSchengenDestination({
+const spainDestinationData = buildSchengenDestination({
   country: "Spain",
   countryCode: "ES",
   slug: "spain",
@@ -515,7 +515,7 @@ export const spainDestinationData = buildSchengenDestination({
 });
 
 // 11. Hungary
-export const hungaryDestinationData = buildSchengenDestination({
+const hungaryDestinationData = buildSchengenDestination({
   country: "Hungary",
   countryCode: "HU",
   slug: "hungary",
@@ -566,7 +566,7 @@ export const hungaryDestinationData = buildSchengenDestination({
 });
 
 // 12. Belgium
-export const belgiumDestinationData = buildSchengenDestination({
+const belgiumDestinationData = buildSchengenDestination({
   country: "Belgium",
   countryCode: "BE",
   slug: "belgium",
@@ -617,7 +617,7 @@ export const belgiumDestinationData = buildSchengenDestination({
 });
 
 // 13. Bulgaria
-export const bulgariaDestinationData = buildSchengenDestination({
+const bulgariaDestinationData = buildSchengenDestination({
   country: "Bulgaria",
   countryCode: "BG",
   slug: "bulgaria",
@@ -669,7 +669,7 @@ export const bulgariaDestinationData = buildSchengenDestination({
 });
 
 // 14. Croatia
-export const croatiaDestinationData = buildSchengenDestination({
+const croatiaDestinationData = buildSchengenDestination({
   country: "Croatia",
   countryCode: "HR",
   slug: "croatia",
@@ -720,7 +720,7 @@ export const croatiaDestinationData = buildSchengenDestination({
 });
 
 // 15. Denmark
-export const denmarkDestinationData = buildSchengenDestination({
+const denmarkDestinationData = buildSchengenDestination({
   country: "Denmark",
   countryCode: "DK",
   slug: "denmark",
@@ -771,7 +771,7 @@ export const denmarkDestinationData = buildSchengenDestination({
 });
 
 // 16. Greece
-export const greeceDestinationData = buildSchengenDestination({
+const greeceDestinationData = buildSchengenDestination({
   country: "Greece",
   countryCode: "GR",
   slug: "greece",
@@ -823,7 +823,7 @@ export const greeceDestinationData = buildSchengenDestination({
 });
 
 // 17. Estonia
-export const estoniaDestinationData = buildSchengenDestination({
+const estoniaDestinationData = buildSchengenDestination({
   country: "Estonia",
   countryCode: "EE",
   slug: "estonia",
@@ -874,7 +874,7 @@ export const estoniaDestinationData = buildSchengenDestination({
 });
 
 // 18. Finland
-export const finlandDestinationData = buildSchengenDestination({
+const finlandDestinationData = buildSchengenDestination({
   country: "Finland",
   countryCode: "FI",
   slug: "finland",
@@ -925,7 +925,7 @@ export const finlandDestinationData = buildSchengenDestination({
 });
 
 // 19. Latvia
-export const latviaDestinationData = buildSchengenDestination({
+const latviaDestinationData = buildSchengenDestination({
   country: "Latvia",
   countryCode: "LV",
   slug: "latvia",
@@ -976,7 +976,7 @@ export const latviaDestinationData = buildSchengenDestination({
 });
 
 // 20. Luxembourg
-export const luxembourgDestinationData = buildSchengenDestination({
+const luxembourgDestinationData = buildSchengenDestination({
   country: "Luxembourg",
   countryCode: "LU",
   slug: "luxembourg",
@@ -1028,7 +1028,7 @@ export const luxembourgDestinationData = buildSchengenDestination({
 });
 
 // 21. Malta
-export const maltaDestinationData = buildSchengenDestination({
+const maltaDestinationData = buildSchengenDestination({
   country: "Malta",
   countryCode: "MT",
   slug: "malta",
@@ -1079,7 +1079,7 @@ export const maltaDestinationData = buildSchengenDestination({
 });
 
 // 22. Romania
-export const romaniaDestinationData = buildSchengenDestination({
+const romaniaDestinationData = buildSchengenDestination({
   country: "Romania",
   countryCode: "RO",
   slug: "romania",
@@ -1131,7 +1131,7 @@ export const romaniaDestinationData = buildSchengenDestination({
 });
 
 // 23. Sweden
-export const swedenDestinationData = buildSchengenDestination({
+const swedenDestinationData = buildSchengenDestination({
   country: "Sweden",
   countryCode: "SE",
   slug: "sweden",
@@ -1182,7 +1182,7 @@ export const swedenDestinationData = buildSchengenDestination({
 });
 
 // 24. Norway
-export const norwayDestinationData = buildSchengenDestination({
+const norwayDestinationData = buildSchengenDestination({
   country: "Norway",
   countryCode: "NO",
   slug: "norway",
@@ -1233,7 +1233,7 @@ export const norwayDestinationData = buildSchengenDestination({
 });
 
 // 25. Iceland
-export const icelandDestinationData = buildSchengenDestination({
+const icelandDestinationData = buildSchengenDestination({
   country: "Iceland",
   countryCode: "IS",
   slug: "iceland",
@@ -1285,7 +1285,7 @@ export const icelandDestinationData = buildSchengenDestination({
 });
 
 // 26. Liechtenstein
-export const liechtensteinDestinationData = buildSchengenDestination({
+const liechtensteinDestinationData = buildSchengenDestination({
   country: "Liechtenstein",
   countryCode: "LI",
   slug: "liechtenstein",
@@ -1337,7 +1337,7 @@ export const liechtensteinDestinationData = buildSchengenDestination({
 });
 
 // 27. Czech Republic
-export const czechRepublicDestinationData = buildSchengenDestination({
+const czechRepublicDestinationData = buildSchengenDestination({
   country: "Czech Republic",
   countryCode: "CZ",
   slug: "czech-republic",
@@ -1388,7 +1388,7 @@ export const czechRepublicDestinationData = buildSchengenDestination({
 });
 
 // 28. Lithuania
-export const lithuaniaDestinationData = buildSchengenDestination({
+const lithuaniaDestinationData = buildSchengenDestination({
   country: "Lithuania",
   countryCode: "LT",
   slug: "lithuania",

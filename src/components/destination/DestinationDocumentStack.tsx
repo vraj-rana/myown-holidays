@@ -30,19 +30,23 @@ export function DestinationDocumentStack({ data }: DestinationDocumentStackProps
           </div>
 
           {/* List items with divider lines */}
-          <div className="divide-y divide-white/10 font-sans">
+          <ul
+            className="divide-y divide-white/10 font-sans list-none p-0 m-0"
+            role="list"
+            aria-label="Required documents checklist"
+          >
             {items.map((item, idx) => (
-              <div
+              <li
                 key={idx}
-                className="py-4.5 text-xs sm:text-sm md:text-base font-extrabold tracking-[0.16em] text-white/90 transition-colors duration-300 hover:text-white uppercase select-none cursor-default"
+                role="listitem"
+                className="py-4.5 text-xs sm:text-sm md:text-base font-bold tracking-[0.16em] text-white/90 transition-colors duration-300 hover:text-white uppercase select-none cursor-default"
               >
                 {item}
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
     </section>
   );
 }
-export default DestinationDocumentStack;

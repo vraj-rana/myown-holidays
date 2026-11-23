@@ -204,15 +204,14 @@ export const getVisaDeliveryTimeCategory = (processingStr: string): string => {
   return "3-4 weeks";
 };
 
-const B = "https://myownholidays.com/source/upload/destination/";
-const V = "https://myownholidays.com/visa/";
+const B = "/images/destinations/";
 
 export const VISAS: Visa[] = [
   {
     name: "USA",
     price: "Rs. 19,999/-",
-    img: "https://myownholidays.com/source/upload/destination/638906003328898975.jpg",
-    href: "https://myownholidays.com/visa/usa-visa/",
+    img: "/images/destinations/scene-usa.webp",
+    href: "/visa/usa",
     region: "Americas",
     processing: "In 30 days",
     visaType: "Sticker",
@@ -220,8 +219,8 @@ export const VISAS: Visa[] = [
   {
     name: "Canada",
     price: "Rs. 20,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638712411421623664.jpeg",
-    href: "https://myownholidays.com/visa/canada-visa/",
+    img: "/images/destinations/638712411421623664.webp",
+    href: "/visa/canada",
     region: "Americas",
     processing: "4–8 weeks",
     visaType: "Sticker",
@@ -229,8 +228,8 @@ export const VISAS: Visa[] = [
   {
     name: "United Kingdom",
     price: "Rs. 22,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638709806479059175.jpeg",
-    href: "https://myownholidays.com/visa/uk-visa/",
+    img: "/images/destinations/638709806479059175.webp",
+    href: "/visa/uk",
     region: "Europe",
     processing: "3–6 weeks",
     visaType: "Sticker",
@@ -238,8 +237,8 @@ export const VISAS: Visa[] = [
   {
     name: "Europe (Schengen)",
     price: "Rs. 22,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638712413376894513.jpeg",
-    href: "https://myownholidays.com/visa/europe-visa/",
+    img: "/images/destinations/638712413376894513.webp",
+    href: "/visa/europe",
     region: "Europe",
     processing: "2–4 weeks",
     visaType: "Schengen",
@@ -247,8 +246,8 @@ export const VISAS: Visa[] = [
   {
     name: "New Zealand",
     price: "Rs. 30,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638712413604546007.jpeg",
-    href: "https://myownholidays.com/visa/new-zeland-visa/",
+    img: "/images/destinations/638712413604546007.webp",
+    href: "/visa/new-zealand",
     region: "Oceania",
     processing: "4–8 weeks",
     visaType: "E-Visa",
@@ -256,8 +255,8 @@ export const VISAS: Visa[] = [
   {
     name: "Australia",
     price: "Rs. 22,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638709795527916693.jpeg",
-    href: "https://myownholidays.com/visa/australia-visa/",
+    img: "/images/destinations/638709795527916693.webp",
+    href: "/visa/australia",
     region: "Oceania",
     processing: "3–6 weeks",
     visaType: "E-Visa",
@@ -265,8 +264,8 @@ export const VISAS: Visa[] = [
   {
     name: "Dubai",
     price: "Rs. 7,500/-",
-    img: "https://myownholidays.com/source/upload/destination/638709799243884862.jpeg",
-    href: "https://myownholidays.com/visa/dubai-visa/",
+    img: "/images/destinations/638709799243884862.webp",
+    href: "/visa/dubai",
     region: "Middle East",
     processing: "In 24 hours",
     visaType: "E-Visa",
@@ -274,8 +273,8 @@ export const VISAS: Visa[] = [
   {
     name: "Malaysia",
     price: "Rs. 500/-",
-    img: "https://myownholidays.com/source/upload/destination/638709799954809828.jpeg",
-    href: "https://myownholidays.com/visa/malaysia-visa/",
+    img: "/images/destinations/638709799954809828.webp",
+    href: "/visa/malaysia",
     region: "Asia",
     processing: "2–5 days",
     visaType: "E-Visa",
@@ -283,8 +282,8 @@ export const VISAS: Visa[] = [
   {
     name: "Singapore",
     price: "Rs. 4,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638709800734795589.jpeg",
-    href: "https://myownholidays.com/visa/singapore-visa/",
+    img: "/images/destinations/638709800734795589.webp",
+    href: "/visa/singapore",
     region: "Asia",
     processing: "3–7 days",
     visaType: "E-Visa",
@@ -292,8 +291,8 @@ export const VISAS: Visa[] = [
   {
     name: "South Africa",
     price: "Rs. 10,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638709801970866114.jpeg",
-    href: "https://myownholidays.com/visa/africa-visa/",
+    img: "/images/destinations/638709801970866114.webp",
+    href: "/visa/south-africa",
     region: "Africa",
     processing: "2–4 weeks",
     visaType: "E-Visa",
@@ -301,8 +300,8 @@ export const VISAS: Visa[] = [
   {
     name: "Sri Lanka",
     price: "Rs. 2,800/-",
-    img: "https://myownholidays.com/source/upload/destination/638709803711301230.jpeg",
-    href: "https://myownholidays.com/visa/srilanka-visa/",
+    img: "/images/destinations/638709803711301230.webp",
+    href: "/visa/sri-lanka",
     region: "Asia",
     processing: "1–3 days",
     visaType: "E-Visa",
@@ -310,8 +309,8 @@ export const VISAS: Visa[] = [
   {
     name: "Thailand",
     price: "Rs. 500/-",
-    img: "https://myownholidays.com/source/upload/destination/638709804450193006.jpeg",
-    href: "https://myownholidays.com/visa/thailand-visa/",
+    img: "/images/destinations/638709804450193006.webp",
+    href: "/visa/thailand",
     region: "Asia",
     processing: "3–7 days",
     visaType: "E-Visa",
@@ -319,8 +318,8 @@ export const VISAS: Visa[] = [
   {
     name: "China",
     price: "Rs. 11,500/-",
-    img: "https://myownholidays.com/source/upload/destination/638818870101893742.jpg",
-    href: "https://myownholidays.com/visa/china-visa/",
+    img: "/images/destinations/638818870101893742.webp",
+    href: "/visa/china",
     region: "Asia",
     processing: "1–3 weeks",
     visaType: "Sticker",
@@ -328,8 +327,8 @@ export const VISAS: Visa[] = [
   {
     name: "Indonesia",
     price: "Rs. 4,790/-",
-    img: "https://myownholidays.com/source/upload/destination/638822197317057456.jpeg",
-    href: "https://myownholidays.com/visa/indonesia-visa/",
+    img: "/images/destinations/638822197317057456.webp",
+    href: "/visa/indonesia",
     region: "Asia",
     processing: "2–5 days",
     visaType: "E-Visa",
@@ -337,8 +336,8 @@ export const VISAS: Visa[] = [
   {
     name: "Japan",
     price: "Rs. 3,750/-",
-    img: "https://myownholidays.com/source/upload/destination/638820378241385083.jpg",
-    href: "https://myownholidays.com/visa/japan-visa/",
+    img: "/images/destinations/638820378241385083.webp",
+    href: "/visa/japan",
     region: "Asia",
     processing: "1–2 weeks",
     visaType: "Sticker",
@@ -346,8 +345,8 @@ export const VISAS: Visa[] = [
   {
     name: "Russia",
     price: "Rs. 5,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638820382823943044.jpg",
-    href: "https://myownholidays.com/visa/russia-visa/",
+    img: "/images/destinations/638820382823943044.webp",
+    href: "/visa/russia",
     region: "Europe",
     processing: "1–3 weeks",
     visaType: "E-Visa",
@@ -355,8 +354,8 @@ export const VISAS: Visa[] = [
   {
     name: "Turkey",
     price: "Rs. 18,850/-",
-    img: "https://myownholidays.com/source/upload/destination/638820413274125991.jpg",
-    href: "https://myownholidays.com/visa/turkey-visa/",
+    img: "/images/destinations/638820413274125991.webp",
+    href: "/visa/turkey",
     region: "Europe",
     processing: "1–3 weeks",
     visaType: "Sticker",
@@ -364,8 +363,8 @@ export const VISAS: Visa[] = [
   {
     name: "Egypt",
     price: "Rs. 3,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638820442587793891.jpg",
-    href: "https://myownholidays.com/visa/egypt-visa/",
+    img: "/images/destinations/638820442587793891.webp",
+    href: "/visa/egypt",
     region: "Africa",
     processing: "1–2 weeks",
     visaType: "E-Visa",
@@ -373,8 +372,8 @@ export const VISAS: Visa[] = [
   {
     name: "Saudi Arabia",
     price: "Rs. 22,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638821300907781037.jpg",
-    href: "https://myownholidays.com/visa/saudi-arabia-visa/",
+    img: "/images/destinations/638821300907781037.webp",
+    href: "/visa/saudi-arabia",
     region: "Middle East",
     processing: "1–2 weeks",
     visaType: "E-Visa",
@@ -382,8 +381,8 @@ export const VISAS: Visa[] = [
   {
     name: "Brazil",
     price: "Rs. 10,650/-",
-    img: "https://myownholidays.com/source/upload/destination/638821309586515369.jpg",
-    href: "https://myownholidays.com/visa/brazil-visa/",
+    img: "/images/destinations/638821309586515369.webp",
+    href: "/visa/brazil",
     region: "Americas",
     processing: "2–4 weeks",
     visaType: "Sticker",
@@ -391,8 +390,8 @@ export const VISAS: Visa[] = [
   {
     name: "Philippines",
     price: "Rs. 6,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638821330507657952.jpg",
-    href: "https://myownholidays.com/visa/philippines-visa/",
+    img: "/images/destinations/638821330507657952.webp",
+    href: "/visa/philippines",
     region: "Asia",
     processing: "1–2 weeks",
     visaType: "Sticker",
@@ -400,8 +399,8 @@ export const VISAS: Visa[] = [
   {
     name: "South Korea",
     price: "Rs. 6,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638821391994448649.jpg",
-    href: "https://myownholidays.com/visa/south-korea-visa/",
+    img: "/images/destinations/638821391994448649.webp",
+    href: "/visa/south-korea",
     region: "Asia",
     processing: "1–2 weeks",
     visaType: "E-Visa",
@@ -409,8 +408,8 @@ export const VISAS: Visa[] = [
   {
     name: "Oman",
     price: "Rs. 3,450/-",
-    img: "https://myownholidays.com/source/upload/destination/638821445824999592.jpg",
-    href: "https://myownholidays.com/visa/oman-visa/",
+    img: "/images/destinations/638821445824999592.webp",
+    href: "/visa/oman",
     region: "Middle East",
     processing: "3–7 days",
     visaType: "E-Visa",
@@ -418,8 +417,8 @@ export const VISAS: Visa[] = [
   {
     name: "Vietnam",
     price: "Rs. 4,100/-",
-    img: "https://myownholidays.com/source/upload/destination/638822196153325346.jpeg",
-    href: "https://myownholidays.com/visa/vietnam-visa/",
+    img: "/images/destinations/638822196153325346.webp",
+    href: "/visa/vietnam",
     region: "Asia",
     processing: "3–7 days",
     visaType: "Sticker",
@@ -427,8 +426,8 @@ export const VISAS: Visa[] = [
   {
     name: "Switzerland",
     price: "Rs. 22,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638822332239485129.jpg",
-    href: "https://myownholidays.com/visa/switzerland-visa/",
+    img: "/images/destinations/638822332239485129.webp",
+    href: "/visa/switzerland",
     region: "Europe",
     processing: "2–4 weeks",
     visaType: "Schengen",
@@ -436,8 +435,8 @@ export const VISAS: Visa[] = [
   {
     name: "France",
     price: "Rs. 22,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638822280712247672.jpg",
-    href: "https://myownholidays.com/visa/france-visa/",
+    img: "/images/destinations/638822280712247672.webp",
+    href: "/visa/france",
     region: "Europe",
     processing: "2–4 weeks",
     visaType: "Schengen",
@@ -445,8 +444,8 @@ export const VISAS: Visa[] = [
   {
     name: "Germany",
     price: "Rs. 22,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638822283781165964.jpg",
-    href: "https://myownholidays.com/visa/germany-visa/",
+    img: "/images/destinations/638822283781165964.webp",
+    href: "/visa/germany",
     region: "Europe",
     processing: "2–4 weeks",
     visaType: "Schengen",
@@ -454,8 +453,8 @@ export const VISAS: Visa[] = [
   {
     name: "Italy",
     price: "Rs. 22,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638822288364277316.jpg",
-    href: "https://myownholidays.com/visa/italy-visa/",
+    img: "/images/destinations/638822288364277316.webp",
+    href: "/visa/italy",
     region: "Europe",
     processing: "2–4 weeks",
     visaType: "Schengen",
@@ -463,8 +462,8 @@ export const VISAS: Visa[] = [
   {
     name: "Netherlands",
     price: "Rs. 22,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638822292500940971.jpg",
-    href: "https://myownholidays.com/visa/netherlands-visa/",
+    img: "/images/destinations/638822292500940971.webp",
+    href: "/visa/netherlands",
     region: "Europe",
     processing: "2–4 weeks",
     visaType: "Schengen",
@@ -472,8 +471,8 @@ export const VISAS: Visa[] = [
   {
     name: "Portugal",
     price: "Rs. 22,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638822296680979348.jpg",
-    href: "https://myownholidays.com/visa/portugal-visa/",
+    img: "/images/destinations/638822296680979348.webp",
+    href: "/visa/portugal",
     region: "Europe",
     processing: "2–4 weeks",
     visaType: "Schengen",
@@ -481,8 +480,8 @@ export const VISAS: Visa[] = [
   {
     name: "Poland",
     price: "Rs. 22,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638822304733297705.jpg",
-    href: "https://myownholidays.com/visa/poland-visa/",
+    img: "/images/destinations/638822304733297705.webp",
+    href: "/visa/poland",
     region: "Europe",
     processing: "2–4 weeks",
     visaType: "Schengen",
@@ -490,8 +489,8 @@ export const VISAS: Visa[] = [
   {
     name: "Austria",
     price: "Rs. 22,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638822308317138727.jpg",
-    href: "https://myownholidays.com/visa/austria-visa/",
+    img: "/images/destinations/638822308317138727.webp",
+    href: "/visa/austria",
     region: "Europe",
     processing: "2–4 weeks",
     visaType: "Schengen",
@@ -499,8 +498,8 @@ export const VISAS: Visa[] = [
   {
     name: "Spain",
     price: "Rs. 22,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638822311757767558.jpg",
-    href: "https://myownholidays.com/visa/spain-visa/",
+    img: "/images/destinations/638822311757767558.webp",
+    href: "/visa/spain",
     region: "Europe",
     processing: "2–4 weeks",
     visaType: "Schengen",
@@ -508,8 +507,8 @@ export const VISAS: Visa[] = [
   {
     name: "Hungary",
     price: "Rs. 22,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638822315509190650.jpg",
-    href: "https://myownholidays.com/visa/hungary-visa/",
+    img: "/images/destinations/638822315509190650.webp",
+    href: "/visa/hungary",
     region: "Europe",
     processing: "2–4 weeks",
     visaType: "Schengen",
@@ -517,8 +516,8 @@ export const VISAS: Visa[] = [
   {
     name: "Belgium",
     price: "Rs. 22,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638830925173622523.jpg",
-    href: "https://myownholidays.com/visa/belgium-visa/",
+    img: "/images/destinations/638830925173622523.webp",
+    href: "/visa/belgium",
     region: "Europe",
     processing: "2–4 weeks",
     visaType: "Schengen",
@@ -526,8 +525,8 @@ export const VISAS: Visa[] = [
   {
     name: "Bulgaria",
     price: "Rs. 22,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638830932799256438.jpg",
-    href: "https://myownholidays.com/visa/bulgaria-visa/",
+    img: "/images/destinations/638830932799256438.webp",
+    href: "/visa/bulgaria",
     region: "Europe",
     processing: "2–4 weeks",
     visaType: "Schengen",
@@ -535,8 +534,8 @@ export const VISAS: Visa[] = [
   {
     name: "Croatia",
     price: "Rs. 22,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638830935381182946.jpg",
-    href: "https://myownholidays.com/visa/croatia-visa/",
+    img: "/images/destinations/638830935381182946.webp",
+    href: "/visa/croatia",
     region: "Europe",
     processing: "2–4 weeks",
     visaType: "Schengen",
@@ -544,8 +543,8 @@ export const VISAS: Visa[] = [
   {
     name: "Denmark",
     price: "Rs. 22,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638830938824428969.jpg",
-    href: "https://myownholidays.com/visa/denmark-visa/",
+    img: "/images/destinations/638830938824428969.webp",
+    href: "/visa/denmark",
     region: "Europe",
     processing: "2–4 weeks",
     visaType: "Schengen",
@@ -553,8 +552,8 @@ export const VISAS: Visa[] = [
   {
     name: "Greece",
     price: "Rs. 22,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638830943722372130.jpg",
-    href: "https://myownholidays.com/visa/greece-visa/",
+    img: "/images/destinations/638830943722372130.webp",
+    href: "/visa/greece",
     region: "Europe",
     processing: "2–4 weeks",
     visaType: "Schengen",
@@ -562,8 +561,8 @@ export const VISAS: Visa[] = [
   {
     name: "Estonia",
     price: "Rs. 22,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638830949109798237.jpg",
-    href: "https://myownholidays.com/visa/estonia-visa/",
+    img: "/images/destinations/638830949109798237.webp",
+    href: "/visa/estonia",
     region: "Europe",
     processing: "2–4 weeks",
     visaType: "Schengen",
@@ -571,8 +570,8 @@ export const VISAS: Visa[] = [
   {
     name: "Finland",
     price: "Rs. 22,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638830951127719568.jpg",
-    href: "https://myownholidays.com/visa/finland-visa/",
+    img: "/images/destinations/638830951127719568.webp",
+    href: "/visa/finland",
     region: "Europe",
     processing: "2–4 weeks",
     visaType: "Schengen",
@@ -580,8 +579,8 @@ export const VISAS: Visa[] = [
   {
     name: "Latvia",
     price: "Rs. 22,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638830968045816719.jpg",
-    href: "https://myownholidays.com/visa/latvia-visa/",
+    img: "/images/destinations/638830968045816719.webp",
+    href: "/visa/latvia",
     region: "Europe",
     processing: "2–4 weeks",
     visaType: "Schengen",
@@ -589,8 +588,8 @@ export const VISAS: Visa[] = [
   {
     name: "Luxembourg",
     price: "Rs. 22,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638830970554626958.jpg",
-    href: "https://myownholidays.com/visa/luxembourg-visa/",
+    img: "/images/destinations/638830970554626958.webp",
+    href: "/visa/luxembourg",
     region: "Europe",
     processing: "2–4 weeks",
     visaType: "Schengen",
@@ -598,8 +597,8 @@ export const VISAS: Visa[] = [
   {
     name: "Malta",
     price: "Rs. 22,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638830971908240501.jpg",
-    href: "https://myownholidays.com/visa/malta-visa/",
+    img: "/images/destinations/638830971908240501.webp",
+    href: "/visa/malta",
     region: "Europe",
     processing: "2–4 weeks",
     visaType: "Schengen",
@@ -607,8 +606,8 @@ export const VISAS: Visa[] = [
   {
     name: "Romania",
     price: "Rs. 22,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638830974497199079.jpg",
-    href: "https://myownholidays.com/visa/romania-visa/",
+    img: "/images/destinations/638830974497199079.webp",
+    href: "/visa/romania",
     region: "Europe",
     processing: "2–4 weeks",
     visaType: "Schengen",
@@ -616,8 +615,8 @@ export const VISAS: Visa[] = [
   {
     name: "Sweden",
     price: "Rs. 22,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638830977054442879.jpg",
-    href: "https://myownholidays.com/visa/sweden-visa/",
+    img: "/images/destinations/638830977054442879.webp",
+    href: "/visa/sweden",
     region: "Europe",
     processing: "2–4 weeks",
     visaType: "Schengen",
@@ -625,8 +624,8 @@ export const VISAS: Visa[] = [
   {
     name: "Norway",
     price: "Rs. 22,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638830978368702609.jpg",
-    href: "https://myownholidays.com/visa/norway-visa/",
+    img: "/images/destinations/638830978368702609.webp",
+    href: "/visa/norway",
     region: "Europe",
     processing: "2–4 weeks",
     visaType: "Schengen",
@@ -634,8 +633,8 @@ export const VISAS: Visa[] = [
   {
     name: "Iceland",
     price: "Rs. 22,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638830986840357906.jpg",
-    href: "https://myownholidays.com/visa/iceland-visa/",
+    img: "/images/destinations/638830986840357906.webp",
+    href: "/visa/iceland",
     region: "Europe",
     processing: "2–4 weeks",
     visaType: "Schengen",
@@ -643,8 +642,8 @@ export const VISAS: Visa[] = [
   {
     name: "Liechtenstein",
     price: "Rs. 22,000/-",
-    img: "https://myownholidays.com/source/upload/destination/638830991181170814.jpg",
-    href: "https://myownholidays.com/visa/liechtenstein-visa/",
+    img: "/images/destinations/638830991181170814.webp",
+    href: "/visa/liechtenstein",
     region: "Europe",
     processing: "2–4 weeks",
     visaType: "Schengen",
@@ -652,7 +651,7 @@ export const VISAS: Visa[] = [
   {
     name: "Czech Republic",
     price: "Rs. 2,220/-",
-    img: "https://vf-portal.visafir.com/assets/main-img/1770889633_czech-republic.jpg",
+    img: "/images/destinations/1770889633_czech-republic.webp",
     href: "https://visafir.com/en-IN?guide=CZEC450747",
     region: "Europe",
     processing: "Visa after appointment within 15",
@@ -661,7 +660,7 @@ export const VISAS: Visa[] = [
   {
     name: "Lithuania",
     price: "Rs. 1,988/-",
-    img: "https://vf-portal.visafir.com/assets/main-img/img_697dffefa45ff.jpg",
+    img: "/images/destinations/img_697dffefa45ff.webp",
     href: "https://visafir.com/en-IN?guide=LITH540264",
     region: "Europe",
     processing: "Visa after appointment within 15",
@@ -670,7 +669,7 @@ export const VISAS: Visa[] = [
   {
     name: "Bangladesh",
     price: "Rs. 3,000/-",
-    img: "https://vf-portal.visafir.com/assets/main-img/1778853398_kamal-hossain-9V5dyukvQ20-unsplash.jpg",
+    img: "/images/destinations/1778853398_kamal-hossain-9V5dyukvQ20-unsplash.webp",
     href: "https://visafir.com/en-IN?guide=BANG689731",
     region: "Asia",
     processing: "10 Days",
@@ -679,7 +678,7 @@ export const VISAS: Visa[] = [
   {
     name: "Cyprus",
     price: "Rs. 10,654/-",
-    img: "https://vf-portal.visafir.com/assets/main-img/1769857121_cyprus.jpg",
+    img: "/images/destinations/1769857121_cyprus.webp",
     href: "https://visafir.com/en-IN?guide=CYPR407815",
     region: "Europe",
     processing: "15 Days",
@@ -688,7 +687,7 @@ export const VISAS: Visa[] = [
   {
     name: "Ireland",
     price: "Rs. 9,000/-",
-    img: "https://vf-portal.visafir.com/assets/main-img/1781692372_ireland.jpg",
+    img: "/images/destinations/1781692372_ireland.webp",
     href: "https://visafir.com/en-IN?guide=IREL515863",
     region: "Europe",
     processing: "—",
@@ -697,7 +696,7 @@ export const VISAS: Visa[] = [
   {
     name: "Taiwan",
     price: "Rs. 6,300/-",
-    img: "https://vf-portal.visafir.com/assets/main-img/img_69fc3cf419a3f.jpg",
+    img: "/images/destinations/img_69fc3cf419a3f.webp",
     href: "https://visafir.com/en-IN?guide=TAIW877142",
     region: "Asia",
     processing: "—",
@@ -706,7 +705,7 @@ export const VISAS: Visa[] = [
   {
     name: "Georgia",
     price: "Rs. 3,600/-",
-    img: "https://vf-portal.visafir.com/assets/main-img/img_69844f69df4b3.jpg",
+    img: "/images/destinations/img_69844f69df4b3.webp",
     href: "https://visafir.com/en-IN?guide=GEOR138758",
     region: "Europe",
     processing: "10 Days",
@@ -715,7 +714,7 @@ export const VISAS: Visa[] = [
   {
     name: "Azerbaijan",
     price: "Rs. 3,300/-",
-    img: "https://vf-portal.visafir.com/assets/main-img/img_69844cc875d9a.jpg",
+    img: "/images/destinations/img_69844cc875d9a.webp",
     href: "https://visafir.com/en-IN?guide=AZER200717",
     region: "Asia",
     processing: "3-5 Days",
@@ -724,7 +723,7 @@ export const VISAS: Visa[] = [
   {
     name: "Qatar",
     price: "Rs. 3,500/-",
-    img: "https://vf-portal.visafir.com/assets/main-img/img_6980ac2273f50.jpg",
+    img: "/images/destinations/img_6980ac2273f50.webp",
     href: "https://visafir.com/en-IN?guide=QATA595577",
     region: "Middle East",
     processing: "3-4 Days",
@@ -733,7 +732,7 @@ export const VISAS: Visa[] = [
   {
     name: "Bahrain",
     price: "Rs. 5,500/-",
-    img: "https://vf-portal.visafir.com/assets/main-img/img_6980af4479290.jpg",
+    img: "/images/destinations/img_6980af4479290.webp",
     href: "https://visafir.com/en-IN?guide=BAHR489966",
     region: "Middle East",
     processing: "5-6 Days",
@@ -742,7 +741,7 @@ export const VISAS: Visa[] = [
   {
     name: "Cambodia",
     price: "Rs. 3,108/-",
-    img: "https://vf-portal.visafir.com/assets/main-img/img_69fc61b5da88b.jpg",
+    img: "/images/destinations/img_69fc61b5da88b.webp",
     href: "https://visafir.com/en-IN?guide=CAMB776706",
     region: "Asia",
     processing: "3 Days",
@@ -751,7 +750,7 @@ export const VISAS: Visa[] = [
   {
     name: "Colombia",
     price: "Rs. 8,499/-",
-    img: "https://vf-portal.visafir.com/assets/main-img/img_69844c3040b22.jpg",
+    img: "/images/destinations/img_69844c3040b22.webp",
     href: "https://visafir.com/en-IN?guide=COLO843479",
     region: "Americas",
     processing: "30-45 Days",
@@ -760,7 +759,7 @@ export const VISAS: Visa[] = [
   {
     name: "Hong Kong",
     price: "Rs. 1,100/-",
-    img: "https://vf-portal.visafir.com/assets/main-img/img_6980b152612a8.jpg",
+    img: "/images/destinations/img_6980b152612a8.webp",
     href: "https://visafir.com/en-IN?guide=HONG354696",
     region: "Asia",
     processing: "1 Days",
@@ -769,7 +768,7 @@ export const VISAS: Visa[] = [
   {
     name: "Kenya",
     price: "Rs. 4,968/-",
-    img: "https://vf-portal.visafir.com/assets/main-img/img_69842b7c80590.jpg",
+    img: "/images/destinations/img_69842b7c80590.webp",
     href: "https://visafir.com/en-IN?guide=KENY927267",
     region: "Africa",
     processing: "—",
@@ -778,7 +777,7 @@ export const VISAS: Visa[] = [
   {
     name: "Morocco",
     price: "Rs. 11,262/-",
-    img: "https://vf-portal.visafir.com/assets/main-img/img_69842d0dce600.jpg",
+    img: "/images/destinations/img_69842d0dce600.webp",
     href: "https://visafir.com/en-IN?guide=MORO654087",
     region: "Africa",
     processing: "5 Days",
@@ -787,7 +786,7 @@ export const VISAS: Visa[] = [
   {
     name: "Uzbekistan",
     price: "Rs. 4,992/-",
-    img: "https://vf-portal.visafir.com/assets/main-img/img_69fc678d2d608.jpg",
+    img: "/images/destinations/img_69fc678d2d608.webp",
     href: "https://visafir.com/en-IN?guide=UZBE799130",
     region: "Asia",
     processing: "—",

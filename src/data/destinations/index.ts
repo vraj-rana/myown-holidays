@@ -1,115 +1,175 @@
 import { DestinationData } from "./types";
-import { usaDestinationData } from "./usa";
-import { ukDestinationData } from "./uk";
-import { canadaDestinationData } from "./canada";
-import { australiaDestinationData } from "./australia";
-import { chinaDestinationData } from "./china";
-import { japanDestinationData } from "./japan";
-import { turkeyDestinationData } from "./turkey";
-import { brazilDestinationData } from "./brazil";
-import { philippinesDestinationData } from "./philippines";
-import { vietnamDestinationData } from "./vietnam";
-import { bangladeshDestinationData } from "./bangladesh";
-import { cyprusDestinationData } from "./cyprus";
-import { irelandDestinationData } from "./ireland";
-import { taiwanDestinationData } from "./taiwan";
-import { allSchengenDestinations } from "./schengenData";
-import { allEvisaDestinations } from "./evisaData";
-import { allFinal4Destinations } from "./final4Data";
 
 export * from "./types";
-export { usaDestinationData } from "./usa";
-export { ukDestinationData } from "./uk";
-export { canadaDestinationData } from "./canada";
-export { australiaDestinationData } from "./australia";
-export { chinaDestinationData } from "./china";
-export { japanDestinationData } from "./japan";
-export { turkeyDestinationData } from "./turkey";
-export { brazilDestinationData } from "./brazil";
-export { philippinesDestinationData } from "./philippines";
-export { vietnamDestinationData } from "./vietnam";
-export { bangladeshDestinationData } from "./bangladesh";
-export { cyprusDestinationData } from "./cyprus";
-export { irelandDestinationData } from "./ireland";
-export { taiwanDestinationData } from "./taiwan";
-export * from "./schengenData";
-export * from "./evisaData";
-export * from "./final4Data";
 
-export const destinationsDataMap: Record<string, DestinationData> = {
-  // Batch 1: Sticker Visa Destinations
-  usa: usaDestinationData,
-  "united-states": usaDestinationData,
-
-  uk: ukDestinationData,
-  "united-kingdom": ukDestinationData,
-
-  canada: canadaDestinationData,
-
-  china: chinaDestinationData,
-
-  japan: japanDestinationData,
-
-  turkey: turkeyDestinationData,
-
-  brazil: brazilDestinationData,
-
-  philippines: philippinesDestinationData,
-
-  vietnam: vietnamDestinationData,
-
-  bangladesh: bangladeshDestinationData,
-
-  cyprus: cyprusDestinationData,
-
-  ireland: irelandDestinationData,
-
-  taiwan: taiwanDestinationData,
-
-  // Previously created
-  australia: australiaDestinationData,
+const individualSlugs: Record<string, string> = {
+  usa: "usa",
+  "united-states": "usa",
+  uk: "uk",
+  "united-kingdom": "uk",
+  canada: "canada",
+  australia: "australia",
+  china: "china",
+  japan: "japan",
+  turkey: "turkey",
+  brazil: "brazil",
+  philippines: "philippines",
+  vietnam: "vietnam",
+  bangladesh: "bangladesh",
+  cyprus: "cyprus",
+  ireland: "ireland",
+  taiwan: "taiwan",
 };
 
-// Register all 28 Schengen destinations (Batch 2)
-allSchengenDestinations.forEach((item) => {
-  destinationsDataMap[item.slug] = item;
-  if (item.slug === "europe") {
-    destinationsDataMap["europe-schengen"] = item;
-    destinationsDataMap["schengen"] = item;
-  }
-  if (item.slug === "czech-republic") {
-    destinationsDataMap["czech"] = item;
-  }
-});
+const schengenSlugs = new Set([
+  "europe",
+  "europe-schengen",
+  "schengen",
+  "switzerland",
+  "france",
+  "germany",
+  "italy",
+  "netherlands",
+  "portugal",
+  "poland",
+  "austria",
+  "spain",
+  "hungary",
+  "belgium",
+  "bulgaria",
+  "croatia",
+  "denmark",
+  "greece",
+  "estonia",
+  "finland",
+  "latvia",
+  "luxembourg",
+  "malta",
+  "romania",
+  "sweden",
+  "norway",
+  "iceland",
+  "liechtenstein",
+  "czech-republic",
+  "czech",
+  "lithuania",
+]);
 
-// Register all 25 e-Visa destinations (Batch 3)
-allEvisaDestinations.forEach((item) => {
-  destinationsDataMap[item.slug] = item;
-  // Aliases for user convenience & compatibility
-  if (item.slug === "dubai") {
-    destinationsDataMap["uae"] = item;
-    destinationsDataMap["dubai-uae"] = item;
-  }
-  if (item.slug === "sri-lanka") {
-    destinationsDataMap["srilanka"] = item;
-  }
-  if (item.slug === "hong-kong") {
-    destinationsDataMap["hongkong"] = item;
-  }
-  if (item.slug === "saudi-arabia") {
-    destinationsDataMap["saudi"] = item;
-  }
-});
+const evisaSlugs = new Set([
+  "dubai",
+  "uae",
+  "dubai-uae",
+  "singapore",
+  "malaysia",
+  "thailand",
+  "indonesia",
+  "azerbaijan",
+  "georgia",
+  "russia",
+  "sri-lanka",
+  "srilanka",
+  "egypt",
+  "kenya",
+  "oman",
+  "kazakhstan",
+  "uzbekistan",
+  "morocco",
+  "cambodia",
+  "armenia",
+  "hong-kong",
+  "hongkong",
+  "bahrain",
+  "qatar",
+  "kuwait",
+  "saudi-arabia",
+  "saudi",
+  "jordan",
+  "kyrgyzstan",
+  "tajikistan",
+]);
 
-// Register the Final 4 destinations (Batch 4)
-allFinal4Destinations.forEach((item) => {
-  destinationsDataMap[item.slug] = item;
-  if (item.slug === "south-korea") {
-    destinationsDataMap["korea"] = item;
-  }
-});
+const final4Slugs = new Set(["new-zealand", "south-africa", "south-korea", "korea", "colombia"]);
 
-export function getDestinationData(slug: string): DestinationData | null {
+export async function getDestinationData(slug: string): Promise<DestinationData | null> {
   const normalized = slug.toLowerCase().trim();
-  return destinationsDataMap[normalized] || null;
+
+  if (individualSlugs[normalized]) {
+    switch (individualSlugs[normalized]) {
+      case "usa":
+        return (await import("./usa")).usaDestinationData;
+      case "uk":
+        return (await import("./uk")).ukDestinationData;
+      case "canada":
+        return (await import("./canada")).canadaDestinationData;
+      case "australia":
+        return (await import("./australia")).australiaDestinationData;
+      case "china":
+        return (await import("./china")).chinaDestinationData;
+      case "japan":
+        return (await import("./japan")).japanDestinationData;
+      case "turkey":
+        return (await import("./turkey")).turkeyDestinationData;
+      case "brazil":
+        return (await import("./brazil")).brazilDestinationData;
+      case "philippines":
+        return (await import("./philippines")).philippinesDestinationData;
+      case "vietnam":
+        return (await import("./vietnam")).vietnamDestinationData;
+      case "bangladesh":
+        return (await import("./bangladesh")).bangladeshDestinationData;
+      case "cyprus":
+        return (await import("./cyprus")).cyprusDestinationData;
+      case "ireland":
+        return (await import("./ireland")).irelandDestinationData;
+      case "taiwan":
+        return (await import("./taiwan")).taiwanDestinationData;
+    }
+  }
+
+  if (schengenSlugs.has(normalized)) {
+    const { allSchengenDestinations } = await import("./schengenData");
+    for (const item of allSchengenDestinations) {
+      if (item.slug === normalized) return item;
+      if (
+        (normalized === "europe-schengen" || normalized === "schengen") &&
+        item.slug === "europe"
+      ) {
+        return item;
+      }
+      if (normalized === "czech" && item.slug === "czech-republic") {
+        return item;
+      }
+    }
+  }
+
+  if (evisaSlugs.has(normalized)) {
+    const { allEvisaDestinations } = await import("./evisaData");
+    for (const item of allEvisaDestinations) {
+      if (item.slug === normalized) return item;
+      if ((normalized === "uae" || normalized === "dubai-uae") && item.slug === "dubai") {
+        return item;
+      }
+      if (normalized === "srilanka" && item.slug === "sri-lanka") {
+        return item;
+      }
+      if (normalized === "hongkong" && item.slug === "hong-kong") {
+        return item;
+      }
+      if (normalized === "saudi" && item.slug === "saudi-arabia") {
+        return item;
+      }
+    }
+  }
+
+  if (final4Slugs.has(normalized)) {
+    const { allFinal4Destinations } = await import("./final4Data");
+    for (const item of allFinal4Destinations) {
+      if (item.slug === normalized) return item;
+      if (normalized === "korea" && item.slug === "south-korea") {
+        return item;
+      }
+    }
+  }
+
+  return null;
 }

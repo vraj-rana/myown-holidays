@@ -551,7 +551,7 @@ export function DestinationJourneyStack({ data }: DestinationJourneyStackProps) 
                   >
                     <div className="flex items-center gap-3">
                       <span
-                        className={`text-sm font-mono font-black ${
+                        className={`text-sm font-mono font-bold ${
                           isActive
                             ? "text-[#560591]"
                             : isPassed
@@ -603,11 +603,11 @@ export function DestinationJourneyStack({ data }: DestinationJourneyStackProps) 
                       className="w-full flex items-center justify-between text-left cursor-pointer"
                     >
                       <div className="flex items-center gap-4">
-                        <span className="text-xl font-mono font-black opacity-35">
+                        <span className="text-xl font-mono font-bold opacity-35">
                           {step.number}
                         </span>
                         <h3
-                          className={`text-sm font-extrabold uppercase tracking-wider ${isOpen ? "text-[#560591]" : "text-[#082052]"}`}
+                          className={`text-sm font-bold uppercase tracking-wider ${isOpen ? "text-[#560591]" : "text-[#082052]"}`}
                         >
                           {step.title}
                         </h3>
@@ -665,7 +665,7 @@ export function DestinationJourneyStack({ data }: DestinationJourneyStackProps) 
                     key={step.number}
                     className={`absolute left-0 right-0 w-full rounded-3xl p-8 text-left border-2 grid grid-cols-[1.1fr_0.9fr] gap-6 h-[370px] transition-all duration-700 ease-cinema shadow-md select-none ${
                       isActive
-                        ? "bg-white border-[#560591] ring-4 ring-[#560591]/5 shadow-xl shadow-[#560591]/5 text-[#082052]"
+                        ? "bg-white border-[#082052] ring-4 ring-[#082052]/10 shadow-xl shadow-[#082052]/10 text-[#082052]"
                         : "bg-[#F8F0E5] border-[#082052]/10 text-[#082052]/80"
                     }`}
                     style={{
@@ -679,11 +679,11 @@ export function DestinationJourneyStack({ data }: DestinationJourneyStackProps) 
                     <div className="flex flex-col justify-center h-full pr-2">
                       <div className="space-y-4">
                         <div className="flex items-center gap-3">
-                          <span className="text-3xl font-mono font-black opacity-30">
+                          <span className="text-3xl font-mono font-bold opacity-30">
                             {step.number}
                           </span>
                           <div
-                            className={`p-2 rounded-lg ${isActive ? "bg-[#560591]/10 text-[#560591]" : "bg-[#082052]/5 text-[#082052]/60"}`}
+                            className={`p-2 rounded-lg ${isActive ? "bg-[#082052]/10 text-[#082052]" : "bg-[#082052]/5 text-[#082052]/60"}`}
                           >
                             <Icon className="h-5 w-5" strokeWidth={2} />
                           </div>
@@ -694,7 +694,7 @@ export function DestinationJourneyStack({ data }: DestinationJourneyStackProps) 
                             {step.title}
                           </h3>
                           <p
-                            className={`text-base sm:text-[1.12rem] leading-relaxed font-sans font-medium ${isActive ? "text-[#082052]/80" : "text-[#082052]/50"}`}
+                            className={`text-base sm:text-[1.12rem] leading-relaxed font-sans font-medium ${isActive ? "text-[#082052]/85" : "text-[#082052]/60"}`}
                           >
                             {step.description}
                           </p>
@@ -706,8 +706,8 @@ export function DestinationJourneyStack({ data }: DestinationJourneyStackProps) 
                     <div
                       className={`border rounded-2xl p-5 flex flex-col justify-center items-center text-center relative overflow-hidden font-mono text-[0.62rem] transition-colors duration-500 ${
                         isActive
-                          ? "bg-[#560591]/5 border-[#560591]/10 text-[#560591]"
-                          : "bg-[#082052]/5 border-[#082052]/10 text-[#082052]"
+                          ? "bg-[#082052]/5 border-[#082052]/15 text-[#082052]"
+                          : "bg-[#082052]/5 border-[#082052]/10 text-[#082052]/60"
                       }`}
                     >
                       {renderIllustration(step.number)}
@@ -722,4 +722,3 @@ export function DestinationJourneyStack({ data }: DestinationJourneyStackProps) 
     </div>
   );
 }
-export default DestinationJourneyStack;

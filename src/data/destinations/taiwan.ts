@@ -25,10 +25,10 @@ export const taiwanDestinationData: DestinationData = {
     titleLines: ["TAIWAN"],
     supportingText:
       "Expert visa advisory for Taiwan. From checking free ROC Travel Authorization (TAC) eligibility to BOCA online lodgement and TECC counter submission, we ensure flawless processing.",
-    bgImage: "https://vf-portal.visafir.com/assets/main-img/img_69fc3cf419a3f.jpg",
+    bgImage: "/images/destinations/img_69fc3cf419a3f.jpg",
     carouselImages: [
       {
-        src: "https://vf-portal.visafir.com/assets/main-img/img_69fc3cf419a3f.jpg",
+        src: "/images/destinations/img_69fc3cf419a3f.jpg",
         location: "Taipei 101 & Skyline, Taiwan",
       },
       {

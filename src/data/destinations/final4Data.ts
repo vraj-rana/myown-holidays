@@ -1,7 +1,7 @@
 import { buildEvisaDestination } from "./evisaHelper";
 
 // 1. New Zealand
-export const newZealandDestinationData = buildEvisaDestination({
+const newZealandDestinationData = buildEvisaDestination({
   country: "New Zealand",
   countryCode: "NZ",
   slug: "new-zealand",
@@ -53,7 +53,7 @@ export const newZealandDestinationData = buildEvisaDestination({
 });
 
 // 2. South Africa
-export const southAfricaDestinationData = buildEvisaDestination({
+const southAfricaDestinationData = buildEvisaDestination({
   country: "South Africa",
   countryCode: "ZA",
   slug: "south-africa",
@@ -105,7 +105,7 @@ export const southAfricaDestinationData = buildEvisaDestination({
 });
 
 // 3. South Korea
-export const southKoreaDestinationData = buildEvisaDestination({
+const southKoreaDestinationData = buildEvisaDestination({
   country: "South Korea",
   countryCode: "KR",
   slug: "south-korea",
@@ -157,7 +157,7 @@ export const southKoreaDestinationData = buildEvisaDestination({
 });
 
 // 4. Colombia
-export const colombiaDestinationData = buildEvisaDestination({
+const colombiaDestinationData = buildEvisaDestination({
   country: "Colombia",
   countryCode: "CO",
   slug: "colombia",

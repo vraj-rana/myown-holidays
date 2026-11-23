@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChevronDown } from "lucide-react";
+import { MagneticFlightButton } from "./MagneticFlightButton";
 
-import frameAsset from "@/assets/window-frame.webp";
+import frameAsset from "@/assets/airplane_window_transparent.png";
 import cloudSeaAsset from "@/assets/cloud-sea.webp";
 import sceneUsa from "@/assets/scene-usa.jpg";
 import sceneCanada from "@/assets/scene-canada.jpg";
@@ -44,12 +45,13 @@ export function HeroWindow() {
   const frameRef = useRef<HTMLImageElement>(null);
   const wallRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const bookBtnRef = useRef<HTMLDivElement>(null);
+  const leftHeadlineRef = useRef<HTMLDivElement>(null);
+  const rightHeadlineRef = useRef<HTMLDivElement>(null);
+  const scrollBlockRef = useRef<HTMLDivElement>(null);
   const scrollCloudRef = useRef<HTMLDivElement>(null);
   const fullCloudRef = useRef<HTMLDivElement>(null);
   const dimRef = useRef<HTMLDivElement>(null);
-  const cap1Ref = useRef<HTMLDivElement>(null);
-  const cap2Ref = useRef<HTMLDivElement>(null);
-  const cap3Ref = useRef<HTMLDivElement>(null);
 
   const [index, setIndex] = useState(0);
   const [wiping, setWiping] = useState(false);
@@ -94,49 +96,90 @@ export function HeroWindow() {
           trigger: sectionRef.current,
           start: "top top",
           end: "bottom bottom",
-          scrub: 0.6,
+          scrub: 1.2,
           fastScrollEnd: true,
         },
       });
 
-      gsap.set([cap1Ref.current, cap2Ref.current, cap3Ref.current], {
-        autoAlpha: 0,
-      });
+      // Set initial transform origins for 3D zoom dispersion
+      gsap.set(leftHeadlineRef.current, { transformOrigin: "right center" });
+      gsap.set(rightHeadlineRef.current, { transformOrigin: "left center" });
+      gsap.set(scrollBlockRef.current, { transformOrigin: "right bottom" });
 
-      tl.to(contentRef.current, { opacity: 0, y: -40, duration: 0.15 }, 0)
-        .to(scrollCloudRef.current, { opacity: 1, duration: 0.2 }, 0.05)
+      // Left text zooms in and flies out to the left
+      tl.to(
+        leftHeadlineRef.current,
+        {
+          xPercent: -130,
+          scale: 2.2,
+          opacity: 0,
+          ease: "none",
+          duration: 0.32,
+        },
+        0,
+      )
+        // Right text zooms in and flies out to the right
         .to(
-          scrollCloudRef.current,
-          { xPercent: -15, yPercent: -8, scale: 1.25, duration: 0.95 },
-          0.2,
+          rightHeadlineRef.current,
+          {
+            xPercent: 130,
+            scale: 2.2,
+            opacity: 0,
+            ease: "none",
+            duration: 0.32,
+          },
+          0,
         )
+        // Bottom-right scroll indicator zooms in and slides down-right offscreen
+        .to(
+          scrollBlockRef.current,
+          {
+            xPercent: 80,
+            yPercent: 80,
+            scale: 1.4,
+            opacity: 0,
+            ease: "none",
+            duration: 0.25,
+          },
+          0,
+        )
+        // Bottom booking button zooms in and down as window zooms past
+        .to(
+          bookBtnRef.current,
+          {
+            scale: 1.8,
+            yPercent: 60,
+            opacity: 0,
+            ease: "none",
+            duration: 0.25,
+          },
+          0.04,
+        )
+        // Scene image disappears completely so only clouds fill the window
+        .to(scrollCloudRef.current, { opacity: 1, duration: 0.2 }, 0.05)
+        .to(".scene-img", { opacity: 0, duration: 0.2 }, 0.05)
         .to(".scene-blur", { opacity: 0, duration: 0.15 }, 0.05)
         .to(
-          wrapRef.current,
-          { scale: 12.0, rotation: -3, xPercent: -2, yPercent: -1, duration: 0.95 },
+          scrollCloudRef.current,
+          { xPercent: -15, yPercent: -8, scale: 1.25, duration: 0.6 },
           0.2,
         )
-        .to(".scene-img", { scale: 0.18, duration: 0.95 }, 0.2)
-        .to(frameRef.current, { opacity: 0, filter: "blur(6px)", duration: 0.5 }, 0.5)
-        .to(wallRef.current, { opacity: 0, filter: "blur(4px)", duration: 0.5 }, 0.5)
+        // Window zoom: steady and immersive across the full scroll
+        .to(
+          wrapRef.current,
+          { scale: 12.0, rotation: -3, xPercent: -2, yPercent: -1, duration: 0.6 },
+          0.2,
+        )
+        .to(".scene-img", { scale: 0.18, duration: 0.6 }, 0.2)
+        .to(frameRef.current, { opacity: 0, duration: 0.3 }, 0.45)
+        .to(wallRef.current, { opacity: 0, duration: 0.3 }, 0.45)
         .to(
           fullCloudRef.current,
-          { opacity: 1, scale: 1.35, xPercent: -18, yPercent: -10, duration: 0.6 },
-          0.5,
+          { opacity: 1, scale: 1.35, xPercent: -18, yPercent: -10, duration: 0.35 },
+          0.45,
         )
-        // CAPTION 1: Fades in, holds steadily on screen, fades completely out
-        .to(cap1Ref.current, { autoAlpha: 1, duration: 0.1 }, 1.0)
-        .to(cap1Ref.current, { autoAlpha: 0, duration: 0.08 }, 1.45)
-        // CLEAR PAUSE (1.53 - 1.85): Pure cloud drift, zero text on screen, impossible to overlap
-        // CAPTION 2: Starts only after the pause has finished
-        .to(cap2Ref.current, { autoAlpha: 1, duration: 0.1 }, 1.85)
-        .to(cap2Ref.current, { autoAlpha: 0, duration: 0.08 }, 2.3)
-        // CLEAR PAUSE (2.38 - 2.70): Pure cloud drift, zero text on screen, impossible to overlap
-        // CAPTION 3: Starts only after the pause has finished
-        .to(cap3Ref.current, { autoAlpha: 1, duration: 0.1 }, 2.7)
-        .to(cap3Ref.current, { autoAlpha: 0, duration: 0.08 }, 3.15)
-        // Smooth fade into next section background
-        .to(dimRef.current, { opacity: 1, duration: 0.15 }, 3.25);
+        // Zoom seamlessly into #F8F0E5 color background for next section
+        .to(dimRef.current, { opacity: 1, duration: 0.25 }, 0.75);
     }, sectionRef);
 
     return () => ctx.revert();
@@ -157,11 +200,11 @@ export function HeroWindow() {
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top top",
-          end: "+=420",
-          scrub: true,
+          end: "+=1100",
+          scrub: 1.2,
           invalidateOnRefresh: true,
         },
-        ease: "power2.inOut",
+        ease: "none",
         x: () => {
           const vw = window.innerWidth;
           const slot = document.getElementById("navbar-brand-slot");
@@ -208,17 +251,17 @@ export function HeroWindow() {
   }, []);
 
   return (
-    <section id="home" ref={sectionRef} className="theme-dark relative h-[500vh] bg-background">
+    <section id="home" ref={sectionRef} className="theme-dark relative h-[420vh] bg-background">
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         {/* Cabin wall ambience */}
         <div ref={wallRef} className="absolute inset-0 cabin-wall" />
 
-        {/* Window stage: responsive small on mobile, full edge-to-edge max(100vw,220vh) on desktop */}
+        {/* Window stage: edge-to-edge max(100vw, 215vh) across all viewports to guarantee 100% vertical and horizontal coverage */}
         <div className="absolute inset-0">
-          <div className="absolute left-1/2 top-1/2 w-[max(68vw,145vh)] -translate-x-[50.45%] -translate-y-[49.15%] md:w-[max(100vw,220vh)] md:-translate-x-1/2 md:-translate-y-[49.1%]">
+          <div className="absolute left-1/2 top-1/2 w-[max(100vw,215vh)] -translate-x-1/2 -translate-y-[49.1%]">
             <div
               ref={wrapRef}
-              className="relative aspect-[1487/703] w-[max(68vw,145vh)] will-change-transform md:w-[max(100vw,220vh)]"
+              className="relative aspect-[1487/703] w-[max(100vw,215vh)] will-change-transform"
               style={{ transformOrigin: "50.5% 49.1%" }}
             >
               <svg className="absolute h-0 w-0" aria-hidden="true">
@@ -293,82 +336,131 @@ export function HeroWindow() {
                 className="pointer-events-none absolute inset-0 h-full w-full select-none"
                 decoding="async"
               />
+
+              {/* Interactive Magnetic Flight Button (resting directly at the bottom rim of the airplane window) */}
+              <div
+                ref={bookBtnRef}
+                className="pointer-events-auto absolute left-[50.5%] top-[79.5%] -translate-x-1/2 -translate-y-1/2 z-30"
+              >
+                <div style={{ transform: "translateX(14px) translateY(-5px)" }}>
+                  <MagneticFlightButton
+                    text="Book your Visa"
+                    href="#gallery"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
+        {/* Hero Overlay Content: Exact 1:1 layout matching reference image and user adjustments */}
         <div
           ref={contentRef}
-          className="pointer-events-none absolute inset-0 flex flex-col justify-between px-4 sm:px-8 md:px-16 pt-[16.5vh] pb-[16vh] sm:pt-[17vh] sm:pb-[16.5vh] md:py-28"
+          className="pointer-events-none absolute inset-0 z-20 mx-auto w-full max-w-[1600px]"
         >
-          <div className="pointer-events-auto mx-auto w-full max-w-[1350px] px-0 text-left">
-            <h1 className="display-xl rise max-w-[16ch] text-[clamp(1.15rem,3.6vw,2.92rem)] md:text-[clamp(1.5rem,3.2vw,2.92rem)] leading-[1.18] md:leading-[1.22]">
-              Your Journey,
-              <br />
-              Our Commitment to
-              <br />
-              Excellence
-              <span className="mt-[0.45em] sm:mt-[0.55em] block text-[0.88em]">
-                – <span style={{ color: "#4F46E5" }}>My Own Holidays</span>
-              </span>
-            </h1>
+          {/* Top-Left Headline: 2 lines ("your journey / our commitment") */}
+          <div
+            id="hero-left-headline"
+            className="pointer-events-auto absolute text-left"
+            style={{
+              top: "40vh",
+              transform: "translateY(-95px)",
+              right: "calc(50% + 23.2vh)",
+            }}
+          >
+            <div ref={leftHeadlineRef} className="will-change-transform">
+              <h1
+                className="font-clash text-white tracking-[-0.025em] leading-[0.98] drop-shadow-[0_2px_20px_rgba(0,0,0,0.65)] whitespace-nowrap"
+                style={{
+                  fontSize: "clamp(1.8rem, 3.8vw, 4.3rem)",
+                  fontWeight: 500,
+                }}
+              >
+                <span className="block" style={{ transform: "translateX(-49px)" }}>
+                  your journey
+                </span>
+                <span className="block" style={{ transform: "translateX(-49px)" }}>
+                  our commitment
+                </span>
+              </h1>
+            </div>
           </div>
 
-          <div className="pointer-events-auto mx-auto flex w-full max-w-[1350px] px-0 items-end justify-between">
-            {/* Scroll down indicator button (desktop & tablet) */}
-            <div className="hidden sm:flex items-center">
+          {/* Middle-Right Headline: 2 lines ("Pick your destination / [Country]") */}
+          <div
+            id="hero-right-headline"
+            className="pointer-events-auto absolute text-left"
+            style={{
+              top: "59.5vh",
+              left: "calc(50% + 26.6vh + 10px)",
+            }}
+          >
+            <div ref={rightHeadlineRef} className="will-change-transform">
+              <h2
+                className="font-clash text-white tracking-[-0.025em] leading-[0.98] drop-shadow-[0_2px_20px_rgba(0,0,0,0.65)] whitespace-nowrap flex flex-col"
+                style={{
+                  fontSize: "clamp(1.4rem, 3.2vw, 3.6rem)",
+                  fontWeight: 500,
+                }}
+              >
+                <span
+                  className="block text-white/90 text-left"
+                  style={{ transform: "translateX(6px)" }}
+                >
+                  Pick your destination
+                </span>
+                <span
+                  className="w-full text-right block"
+                  style={{ transform: "translateX(6px) translateY(1px)" }}
+                >
+                  <span
+                    key={ROTATING[rotate]}
+                    className="inline-block text-white rise"
+                    style={{ fontWeight: 600, transform: "translateX(-53px)" }}
+                  >
+                    {ROTATING[rotate]}
+                  </span>
+                </span>
+              </h2>
+            </div>
+          </div>
+
+          {/* Bottom-Right Scroll Block: Full horizontal white line + SCROLL DOWN + TO START THE JOURNEY */}
+          <div
+            ref={scrollBlockRef}
+            className="pointer-events-auto absolute right-6 sm:right-12 md:right-16 lg:right-20 xl:right-24 bottom-[6vh] sm:bottom-[7vh] md:bottom-[7.5vh] w-full max-w-[360px] sm:max-w-[440px] flex flex-col items-end text-right will-change-transform"
+          >
+            {/* Full horizontal line */}
+            <div className="w-full h-[1.5px] bg-white/80 mb-3 sm:mb-3.5 shadow-sm" />
+
+            {/* Action row with SCROLL DOWN button and TO START THE JOURNEY */}
+            <div className="w-full flex items-center justify-between text-white font-clash tracking-[0.18em] uppercase text-[0.7rem] sm:text-[0.76rem]">
               <button
                 type="button"
                 onClick={() => {
-                  window.scrollTo({
-                    top: window.innerHeight * 1.5,
-                    behavior: "smooth",
-                  });
-                }}
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 backdrop-blur-md px-4 py-2 text-[0.62rem] font-bold uppercase tracking-[0.2em] text-white/90 hover:text-white hover:bg-white/20 transition-all cursor-pointer shadow-lg active:scale-95"
-              >
-                <span>Scroll to explore</span>
-                <ChevronDown className="h-3.5 w-3.5 animate-bounce text-white" />
-              </button>
-            </div>
-
-            {/* Destination Selector & CTA + Mobile Scroll Guide */}
-            <div className="rise flex max-w-md flex-col items-end gap-2.5 sm:gap-4 md:gap-5 text-right ml-auto">
-              <div>
-                <p className="display-md text-[clamp(1rem,2.8vw,2.2rem)] md:text-[clamp(1.4rem,2.5vw,2.2rem)]">
-                  Where do you wanna go?
-                </p>
-                <p className="display-md mt-0.5 sm:mt-1 h-[1.2em] text-[clamp(1.15rem,3.4vw,2.5rem)] md:text-[clamp(1.5rem,2.8vw,2.5rem)] text-primary font-semibold">
-                  <span key={ROTATING[rotate]} className="inline-block rise">
-                    {ROTATING[rotate]}
-                  </span>
-                </p>
-              </div>
-
-              <div className="flex flex-col items-end gap-1.5 w-full">
-                <a
-                  href="#countries"
-                  className="max-w-full truncate rounded-full bg-primary px-4 sm:px-7 py-2 sm:py-3 text-[0.6rem] sm:text-[0.68rem] font-semibold uppercase tracking-[0.14em] sm:tracking-[0.2em] text-primary-foreground transition-opacity duration-500 hover:opacity-80 text-center"
-                >
-                  CHOOSE YOUR VISA DESTINATION
-                </a>
-
-                {/* Mobile scroll indicator attached inside window bounds */}
-                <button
-                  type="button"
-                  onClick={() => {
+                  const target = document.getElementById("gallery") || document.getElementById("countries");
+                  if (window.__lenis) {
+                    window.__lenis.scrollTo(target || window.innerHeight * 1.5, { duration: 1.2 });
+                  } else if (target) {
+                    target.scrollIntoView();
+                  } else {
                     window.scrollTo({
                       top: window.innerHeight * 1.5,
-                      behavior: "smooth",
                     });
-                  }}
-                  className="inline-flex sm:hidden items-center gap-1 text-[0.58rem] font-bold uppercase tracking-[0.18em] text-white/80 hover:text-white transition-colors cursor-pointer pt-0.5"
-                  aria-label="Scroll to explore"
-                >
-                  <span>Scroll down</span>
-                  <ChevronDown className="h-3 w-3 animate-bounce text-white" />
-                </button>
-              </div>
+                  }
+                }}
+                className="group inline-flex items-center gap-2 cursor-pointer select-none text-white hover:text-white/80 transition-colors focus:outline-none"
+                aria-label="Scroll down to explore"
+              >
+                <span className="inline-block animate-arrow-down">
+                  <ChevronDown className="w-3.5 h-3.5 text-white stroke-[2.5]" />
+                </span>
+                <span className="font-semibold tracking-[0.18em]">SCROLL DOWN</span>
+              </button>
+
+              <span className="text-white/70 font-normal tracking-[0.16em]">
+                TO START THE JOURNEY
+              </span>
             </div>
           </div>
         </div>
@@ -384,40 +476,10 @@ export function HeroWindow() {
           }}
         />
 
-        {/* Copy revealed while drifting through the clouds */}
-        <div className="pointer-events-none absolute inset-0">
-          <div
-            ref={cap1Ref}
-            className="absolute inset-0 flex items-center justify-center px-4 sm:px-8 text-center opacity-0 will-change-[opacity]"
-          >
-            <p className="display-xl max-w-4xl text-[clamp(1.2rem,3.4vw,2.8rem)] md:text-[clamp(1.5rem,3.4vw,2.8rem)] font-bold leading-[1.4] text-[#082052] drop-shadow-sm">
-              My Own Holidays is a trusted travel company, helping people explore the world since
-              2006.
-            </p>
-          </div>
-          <div
-            ref={cap2Ref}
-            className="absolute inset-0 flex items-center justify-center px-4 sm:px-8 text-center opacity-0 will-change-[opacity]"
-          >
-            <p className="display-xl max-w-4xl text-[clamp(1.2rem,3.4vw,2.8rem)] md:text-[clamp(1.5rem,3.4vw,2.8rem)] font-bold leading-[1.4] text-[#082052] drop-shadow-sm">
-              With 100,000+ happy customers, 20+ destinations, and 3 global branches,
-            </p>
-          </div>
-          <div
-            ref={cap3Ref}
-            className="absolute inset-0 flex items-center justify-center px-4 sm:px-8 text-center opacity-0 will-change-[opacity]"
-          >
-            <p className="display-xl max-w-4xl text-[clamp(1.2rem,3.4vw,2.8rem)] md:text-[clamp(1.5rem,3.4vw,2.8rem)] font-bold leading-[1.4] text-[#082052] drop-shadow-sm">
-              we combine years of experience with passionate expertise to make every journey
-              seamless, memorable, and stress-free.
-            </p>
-          </div>
-        </div>
-
-        {/* Return to the cabin dark for the rest of the page */}
+        {/* Transition into #F8F0E5 background for the next section */}
         <div
           ref={dimRef}
-          className="pointer-events-none absolute inset-0 opacity-0"
+          className="pointer-events-none absolute inset-0 opacity-0 z-20"
           style={{ backgroundColor: "#F8F0E5" }}
         />
       </div>

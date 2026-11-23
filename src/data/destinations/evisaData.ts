@@ -1,7 +1,7 @@
 import { buildEvisaDestination } from "./evisaHelper";
 
 // 1. Dubai (UAE)
-export const dubaiDestinationData = buildEvisaDestination({
+const dubaiDestinationData = buildEvisaDestination({
   country: "Dubai (UAE)",
   countryCode: "AE",
   slug: "dubai",
@@ -53,7 +53,7 @@ export const dubaiDestinationData = buildEvisaDestination({
 });
 
 // 2. Singapore
-export const singaporeDestinationData = buildEvisaDestination({
+const singaporeDestinationData = buildEvisaDestination({
   country: "Singapore",
   countryCode: "SG",
   slug: "singapore",
@@ -80,7 +80,7 @@ export const singaporeDestinationData = buildEvisaDestination({
       location: "Marina Bay Sands & SkyPark, Singapore",
     },
     {
-      src: "https://myownholidays.com/source/upload/destination/638709800734795589.jpeg",
+      src: "/images/destinations/638709800734795589.jpeg",
       location: "Gardens by the Bay & Waterfront, Singapore",
     },
     {
@@ -105,7 +105,7 @@ export const singaporeDestinationData = buildEvisaDestination({
 });
 
 // 3. Malaysia
-export const malaysiaDestinationData = buildEvisaDestination({
+const malaysiaDestinationData = buildEvisaDestination({
   country: "Malaysia",
   countryCode: "MY",
   slug: "malaysia",
@@ -140,7 +140,7 @@ export const malaysiaDestinationData = buildEvisaDestination({
       location: "KLCC Park & City Skyline, Malaysia",
     },
     {
-      src: "https://myownholidays.com/source/upload/destination/638709799954809828.jpeg",
+      src: "/images/destinations/638709799954809828.jpeg",
       location: "Petronas Twin Towers, Kuala Lumpur",
     },
   ],
@@ -159,7 +159,7 @@ export const malaysiaDestinationData = buildEvisaDestination({
 });
 
 // 4. Thailand
-export const thailandDestinationData = buildEvisaDestination({
+const thailandDestinationData = buildEvisaDestination({
   country: "Thailand",
   countryCode: "TH",
   slug: "thailand",
@@ -213,7 +213,7 @@ export const thailandDestinationData = buildEvisaDestination({
 });
 
 // 5. Indonesia
-export const indonesiaDestinationData = buildEvisaDestination({
+const indonesiaDestinationData = buildEvisaDestination({
   country: "Indonesia",
   countryCode: "ID",
   slug: "indonesia",
@@ -267,7 +267,7 @@ export const indonesiaDestinationData = buildEvisaDestination({
 });
 
 // 6. Azerbaijan
-export const azerbaijanDestinationData = buildEvisaDestination({
+const azerbaijanDestinationData = buildEvisaDestination({
   country: "Azerbaijan",
   countryCode: "AZ",
   slug: "azerbaijan",
@@ -290,7 +290,7 @@ export const azerbaijanDestinationData = buildEvisaDestination({
     "https://images.unsplash.com/photo-1578895210405-907db486c111?q=80&w=1600&auto=format&fit=crop",
   carouselImages: [
     {
-      src: "https://vf-portal.visafir.com/assets/main-img/img_69844cc875d9a.jpg",
+      src: "/images/destinations/img_69844cc875d9a.jpg",
       location: "Flame Towers & Baku Boulevard, Azerbaijan",
     },
     {
@@ -319,7 +319,7 @@ export const azerbaijanDestinationData = buildEvisaDestination({
 });
 
 // 7. Georgia
-export const georgiaDestinationData = buildEvisaDestination({
+const georgiaDestinationData = buildEvisaDestination({
   country: "Georgia",
   countryCode: "GE",
   slug: "georgia",
@@ -371,7 +371,7 @@ export const georgiaDestinationData = buildEvisaDestination({
 });
 
 // 8. Russia
-export const russiaDestinationData = buildEvisaDestination({
+const russiaDestinationData = buildEvisaDestination({
   country: "Russia",
   countryCode: "RU",
   slug: "russia",
@@ -423,7 +423,7 @@ export const russiaDestinationData = buildEvisaDestination({
 });
 
 // 9. Sri Lanka
-export const sriLankaDestinationData = buildEvisaDestination({
+const sriLankaDestinationData = buildEvisaDestination({
   country: "Sri Lanka",
   countryCode: "LK",
   slug: "sri-lanka",
@@ -477,7 +477,7 @@ export const sriLankaDestinationData = buildEvisaDestination({
 });
 
 // 10. Egypt
-export const egyptDestinationData = buildEvisaDestination({
+const egyptDestinationData = buildEvisaDestination({
   country: "Egypt",
   countryCode: "EG",
   slug: "egypt",
@@ -529,7 +529,7 @@ export const egyptDestinationData = buildEvisaDestination({
 });
 
 // 11. Kenya
-export const kenyaDestinationData = buildEvisaDestination({
+const kenyaDestinationData = buildEvisaDestination({
   country: "Kenya",
   countryCode: "KE",
   slug: "kenya",
@@ -581,7 +581,7 @@ export const kenyaDestinationData = buildEvisaDestination({
 });
 
 // 12. Oman
-export const omanDestinationData = buildEvisaDestination({
+const omanDestinationData = buildEvisaDestination({
   country: "Oman",
   countryCode: "OM",
   slug: "oman",
@@ -633,7 +633,7 @@ export const omanDestinationData = buildEvisaDestination({
 });
 
 // 13. Kazakhstan
-export const kazakhstanDestinationData = buildEvisaDestination({
+const kazakhstanDestinationData = buildEvisaDestination({
   country: "Kazakhstan",
   countryCode: "KZ",
   slug: "kazakhstan",
@@ -687,7 +687,7 @@ export const kazakhstanDestinationData = buildEvisaDestination({
 });
 
 // 14. Uzbekistan
-export const uzbekistanDestinationData = buildEvisaDestination({
+const uzbekistanDestinationData = buildEvisaDestination({
   country: "Uzbekistan",
   countryCode: "UZ",
   slug: "uzbekistan",
@@ -739,7 +739,7 @@ export const uzbekistanDestinationData = buildEvisaDestination({
 });
 
 // 15. Morocco
-export const moroccoDestinationData = buildEvisaDestination({
+const moroccoDestinationData = buildEvisaDestination({
   country: "Morocco",
   countryCode: "MA",
   slug: "morocco",
@@ -790,7 +790,7 @@ export const moroccoDestinationData = buildEvisaDestination({
 });
 
 // 16. Cambodia
-export const cambodiaDestinationData = buildEvisaDestination({
+const cambodiaDestinationData = buildEvisaDestination({
   country: "Cambodia",
   countryCode: "KH",
   slug: "cambodia",
@@ -843,7 +843,7 @@ export const cambodiaDestinationData = buildEvisaDestination({
 });
 
 // 17. Armenia
-export const armeniaDestinationData = buildEvisaDestination({
+const armeniaDestinationData = buildEvisaDestination({
   country: "Armenia",
   countryCode: "AM",
   slug: "armenia",
@@ -895,7 +895,7 @@ export const armeniaDestinationData = buildEvisaDestination({
 });
 
 // 18. Hong Kong
-export const hongKongDestinationData = buildEvisaDestination({
+const hongKongDestinationData = buildEvisaDestination({
   country: "Hong Kong",
   countryCode: "HK",
   slug: "hong-kong",
@@ -947,7 +947,7 @@ export const hongKongDestinationData = buildEvisaDestination({
 });
 
 // 19. Bahrain
-export const bahrainDestinationData = buildEvisaDestination({
+const bahrainDestinationData = buildEvisaDestination({
   country: "Bahrain",
   countryCode: "BH",
   slug: "bahrain",
@@ -999,7 +999,7 @@ export const bahrainDestinationData = buildEvisaDestination({
 });
 
 // 20. Qatar
-export const qatarDestinationData = buildEvisaDestination({
+const qatarDestinationData = buildEvisaDestination({
   country: "Qatar",
   countryCode: "QA",
   slug: "qatar",
@@ -1053,7 +1053,7 @@ export const qatarDestinationData = buildEvisaDestination({
 });
 
 // 21. Kuwait
-export const kuwaitDestinationData = buildEvisaDestination({
+const kuwaitDestinationData = buildEvisaDestination({
   country: "Kuwait",
   countryCode: "KW",
   slug: "kuwait",
@@ -1105,7 +1105,7 @@ export const kuwaitDestinationData = buildEvisaDestination({
 });
 
 // 22. Saudi Arabia
-export const saudiArabiaDestinationData = buildEvisaDestination({
+const saudiArabiaDestinationData = buildEvisaDestination({
   country: "Saudi Arabia",
   countryCode: "SA",
   slug: "saudi-arabia",
@@ -1157,7 +1157,7 @@ export const saudiArabiaDestinationData = buildEvisaDestination({
 });
 
 // 23. Jordan
-export const jordanDestinationData = buildEvisaDestination({
+const jordanDestinationData = buildEvisaDestination({
   country: "Jordan",
   countryCode: "JO",
   slug: "jordan",
@@ -1211,7 +1211,7 @@ export const jordanDestinationData = buildEvisaDestination({
 });
 
 // 24. Kyrgyzstan
-export const kyrgyzstanDestinationData = buildEvisaDestination({
+const kyrgyzstanDestinationData = buildEvisaDestination({
   country: "Kyrgyzstan",
   countryCode: "KG",
   slug: "kyrgyzstan",
@@ -1263,7 +1263,7 @@ export const kyrgyzstanDestinationData = buildEvisaDestination({
 });
 
 // 25. Tajikistan
-export const tajikistanDestinationData = buildEvisaDestination({
+const tajikistanDestinationData = buildEvisaDestination({
   country: "Tajikistan",
   countryCode: "TJ",
   slug: "tajikistan",

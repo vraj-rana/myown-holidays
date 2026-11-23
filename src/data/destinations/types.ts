@@ -1,15 +1,15 @@
-export interface QuickInfoItem {
+interface QuickInfoItem {
   icon: "file" | "calendar" | "clock" | "mapPin" | "shield" | "fingerprint";
   label: string;
   value: string;
 }
 
-export interface CarouselImage {
+interface CarouselImage {
   src: string;
   location: string;
 }
 
-export interface SnapshotCard {
+interface SnapshotCard {
   number: string;
   category: string;
   title: string;
@@ -18,26 +18,26 @@ export interface SnapshotCard {
   iconType: "globe" | "form" | "fingerprint" | "passport" | "approval";
 }
 
-export interface JourneyStep {
+interface JourneyStep {
   number: string;
   title: string;
   description: string;
   tip: string;
 }
 
-export interface DocumentItem {
+interface DocumentItem {
   id: string;
   name: string;
   description: string;
 }
 
-export interface VerificationQA {
+interface VerificationQA {
   id: number;
   question: string;
   approach: string;
 }
 
-export interface VerificationMistake {
+interface VerificationMistake {
   title: string;
   description: string;
 }
@@ -47,7 +47,7 @@ export interface FAQItem {
   a: string;
 }
 
-export interface OfficialSource {
+interface OfficialSource {
   title: string;
   url: string;
   authority: string;

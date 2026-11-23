@@ -1,30 +1,40 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { DestinationPage } from "@/components/destination/DestinationPage";
 import { getDestinationData } from "@/data/destinations";
 
 export const Route = createFileRoute("/visa/$country")({
-  loader: ({ params }) => {
-    const data = getDestinationData(params.country);
+  loader: async ({ params }) => {
+    const data = await getDestinationData(params.country);
     if (!data) {
       throw notFound();
     }
-    return data;
+    return { ...data, slug: params.country };
   },
-  head: ({ loaderData }) => ({
-    meta: [
-      {
-        title: `${loaderData?.country || "Destination"} Visa for Indian Citizens — My Own Holidays`,
-      },
-      {
-        name: "description",
-        content: `Expert visa advisory and preparation assistance for ${loaderData?.country || "your destination"} ${loaderData?.visaType || "Visa"}. Guided by My Own Holidays.`,
-      },
-    ],
-  }),
-  component: DynamicVisaRoute,
-});
+  head: ({ loaderData }) => {
+    const country = loaderData?.country || "Destination";
+    const visaType = loaderData?.visaType || "Visa";
+    const slug = loaderData?.slug || "";
+    const canonicalUrl = `https://myownvisa.in/visa/${slug}`;
+    const title = `${country} Visa for Indian Citizens — My Own Holidays`;
+    const description = `Expert visa advisory and preparation assistance for ${country} ${visaType}. Guided by My Own Holidays.`;
+    const ogImage = loaderData?.hero?.bgImage?.startsWith("http")
+      ? loaderData.hero.bgImage
+      : `https://myownvisa.in${loaderData?.hero?.bgImage || "/favicon.png"}`;
 
-function DynamicVisaRoute() {
-  const data = Route.useLoaderData();
-  return <DestinationPage data={data} />;
-}
+    return {
+      links: [{ rel: "canonical", href: canonicalUrl }],
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: canonicalUrl },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:image", content: ogImage },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: ogImage },
+      ],
+    };
+  },
+});

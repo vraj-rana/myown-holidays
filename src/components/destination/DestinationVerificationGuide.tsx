@@ -35,9 +35,17 @@ export function DestinationVerificationGuide({ data }: DestinationVerificationGu
         {/* Two-Column Dialog Layout */}
         <div className="grid gap-6 sm:gap-8 lg:grid-cols-[1.2fr_0.8fr] items-start text-left">
           {/* Left Side: Consular Counter Interview Station (Dark counter window) */}
-          <div className="relative border border-[#082052]/10 bg-[#082052] text-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 space-y-5 sm:space-y-6 shadow-2xl min-h-[320px] sm:min-h-[340px] flex flex-col justify-between overflow-hidden">
+          <div
+            id="active-qa-panel"
+            role="tabpanel"
+            aria-label="Interview question detail and approach"
+            className="relative border border-[#082052]/10 bg-[#082052] text-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 space-y-5 sm:space-y-6 shadow-2xl min-h-[320px] sm:min-h-[340px] flex flex-col justify-between overflow-hidden"
+          >
             {/* Visual Speaker Grill Illustration */}
-            <div className="absolute top-6 right-6 flex flex-col items-center gap-1 opacity-25 select-none">
+            <div
+              className="absolute top-6 right-6 flex flex-col items-center gap-1 opacity-25 select-none"
+              aria-hidden="true"
+            >
               <Volume2 className="h-4.5 w-4.5 text-white" />
               <div className="grid grid-cols-3 gap-0.5 w-max">
                 <div className="w-1 h-1 rounded-full bg-white/60" />
@@ -55,11 +63,11 @@ export function DestinationVerificationGuide({ data }: DestinationVerificationGu
             <div className="space-y-6">
               {/* Station Label Header */}
               <div className="flex items-center gap-3 border-b border-white/10 pb-4">
-                <div className="h-10 w-10 rounded-full bg-[#F8F0E5] flex items-center justify-center text-[#082052] text-xs font-black font-mono">
+                <div className="h-10 w-10 rounded-full bg-[#F8F0E5] flex items-center justify-center text-[#082052] text-xs font-bold font-mono">
                   {data.verification.officerLabel}
                 </div>
                 <div>
-                  <span className="text-xs font-black uppercase tracking-wider text-purple-300 block font-mono">
+                  <span className="text-xs font-bold uppercase tracking-wider text-purple-300 block font-mono">
                     {data.verification.topicLabel}
                   </span>
                 </div>
@@ -68,7 +76,10 @@ export function DestinationVerificationGuide({ data }: DestinationVerificationGu
               {/* Question bubble */}
               {activeQA && (
                 <div className="bg-white/10 border border-white/15 rounded-2xl p-5 flex items-start gap-3">
-                  <MessageSquare className="h-5 w-5 text-purple-300 shrink-0 mt-0.5" />
+                  <MessageSquare
+                    className="h-5 w-5 text-purple-300 shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
                   <p className="text-base sm:text-lg font-bold text-white leading-snug">
                     "{activeQA.question}"
                   </p>
@@ -79,7 +90,7 @@ export function DestinationVerificationGuide({ data }: DestinationVerificationGu
             {/* Approach Advice bubble */}
             {activeQA && (
               <div className="p-5 rounded-2xl bg-[#082052]/40 border border-white/10 font-sans text-sm sm:text-base text-white leading-relaxed font-bold">
-                <span className="font-extrabold uppercase tracking-wider text-purple-300 block text-xs mb-1.5 font-mono">
+                <span className="font-bold uppercase tracking-wider text-purple-300 block text-xs mb-1.5 font-mono">
                   YOUR OPTIMAL APPROACH:
                 </span>
                 <p className="font-semibold text-white/95">{activeQA.approach}</p>
@@ -89,21 +100,24 @@ export function DestinationVerificationGuide({ data }: DestinationVerificationGu
 
           {/* Right Side: Menu List of Questions */}
           <div className="border border-[#082052]/10 rounded-3xl p-6 bg-[#082052]/5 space-y-4 font-sans text-left">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#082052]/50 block font-mono mb-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#082052]/60 block font-mono mb-2">
               Common Questions
             </span>
-            <div className="grid gap-2">
+            <div className="grid gap-2" role="tablist" aria-label="Consular interview questions">
               {qa.map((item) => {
                 const isActive = item.id === activeQAId;
                 return (
                   <button
                     key={item.id}
                     type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-controls="active-qa-panel"
                     onClick={() => setActiveQAId(item.id)}
-                    className={`w-full text-left rounded-xl p-4 border transition-all text-xs sm:text-sm font-bold cursor-pointer ${
+                    className={`w-full text-left rounded-xl p-4 border transition-all text-xs sm:text-sm font-bold cursor-pointer focus-visible:ring-2 focus-visible:ring-[#082052] focus-visible:outline-none min-h-[44px] ${
                       isActive
-                        ? "bg-[#082052] border-[#082052] text-white"
-                        : "bg-transparent border-[#082052]/15 hover:border-[#082052]/40 text-[#082052]/85 hover:bg-[#082052]/5"
+                        ? "bg-[#082052] border-[#082052] text-white shadow-md"
+                        : "bg-white/80 border-[#082052]/15 hover:border-[#082052]/40 text-[#082052]/90 hover:bg-[#082052]/5"
                     }`}
                   >
                     {item.question}
@@ -117,4 +131,3 @@ export function DestinationVerificationGuide({ data }: DestinationVerificationGu
     </section>
   );
 }
-export default DestinationVerificationGuide;

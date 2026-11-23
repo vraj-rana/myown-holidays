@@ -340,7 +340,7 @@ export function DestinationSnapshot({ data }: DestinationSnapshotProps) {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 text-left border-b border-white/10 pb-6">
           <div>
-            <h2 className="display-md text-[clamp(1.9rem,5vw,3.6rem)] text-white font-extrabold leading-tight sm:leading-none font-display tracking-tight uppercase">
+            <h2 className="display-md text-[clamp(1.9rem,5vw,3.6rem)] text-white font-bold leading-tight sm:leading-none font-display tracking-tight uppercase">
               {data.snapshot.title}
             </h2>
           </div>
@@ -354,27 +354,32 @@ export function DestinationSnapshot({ data }: DestinationSnapshotProps) {
           {data.snapshot.cards.map((card, idx) => (
             <div
               key={idx}
-              className="bg-[#F8F0E5] text-[#082052] rounded-2xl sm:rounded-[32px] p-5 sm:p-6 flex flex-col justify-between min-h-[420px] sm:min-h-[470px] border border-[#082052]/5 hover:shadow-xl transition-all duration-300 relative"
+              className="bg-[#F8F0E5] text-[#082052] rounded-2xl sm:rounded-[32px] p-5 sm:p-6 flex flex-col justify-between min-h-[420px] sm:min-h-[470px] border border-[#082052]/10 hover:shadow-2xl hover:-translate-y-1 hover:border-[#082052]/25 transition-all duration-300 relative group"
             >
               <div className="space-y-4">
                 {/* Header Info */}
                 <div className="flex items-center justify-between pb-1 border-b border-[#082052]/10">
                   <span className="font-mono text-xs font-bold opacity-60">{card.number}</span>
-                  <span className="text-xs font-black text-[#082052]">•</span>
+                  <span className="text-xs font-bold text-[#082052]" aria-hidden="true">
+                    •
+                  </span>
                 </div>
 
                 {/* Headings */}
                 <div className="space-y-0.5">
-                  <h3 className="text-lg font-black font-display uppercase tracking-wide leading-none">
+                  <h3 className="text-lg font-bold font-display uppercase tracking-wide leading-none">
                     {card.category}
                   </h3>
-                  <span className="text-xs font-black text-[#560591] block uppercase tracking-wider">
+                  <span className="text-xs font-bold text-primary block uppercase tracking-wider">
                     {card.badge}
                   </span>
                 </div>
 
                 {/* Illustration Area */}
-                <div className="h-36 w-full bg-[#E5DDCF] rounded-2xl overflow-hidden relative flex items-center justify-center border border-[#082052]/10 select-none">
+                <div
+                  className="h-36 w-full bg-[#E5DDCF] rounded-2xl overflow-hidden relative flex items-center justify-center border border-[#082052]/10 select-none"
+                  aria-hidden="true"
+                >
                   {renderSnapshotIllustration(card.iconType, data.country)}
                 </div>
 
@@ -390,4 +395,3 @@ export function DestinationSnapshot({ data }: DestinationSnapshotProps) {
     </section>
   );
 }
-export default DestinationSnapshot;

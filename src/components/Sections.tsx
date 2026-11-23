@@ -1,5 +1,7 @@
-import { Clock, MapPin, Phone } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { Phone } from "lucide-react";
 import { VisaExplorer } from "./VisaExplorer";
+import logoAsset from "@/assets/myown-logo.png";
 
 export function Countries() {
   return (
@@ -17,33 +19,25 @@ export function Countries() {
 const BRANCHES = [
   {
     id: "navsari",
-    name: "Navsari Branch (Head-Office)",
+    name: "Navsari",
     address:
-      "Landmark the mall, 109, near Sayaji Library Road, opp. Harbhole farsan, Madhumati Colony, Navsari, Gujarat 396445",
-    number: "99249 18000",
-    timings: "10 AM to 7 PM",
-    coords: { top: "72%", left: "45%" },
+      "109, Landmark The Mall, Near Sayaji Library Rd, Opp. Harbhole Farsan, Madhumati Colony, Navsari - 396445",
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Landmark+the+mall+109+Madhumati+Colony+Navsari+Gujarat+396445",
   },
   {
     id: "surat",
-    name: "Surat Branch",
+    name: "Surat",
     address:
-      "SF 10, Aagam Emporia, University Rd, near S D Jain School, Vesu, Surat, Gujarat 395007",
-    number: "99249 72000",
-    timings: "10 AM to 7 PM",
-    coords: { top: "35%", left: "30%" },
+      "SF 10, Aagam Emporia, University Rd, Near S D Jain School, Vesu, Surat - 395007",
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=SF+10+Aagam+Emporia+University+Rd+Vesu+Surat+Gujarat+395007",
   },
   {
     id: "bardoli",
-    name: "Bardoli Branch",
-    address: "Central Plaza, 2nd floor, Opp. Krishna Mall, Station road, Bardoli, Gujarat - 394601",
-    number: "99249 18000",
-    timings: "10 AM to 7 PM",
-    coords: { top: "42%", left: "70%" },
+    name: "Bardoli",
+    address:
+      "Central Plaza, 2nd Floor, Opp. Krishna Mall, Station Road, Bardoli - 394601",
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Central+Plaza+Opp+Krishna+Mall+Station+road+Bardoli+Gujarat+394601",
   },
@@ -51,72 +45,228 @@ const BRANCHES = [
 
 export function Contact() {
   return (
-    <section
+    <footer
       id="contact"
-      className="relative bg-background px-4 sm:px-8 md:px-16 py-16 md:py-32 border-t border-[#082052]/5"
+      className="relative bg-background pt-16 sm:pt-20 pb-0 border-t border-[#082052]/10 overflow-hidden"
     >
-      <div className="mx-auto max-w-[1350px]">
-        {/* Header */}
-        <div className="text-left mb-10 sm:mb-16">
-          <h2 className="display-md text-[clamp(2.1rem,4.5vw,3.6rem)] text-[#082052] font-bold leading-tight font-display tracking-tight uppercase">
-            contact us
-          </h2>
+      <div className="mx-auto max-w-[1350px] px-4 sm:px-8 md:px-16">
+        {/* Top Header Row: GET IN TOUCH on left, Logo on right (border removed) */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-2 sm:pb-4">
+          {/* Left: GET IN TOUCH Heading */}
+          <div className="text-left">
+            <h2 className="display-md text-[clamp(2.1rem,4.5vw,3.6rem)] text-[#082052] font-bold leading-tight font-display tracking-tight uppercase">
+              GET IN TOUCH
+            </h2>
+          </div>
+
+          {/* Right: MyOwn Logo */}
+          <div className="flex flex-col sm:items-end text-left sm:text-right">
+            <Link to="/" className="inline-block" aria-label="My Own Holidays Home">
+              <img
+                src={logoAsset}
+                alt="My Own Holidays"
+                width={416}
+                height={174}
+                className="h-12 sm:h-14 md:h-16 w-auto object-contain"
+              />
+            </Link>
+          </div>
         </div>
 
-        {/* 3-Column Side-by-Side Grid */}
-        <div className="grid gap-4 sm:gap-6 lg:gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-          {BRANCHES.map((b) => (
-            <div
-              key={b.id}
-              className="group p-5 sm:p-6 bg-white border border-[#082052]/10 rounded-2xl shadow-sm hover:shadow-md hover:border-[#082052]/20 transition-all duration-300 flex flex-col justify-between"
-            >
-              <div>
-                <h3 className="text-base font-bold text-[#082052] flex items-center gap-2 font-display">
-                  <span className="h-2 w-2 rounded-full bg-red-600 animate-pulse shrink-0" />
-                  {b.name}
-                </h3>
+        {/* Helpline Number on Left above Location Section */}
+        <div className="pt-8 sm:pt-10 pb-3">
+          <a
+            href="tel:9924918000"
+            className="inline-flex items-center gap-2 text-base sm:text-lg md:text-[1.12rem] font-bold text-[#082052] hover:text-blue-700 transition-colors font-sans -translate-y-4"
+            style={{ transform: "translateY(-16px)" }}
+            aria-label="Call My Own Holidays at 99249 18000"
+          >
+            <Phone className="h-4.5 w-4.5 text-[#082052]/80 shrink-0" />
+            <span className="tracking-[0.08em] font-bold">99249 18000</span>
+          </a>
+        </div>
 
-                <div className="mt-4 grid gap-3 text-xs sm:text-[0.82rem] text-[#082052]/80 leading-relaxed font-sans">
-                  <div className="flex items-start gap-2.5">
-                    <MapPin className="h-4 w-4 text-purple-700/80 shrink-0 mt-0.5" />
+        {/* Content Row: Locations on left, Links on right (matching top alignment) */}
+        <div className="flex flex-col lg:flex-row justify-between items-start gap-12 lg:gap-16 xl:gap-24 pt-2 sm:pt-4">
+          {/* Left Side: 3 Addresses Side by Side in 3 equal boxes */}
+          <div className="w-full lg:w-auto">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-6 lg:gap-8 text-left">
+              {BRANCHES.map((b) => (
+                <div
+                  key={b.id}
+                  className="w-full sm:w-[170px] md:w-[190px] lg:w-[205px] flex flex-col justify-start space-y-2.5"
+                >
+                  <h4 className="text-base sm:text-lg md:text-[1.12rem] font-bold text-[#082052] font-display tracking-tight">
+                    {b.name}
+                  </h4>
+                  <a
+                    href={b.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm sm:text-[0.92rem] text-[#082052]/85 leading-relaxed font-sans block hover:text-blue-700 hover:underline transition-colors"
+                    aria-label={`Open Google Maps for ${b.name}`}
+                  >
+                    {b.address}
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right Side: Socials, Services, Others (compact & smaller) */}
+          <div className="w-full lg:w-auto lg:max-w-[340px] shrink-0">
+            <div className="grid grid-cols-3 gap-5 sm:gap-6 text-left">
+              {/* 1. Socials */}
+              <div className="space-y-2.5">
+                <h4 className="text-[0.68rem] sm:text-xs font-bold uppercase tracking-wider text-[#082052]/50 font-sans">
+                  Socials
+                </h4>
+                <ul className="space-y-1.5 text-xs sm:text-[0.8rem] text-[#082052]/70 font-medium font-sans">
+                  <li>
                     <a
-                      href={b.mapsUrl}
+                      href="https://www.instagram.com/myownholidays/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-purple-700 hover:underline transition-all"
+                      className="hover:text-blue-700 hover:underline transition-colors block"
                     >
-                      {b.address}
+                      Instagram
                     </a>
-                  </div>
-
-                  <div className="flex items-center gap-2.5">
-                    <Phone className="h-4 w-4 text-purple-700/80 shrink-0" />
+                  </li>
+                  <li>
                     <a
-                      href={`tel:${b.number.replace(/\s+/g, "")}`}
-                      className="font-bold text-[#082052] hover:text-purple-700 transition-colors"
+                      href="https://www.facebook.com/myownholidays/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-blue-700 hover:underline transition-colors block"
                     >
-                      +91 {b.number}
+                      Facebook
                     </a>
-                  </div>
+                  </li>
+                </ul>
+              </div>
 
-                  <div className="flex items-center gap-2.5">
-                    <Clock className="h-4 w-4 text-purple-700/80 shrink-0" />
-                    <span>Office Timings: {b.timings}</span>
-                  </div>
-                </div>
+              {/* 2. Services */}
+              <div className="space-y-2.5">
+                <h4 className="text-[0.68rem] sm:text-xs font-bold uppercase tracking-wider text-[#082052]/50 font-sans">
+                  Services
+                </h4>
+                <ul className="space-y-1.5 text-xs sm:text-[0.8rem] text-[#082052]/70 font-medium font-sans">
+                  <li>
+                    <a
+                      href="/#countries"
+                      className="hover:text-blue-700 hover:underline transition-colors block"
+                    >
+                      Visa
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="tel:9924918000"
+                      className="hover:text-blue-700 hover:underline transition-colors block"
+                    >
+                      Air-Ticket
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/#countries"
+                      className="hover:text-blue-700 hover:underline transition-colors block"
+                    >
+                      Packages
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="tel:9924918000"
+                      className="hover:text-blue-700 hover:underline transition-colors block"
+                    >
+                      Hotel Booking
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              {/* 3. Others */}
+              <div className="space-y-2.5">
+                <h4 className="text-[0.68rem] sm:text-xs font-bold uppercase tracking-wider text-[#082052]/50 font-sans">
+                  Others
+                </h4>
+                <ul className="space-y-1.5 text-xs sm:text-[0.8rem] text-[#082052]/70 font-medium font-sans">
+                  <li>
+                    <Link
+                      to="/privacy-policy"
+                      className="hover:text-blue-700 hover:underline transition-colors block"
+                    >
+                      Privacy Policy
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      to="/terms"
+                      className="hover:text-blue-700 hover:underline transition-colors block"
+                    >
+                      Terms and Condition
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      to="/refund-policy"
+                      className="hover:text-blue-700 hover:underline transition-colors block"
+                    >
+                      Refund
+                    </Link>
+                  </li>
+                </ul>
               </div>
             </div>
-          ))}
-        </div>
-
-        {/* Subtle branding footer divider */}
-        <div className="hairline mt-16 sm:mt-24 flex flex-col sm:flex-row items-center justify-between gap-4 py-8 text-center sm:text-left">
-          <span className="display-md text-lg text-[#082052]">MyOwn Holidays®</span>
-          <span className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-[#082052]/40">
-            Visa &amp; immigration worldwide
-          </span>
+          </div>
         </div>
       </div>
-    </section>
+
+      {/* Meta row matching reference image THEFIRSTTHELAST */}
+      <div className="mx-auto max-w-[1350px] px-4 sm:px-8 md:px-16 pt-12 sm:pt-16 pb-4 sm:pb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs sm:text-[0.8rem] text-[#082052]/60 font-sans">
+        <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-6">
+          <Link to="/terms" className="hover:text-blue-700 transition-colors">
+            Terms & Conditions
+          </Link>
+          <Link to="/privacy-policy" className="hover:text-blue-700 transition-colors">
+            Privacy Policy
+          </Link>
+          <Link to="/refund-policy" className="hover:text-blue-700 transition-colors">
+            Refund Policy
+          </Link>
+        </div>
+        <div>
+          © 2026 My Own Holidays. All rights reserved.
+        </div>
+      </div>
+
+      {/* Giant Clash Display Wordmark touching screen end to end (Reference: THEFIRSTTHELAST) */}
+      <div className="w-full overflow-hidden select-none pointer-events-none -mb-1 sm:-mb-2 md:-mb-3.5 m-0 p-0 leading-none">
+        <svg
+          viewBox="0 0 1000 118"
+          className="w-full h-auto block"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <text
+            x="500"
+            y="112"
+            textAnchor="middle"
+            fill="#082052"
+            className="font-clash-bold"
+            style={{
+              fontFamily: "'Clash Display', 'ClashDisplay-Bold', sans-serif",
+              fontWeight: 700,
+              fontSize: "116px",
+            }}
+            textLength="992"
+            lengthAdjust="spacing"
+          >
+            MYOWNHOLIDAYS
+          </text>
+        </svg>
+      </div>
+    </footer>
   );
 }

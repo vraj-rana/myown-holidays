@@ -10,52 +10,81 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as DestinationsCountryRouteImport } from './routes/destinations.$country'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VisaCountryRouteImport } from './routes/visa.$country'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
-} as any)
-const DestinationsCountryRoute = DestinationsCountryRouteImport.update({
-  id: '/destinations/$country',
-  path: '/destinations/$country',
+} as any).lazy(() => import('./routes/index.lazy').then((d) => d.Route))
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any).lazy(() =>
+  import('./routes/privacy-policy.lazy').then((d) => d.Route),
+)
+const RefundPolicyRoute = RefundPolicyRouteImport.update({
+  id: '/refund-policy',
+  path: '/refund-policy',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./routes/refund-policy.lazy').then((d) => d.Route))
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./routes/terms.lazy').then((d) => d.Route))
 const VisaCountryRoute = VisaCountryRouteImport.update({
   id: '/visa/$country',
   path: '/visa/$country',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any).lazy(() => import('./routes/visa.$country.lazy').then((d) => d.Route))
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/destinations/$country': typeof DestinationsCountryRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/refund-policy': typeof RefundPolicyRoute
+  '/terms': typeof TermsRoute
   '/visa/$country': typeof VisaCountryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/destinations/$country': typeof DestinationsCountryRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/refund-policy': typeof RefundPolicyRoute
+  '/terms': typeof TermsRoute
   '/visa/$country': typeof VisaCountryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/destinations/$country': typeof DestinationsCountryRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/refund-policy': typeof RefundPolicyRoute
+  '/terms': typeof TermsRoute
   '/visa/$country': typeof VisaCountryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/destinations/$country' | '/visa/$country'
+  fullPaths:
+    '/' | '/privacy-policy' | '/refund-policy' | '/terms' | '/visa/$country'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/destinations/$country' | '/visa/$country'
-  id: '__root__' | '/' | '/destinations/$country' | '/visa/$country'
+  to: '/' | '/privacy-policy' | '/refund-policy' | '/terms' | '/visa/$country'
+  id:
+    | '__root__'
+    | '/'
+    | '/privacy-policy'
+    | '/refund-policy'
+    | '/terms'
+    | '/visa/$country'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  DestinationsCountryRoute: typeof DestinationsCountryRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  RefundPolicyRoute: typeof RefundPolicyRoute
+  TermsRoute: typeof TermsRoute
   VisaCountryRoute: typeof VisaCountryRoute
 }
 
@@ -68,11 +97,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/destinations/$country': {
-      id: '/destinations/$country'
-      path: '/destinations/$country'
-      fullPath: '/destinations/$country'
-      preLoaderRoute: typeof DestinationsCountryRouteImport
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/refund-policy': {
+      id: '/refund-policy'
+      path: '/refund-policy'
+      fullPath: '/refund-policy'
+      preLoaderRoute: typeof RefundPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/visa/$country': {
@@ -87,7 +130,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  DestinationsCountryRoute: DestinationsCountryRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
+  RefundPolicyRoute: RefundPolicyRoute,
+  TermsRoute: TermsRoute,
   VisaCountryRoute: VisaCountryRoute,
 }
 export const routeTree = rootRouteImport

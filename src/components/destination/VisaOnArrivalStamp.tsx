@@ -11,8 +11,12 @@ export const VisaOnArrivalStamp: React.FC<VisaOnArrivalStampProps> = ({ classNam
       title="Visa on Arrival for Indian Passport Holders"
     >
       <img
-        src="/visa-on-arrival-badge.png"
+        src="/visa-on-arrival-badge.webp"
         alt="Visa on Arrival Badge"
+        width={200}
+        height={200}
+        loading="lazy"
+        decoding="async"
         className="w-full h-full object-contain"
         draggable={false}
       />

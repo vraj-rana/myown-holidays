@@ -12,20 +12,22 @@ dist
 dist-ssr
 .output
 .vinxi
+.tanstack
 .tanstack/**
 .nitro
+
 # Environment variables & secrets
-.env
-.env.*
-*.env
-.env.local
-.env.*.local
+.env*
 !.env.example
 .dev.vars
 
 # Cloudflare Wrangler & Vercel
+.wrangler
 .wrangler/
 .vercel/
+
+# Backups & Legacy Assets
+backup-originals/
 
 # Editor directories and files
 .vscode/*

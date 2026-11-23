@@ -1,29 +1,68 @@
 import { useEffect, useState } from "react";
 import logoAsset from "@/assets/myown-logo.png";
+import frameAsset from "@/assets/window-frame.webp";
+import cloudSeaAsset from "@/assets/cloud-sea.webp";
+import sceneUsa from "@/assets/scene-usa.webp";
 
 export function Preloader() {
-  const [gone, setGone] = useState(() => {
-    if (typeof window !== "undefined") {
-      return sessionStorage.getItem("preloader-shown") === "1";
-    }
-    return false;
-  });
+  const [gone, setGone] = useState(false);
   const [fading, setFading] = useState(false);
 
   useEffect(() => {
     if (typeof window !== "undefined" && sessionStorage.getItem("preloader-shown") === "1") {
+      setGone(true);
       return;
     }
-    const a = setTimeout(() => setFading(true), 1600);
-    const b = setTimeout(() => {
-      setGone(true);
-      if (typeof window !== "undefined") {
-        sessionStorage.setItem("preloader-shown", "1");
-      }
-    }, 2700);
+
+    let isMounted = true;
+    let fadeTimer: ReturnType<typeof setTimeout>;
+    let goneTimer: ReturnType<typeof setTimeout>;
+    const startTime = Date.now();
+
+    const criticalImages = [sceneUsa, frameAsset, cloudSeaAsset];
+    const imagePromises = criticalImages.map((src) => {
+      return new Promise<void>((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve();
+        img.onerror = () => resolve();
+        img.src = src;
+        if (img.complete) {
+          resolve();
+        }
+      });
+    });
+
+    const fontsPromise =
+      typeof document !== "undefined" && document.fonts ? document.fonts.ready : Promise.resolve();
+
+    const assetsLoaded = Promise.all([...imagePromises, fontsPromise]);
+    const hardCapTimeout = new Promise((resolve) => setTimeout(resolve, 800));
+
+    Promise.race([assetsLoaded, hardCapTimeout]).then(() => {
+      if (!isMounted) return;
+      const elapsed = Date.now() - startTime;
+      const remainingMin = Math.max(0, 300 - elapsed);
+
+      fadeTimer = setTimeout(() => {
+        if (!isMounted) return;
+        setFading(true);
+
+        goneTimer = setTimeout(() => {
+          if (!isMounted) return;
+          setGone(true);
+          try {
+            sessionStorage.setItem("preloader-shown", "1");
+          } catch {
+            // ignore
+          }
+        }, 400);
+      }, remainingMin);
+    });
+
     return () => {
-      clearTimeout(a);
-      clearTimeout(b);
+      isMounted = false;
+      clearTimeout(fadeTimer);
+      clearTimeout(goneTimer);
     };
   }, []);
 
@@ -41,6 +80,8 @@ export function Preloader() {
           <img
             src={logoAsset}
             alt="MyOwn Holidays"
+            width={416}
+            height={174}
             className="h-auto w-[160px] sm:w-[190px] object-contain brightness-0 invert"
           />
         </div>

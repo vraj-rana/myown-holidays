@@ -50,4 +50,3 @@ export function DestinationPage({ data }: DestinationPageProps) {
     </main>
   );
 }
-export default DestinationPage;

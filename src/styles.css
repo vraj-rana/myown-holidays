@@ -1,6 +1,112 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "lenis/dist/lenis.css";
+
+/* Clash Display Webfonts */
+@font-face {
+  font-family: 'ClashDisplay-Extralight';
+  src: url('/fonts/ClashDisplay-Extralight.woff2') format('woff2');
+  font-weight: 200;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'ClashDisplay-Light';
+  src: url('/fonts/ClashDisplay-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'ClashDisplay-Regular';
+  src: url('/fonts/ClashDisplay-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'ClashDisplay-Medium';
+  src: url('/fonts/ClashDisplay-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'ClashDisplay-Semibold';
+  src: url('/fonts/ClashDisplay-Semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'ClashDisplay-Bold';
+  src: url('/fonts/ClashDisplay-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'ClashDisplay-Variable';
+  src: url('/fonts/ClashDisplay-Variable.woff2') format('woff2');
+  font-weight: 200 700;
+  font-display: swap;
+  font-style: normal;
+}
+
+/* Unified 'Clash Display' family names */
+@font-face {
+  font-family: 'Clash Display';
+  src: url('/fonts/ClashDisplay-Variable.woff2') format('woff2');
+  font-weight: 200 700;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Clash Display';
+  src: url('/fonts/ClashDisplay-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Clash Display';
+  src: url('/fonts/ClashDisplay-Semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Clash Display';
+  src: url('/fonts/ClashDisplay-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Clash Display';
+  src: url('/fonts/ClashDisplay-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'ClashDisplay';
+  src: url('/fonts/ClashDisplay-Variable.woff2') format('woff2');
+  font-weight: 200 700;
+  font-display: swap;
+  font-style: normal;
+}
+
+/* Local Instrument Sans for Magnetic Flight Button */
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('/fonts/InstrumentSans-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+  font-style: normal;
+}
 
 /*
  * Design system — "Cabin" : dark luxury aircraft cabin, champagne accents.
@@ -18,6 +124,7 @@
 
   --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-clash: "Clash Display", "ClashDisplay-Variable", "ClashDisplay", sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -122,6 +229,7 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     scrollbar-color: rgba(8, 32, 82, 0.2) transparent;
+    scroll-behavior: auto !important;
   }
 
   body {
@@ -130,6 +238,7 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     overflow-x: hidden;
+    scroll-behavior: auto !important;
   }
 
   /* Form controls, inputs, selects stay visually consistent with theme */
@@ -178,6 +287,60 @@
   background: color-mix(in oklab, var(--foreground) 6%, transparent);
   border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
   backdrop-filter: blur(18px) saturate(140%);
+}
+
+@utility font-clash {
+  font-family: 'Clash Display', 'ClashDisplay-Variable', 'ClashDisplay', sans-serif;
+}
+
+@utility font-clash-bold {
+  font-family: 'ClashDisplay-Bold', 'Clash Display', sans-serif;
+  font-weight: 700;
+}
+
+@utility font-clash-semibold {
+  font-family: 'ClashDisplay-Semibold', 'Clash Display', sans-serif;
+  font-weight: 600;
+}
+
+@utility font-clash-medium {
+  font-family: 'ClashDisplay-Medium', 'Clash Display', sans-serif;
+  font-weight: 500;
+}
+
+@utility font-clash-regular {
+  font-family: 'ClashDisplay-Regular', 'Clash Display', sans-serif;
+  font-weight: 400;
+}
+
+@utility font-clash-light {
+  font-family: 'ClashDisplay-Light', 'Clash Display', sans-serif;
+  font-weight: 300;
+}
+
+/* Fallback pure CSS classes (always active even if utility compiler misses) */
+.font-clash {
+  font-family: 'Clash Display', 'ClashDisplay-Variable', 'ClashDisplay', sans-serif !important;
+}
+.font-clash-bold {
+  font-family: 'ClashDisplay-Bold', 'Clash Display', sans-serif !important;
+  font-weight: 700 !important;
+}
+.font-clash-semibold {
+  font-family: 'ClashDisplay-Semibold', 'Clash Display', sans-serif !important;
+  font-weight: 600 !important;
+}
+.font-clash-medium {
+  font-family: 'ClashDisplay-Medium', 'Clash Display', sans-serif !important;
+  font-weight: 500 !important;
+}
+.font-clash-regular {
+  font-family: 'ClashDisplay-Regular', 'Clash Display', sans-serif !important;
+  font-weight: 400 !important;
+}
+.font-clash-light {
+  font-family: 'ClashDisplay-Light', 'Clash Display', sans-serif !important;
+  font-weight: 300 !important;
 }
 
 /* Jesko-style geometric display type: tight, heavy, optically large */
@@ -292,4 +455,214 @@
     animation: shine-continuous 3.5s infinite linear;
     pointer-events: none;
   }
+}
+
+/* ==========================================================================
+   Magnetic Flight Hero Button
+   ========================================================================== */
+.flight-magnet-btn {
+  --x: 0px;
+  --y: 0px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), 0 12px 28px rgba(0, 0, 0, 0.25);
+  border: 0;
+  margin: 0;
+  font: inherit;
+  cursor: pointer;
+  transform: translate3d(var(--x), var(--y), 0);
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+  text-decoration: none;
+}
+
+.flight-magnet-pill,
+.flight-magnet-orb {
+  height: 40px;
+  background: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  transition: transform 0.25s ease;
+}
+
+.flight-magnet-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 22px;
+  border-radius: 999px;
+  color: #111111 !important;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  font-family: "Instrument Sans", "Clash Display", system-ui, -apple-system, sans-serif;
+  line-height: 1;
+}
+
+.flight-magnet-orb {
+  width: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #111111 !important;
+}
+
+.flight-magnet-btn:active .flight-magnet-pill {
+  transform: scale(0.97);
+}
+
+.flight-magnet-btn:active .flight-magnet-orb {
+  transform: scale(0.93);
+}
+
+.flight-magnet-btn:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 4px;
+}
+
+/* ---- flipping text ---- */
+.flight-magnet-label {
+  display: inline-flex;
+  transform: translate(calc(var(--x) * 0.14), calc(var(--y) * 0.14));
+  perspective: 500px;
+}
+
+.flight-magnet-ch {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  height: 1.25em;
+  line-height: 1.25em;
+}
+
+.flight-magnet-ch i {
+  display: block;
+  font-style: normal;
+  backface-visibility: hidden;
+}
+
+.flight-magnet-ch i:first-child {
+  transform-origin: 50% 100%;
+}
+
+.flight-magnet-ch i:last-child {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  transform: translateY(110%) rotateX(-70deg);
+  transform-origin: 50% 0;
+}
+
+.flight-magnet-btn.go .flight-magnet-ch i {
+  animation: magnet-roll 0.6s cubic-bezier(0.76, 0, 0.24, 1) both;
+  animation-delay: calc(var(--i) * 22ms);
+}
+
+.flight-magnet-btn.go .flight-magnet-ch i:last-child {
+  opacity: 1;
+  animation-name: magnet-rollin;
+}
+
+@keyframes magnet-roll {
+  to {
+    transform: translateY(-110%) rotateX(70deg);
+  }
+}
+
+@keyframes magnet-rollin {
+  to {
+    transform: none;
+  }
+}
+
+/* ---- plane: flies out top-right, returns from bottom-left ---- */
+.flight-magnet-plane {
+  display: grid;
+  color: #2a211d;
+}
+
+.flight-magnet-plane svg {
+  display: block;
+  transform: rotate(45deg);
+}
+
+.flight-magnet-btn.go .flight-magnet-plane {
+  animation: magnet-fly 0.85s both;
+}
+
+@keyframes magnet-fly {
+  0% {
+    transform: translate(0, 0);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.4);
+  }
+  42% {
+    transform: translate(32px, -32px);
+    animation-timing-function: step-end;
+  }
+  43% {
+    transform: translate(-32px, 32px);
+    animation-timing-function: cubic-bezier(0.1, 0.6, 0.3, 1);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@media (max-width: 640px) {
+  .flight-magnet-btn {
+    padding: 4px;
+    gap: 6px;
+  }
+  .flight-magnet-pill,
+  .flight-magnet-orb {
+    height: 36px;
+  }
+  .flight-magnet-pill {
+    padding: 0 18px;
+    font-size: 13px;
+  }
+  .flight-magnet-orb {
+    width: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flight-magnet-btn.go .flight-magnet-ch i,
+  .flight-magnet-btn.go .flight-magnet-plane {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   Continuous Downward Scroll Arrow Animation
+   ========================================================================== */
+@keyframes scroll-arrow-down {
+  0% {
+    transform: translateY(-5px);
+    opacity: 0.2;
+  }
+  35% {
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(4px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+}
+
+.animate-arrow-down {
+  animation: scroll-arrow-down 1.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }

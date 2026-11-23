@@ -80,19 +80,21 @@ const row2: TestimonialItem[] = [
 
 function TestimonialCard({ quote, name, subtitle, initials, colorClass }: TestimonialItem) {
   return (
-    <div className="w-[270px] sm:w-[350px] md:w-[410px] min-h-[200px] sm:h-[220px] md:h-[235px] flex flex-col justify-between p-5 sm:p-7 md:p-8 bg-white border border-[#1E325E]/10 rounded-2xl sm:rounded-3xl shadow-sm shadow-[#1E325E]/5 hover:shadow-md hover:shadow-[#1E325E]/10 hover:scale-[1.01] transition-all duration-300 shrink-0">
+    <article className="w-[270px] sm:w-[350px] md:w-[410px] min-h-[200px] sm:h-[220px] md:h-[235px] flex flex-col justify-between p-5 sm:p-7 md:p-8 bg-white border border-[#1E325E]/10 rounded-2xl sm:rounded-3xl shadow-sm shadow-[#1E325E]/5 hover:shadow-md hover:shadow-[#1E325E]/10 hover:scale-[1.01] transition-all duration-300 shrink-0 select-none">
       <div>
         <Quote
-          className="h-5 w-5 sm:h-6 sm:w-6 text-[#1E325E]/25 rotate-180 mb-2.5 sm:mb-4 shrink-0"
+          className="h-5 w-5 sm:h-6 sm:w-6 text-[#1E325E]/30 rotate-180 mb-2.5 sm:mb-4 shrink-0"
           strokeWidth={2.5}
+          aria-hidden="true"
         />
-        <p className="text-xs sm:text-[0.9rem] font-medium text-[#1E325E] leading-relaxed font-sans line-clamp-4">
+        <blockquote className="text-xs sm:text-[0.9rem] font-medium text-[#1E325E] leading-relaxed font-sans line-clamp-4 not-italic">
           "{quote}"
-        </p>
+        </blockquote>
       </div>
       <div className="flex items-center gap-3 border-t border-[#1E325E]/10 pt-3.5 sm:pt-4 mt-auto">
         <div
-          className={`h-8 w-8 sm:h-9 sm:w-9 rounded-full flex items-center justify-center text-xs font-black tracking-wider shrink-0 ${colorClass}`}
+          className={`h-8 w-8 sm:h-9 sm:w-9 rounded-full flex items-center justify-center text-xs font-bold tracking-wider shrink-0 ${colorClass}`}
+          aria-hidden="true"
         >
           {initials}
         </div>
@@ -100,12 +102,12 @@ function TestimonialCard({ quote, name, subtitle, initials, colorClass }: Testim
           <p className="text-xs sm:text-[0.9rem] font-bold text-[#1E325E] truncate font-sans">
             {name}
           </p>
-          <p className="text-[0.65rem] sm:text-xs font-bold text-[#1E325E]/60 truncate font-sans mt-0.5">
+          <p className="text-[0.65rem] sm:text-xs font-semibold text-[#1E325E]/70 truncate font-sans mt-0.5">
             {subtitle}
           </p>
         </div>
       </div>
-    </div>
+    </article>
   );
 }
 
@@ -171,7 +173,7 @@ export function Testimonials() {
       <div className="relative w-full overflow-hidden space-y-6 sm:space-y-8 marquee-container z-10">
         {/* Top Row: Right to Left */}
         <div className="relative overflow-hidden w-full py-2">
-          <div className="flex w-max gap-4 sm:gap-6 marquee-track animate-marquee-left hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]">
+          <div className="flex w-max gap-4 sm:gap-6 marquee-track animate-marquee-left hover:[animation-play-state:paused] active:[animation-play-state:paused] focus-within:[animation-play-state:paused]">
             {/* Original Set */}
             {row1.map((item, idx) => (
               <TestimonialCard key={`r1-orig-${idx}`} {...item} />
@@ -185,7 +187,7 @@ export function Testimonials() {
 
         {/* Bottom Row: Left to Right */}
         <div className="relative overflow-hidden w-full py-2">
-          <div className="flex w-max gap-4 sm:gap-6 marquee-track animate-marquee-right hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]">
+          <div className="flex w-max gap-4 sm:gap-6 marquee-track animate-marquee-right hover:[animation-play-state:paused] active:[animation-play-state:paused] focus-within:[animation-play-state:paused]">
             {/* Original Set */}
             {row2.map((item, idx) => (
               <TestimonialCard key={`r2-orig-${idx}`} {...item} />
@@ -200,5 +202,3 @@ export function Testimonials() {
     </section>
   );
 }
-
-export default Testimonials;

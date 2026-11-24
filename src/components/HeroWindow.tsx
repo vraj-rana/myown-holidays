@@ -1,6 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChevronDown } from "lucide-react";
 import { MagneticFlightButton } from "./MagneticFlightButton";
 
@@ -90,169 +88,188 @@ export function HeroWindow() {
     };
   }, [index]);
 
-  /* Cinematic scroll: clouds fill the window, then we fly into them */
+  /* Cinematic scroll & logo flight: deferred until after first paint */
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
+    let ctx: { revert: () => void } | null = null;
+    let isCancelled = false;
 
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        defaults: { ease: "none", autoRound: false },
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: 1.2,
-          fastScrollEnd: true,
-        },
+    const init = async () => {
+      try {
+        const [{ gsap }, { ScrollTrigger }] = await Promise.all([
+          import("gsap"),
+          import("gsap/ScrollTrigger"),
+        ]);
+
+        if (isCancelled || !sectionRef.current) return;
+        gsap.registerPlugin(ScrollTrigger);
+
+        ctx = gsap.context(() => {
+          const mm = gsap.matchMedia();
+
+          mm.add(
+            {
+              isDesktop: "(min-width: 768px)",
+              isMobile: "(max-width: 767px)",
+              reduceMotion: "(prefers-reduced-motion: reduce)",
+            },
+            (context) => {
+              const { reduceMotion } = context.conditions!;
+              if (reduceMotion) {
+                return;
+              }
+
+              const tl = gsap.timeline({
+                defaults: { ease: "none", autoRound: false },
+                scrollTrigger: {
+                  trigger: sectionRef.current,
+                  start: "top top",
+                  end: "bottom bottom",
+                  scrub: 1.2,
+                  fastScrollEnd: true,
+                },
+              });
+
+              // Initial transform origins
+              gsap.set(leftHeadlineRef.current, { transformOrigin: "right center" });
+              gsap.set(rightHeadlineRef.current, { transformOrigin: "left center" });
+              gsap.set(scrollBlockRef.current, { transformOrigin: "right bottom" });
+
+              tl.to(
+                leftHeadlineRef.current,
+                { xPercent: -130, scale: 2.2, opacity: 0, ease: "none", duration: 0.32 },
+                0,
+              )
+                .to(
+                  rightHeadlineRef.current,
+                  { xPercent: 130, scale: 2.2, opacity: 0, ease: "none", duration: 0.32 },
+                  0,
+                )
+                .to(
+                  scrollBlockRef.current,
+                  {
+                    xPercent: 80,
+                    yPercent: 80,
+                    scale: 1.4,
+                    opacity: 0,
+                    ease: "none",
+                    duration: 0.25,
+                  },
+                  0,
+                )
+                .to(
+                  bookBtnRef.current,
+                  { scale: 1.8, yPercent: 60, opacity: 0, ease: "none", duration: 0.25 },
+                  0.04,
+                )
+                .to(scrollCloudRef.current, { opacity: 1, duration: 0.2 }, 0.05)
+                .to(".scene-img", { opacity: 0, duration: 0.2 }, 0.05)
+                .to(".scene-blur", { opacity: 0, duration: 0.15 }, 0.05)
+                .to(
+                  scrollCloudRef.current,
+                  { xPercent: -15, yPercent: -8, scale: 1.25, duration: 0.6 },
+                  0.2,
+                )
+                .to(
+                  wrapRef.current,
+                  { scale: 12.0, rotation: -3, xPercent: -2, yPercent: -1, duration: 0.6 },
+                  0.2,
+                )
+                .to(".scene-img", { scale: 0.18, duration: 0.6 }, 0.2)
+                .to(frameRef.current, { opacity: 0, duration: 0.3 }, 0.45)
+                .to(wallRef.current, { opacity: 0, duration: 0.3 }, 0.45)
+                .to(
+                  fullCloudRef.current,
+                  { opacity: 1, scale: 1.35, xPercent: -18, yPercent: -10, duration: 0.35 },
+                  0.45,
+                )
+                .to(dimRef.current, { opacity: 1, duration: 0.25 }, 0.75);
+
+              // Brand logo flight from hero center to navbar slot
+              const el = document.getElementById("brand-logo");
+              if (el) {
+                gsap.set(el, { xPercent: -50, yPercent: -50, transformOrigin: "50% 50%" });
+
+                gsap.to(el, {
+                  scrollTrigger: {
+                    trigger: sectionRef.current,
+                    start: "top top",
+                    end: "+=1100",
+                    scrub: 1.2,
+                    invalidateOnRefresh: true,
+                  },
+                  ease: "none",
+                  x: () => {
+                    const vw = window.innerWidth;
+                    const slot = document.getElementById("navbar-brand-slot");
+                    if (slot) {
+                      const rect = slot.getBoundingClientRect();
+                      if (rect.width > 0) {
+                        return rect.left + rect.width / 2 - vw * 0.5;
+                      }
+                    }
+                    const pad = vw >= 768 ? 64 : vw >= 640 ? 32 : 16;
+                    const slotW = vw >= 768 ? 130 : vw >= 640 ? 76 : 72;
+                    const left = Math.max(0, (vw - 2 * pad - 1350) / 2) + pad;
+                    return left + slotW / 2 - vw * 0.5;
+                  },
+                  y: () => {
+                    const vh = window.innerHeight;
+                    const slot = document.getElementById("navbar-brand-slot");
+                    if (slot) {
+                      const rect = slot.getBoundingClientRect();
+                      if (rect.height > 0) {
+                        return rect.top + rect.height / 2 - vh * 0.5;
+                      }
+                    }
+                    const navCenter = window.innerWidth >= 768 ? 46 : 28;
+                    return navCenter - vh * 0.5;
+                  },
+                  scale: () => {
+                    const vw = window.innerWidth;
+                    if (vw >= 768) {
+                      return 54 / (el.offsetWidth * (174 / 416));
+                    }
+                    const slot = document.getElementById("navbar-brand-slot");
+                    const targetH =
+                      slot && slot.offsetHeight > 0 ? slot.offsetHeight : vw >= 640 ? 32 : 30;
+                    const initialH = el.offsetHeight || el.offsetWidth * (174 / 416) || 48;
+                    return targetH / initialH;
+                  },
+                });
+              }
+            },
+          );
+        }, sectionRef);
+
+        ScrollTrigger.refresh();
+      } catch (err) {
+        console.error("HeroWindow GSAP initialization failed:", err);
+      }
+    };
+
+    let idleId: number | null = null;
+    let timeoutId: ReturnType<typeof setTimeout> | null = null;
+
+    if (typeof window.requestIdleCallback === "function") {
+      idleId = window.requestIdleCallback(() => {
+        void init();
       });
+    } else {
+      timeoutId = setTimeout(() => {
+        void init();
+      }, 1);
+    }
 
-      // Set initial transform origins for 3D zoom dispersion
-      gsap.set(leftHeadlineRef.current, { transformOrigin: "right center" });
-      gsap.set(rightHeadlineRef.current, { transformOrigin: "left center" });
-      gsap.set(scrollBlockRef.current, { transformOrigin: "right bottom" });
-
-      // Left text zooms in and flies out to the left
-      tl.to(
-        leftHeadlineRef.current,
-        {
-          xPercent: -130,
-          scale: 2.2,
-          opacity: 0,
-          ease: "none",
-          duration: 0.32,
-        },
-        0,
-      )
-        // Right text zooms in and flies out to the right
-        .to(
-          rightHeadlineRef.current,
-          {
-            xPercent: 130,
-            scale: 2.2,
-            opacity: 0,
-            ease: "none",
-            duration: 0.32,
-          },
-          0,
-        )
-        // Bottom-right scroll indicator zooms in and slides down-right offscreen
-        .to(
-          scrollBlockRef.current,
-          {
-            xPercent: 80,
-            yPercent: 80,
-            scale: 1.4,
-            opacity: 0,
-            ease: "none",
-            duration: 0.25,
-          },
-          0,
-        )
-        // Bottom booking button zooms in and down as window zooms past
-        .to(
-          bookBtnRef.current,
-          {
-            scale: 1.8,
-            yPercent: 60,
-            opacity: 0,
-            ease: "none",
-            duration: 0.25,
-          },
-          0.04,
-        )
-        // Scene image disappears completely so only clouds fill the window
-        .to(scrollCloudRef.current, { opacity: 1, duration: 0.2 }, 0.05)
-        .to(".scene-img", { opacity: 0, duration: 0.2 }, 0.05)
-        .to(".scene-blur", { opacity: 0, duration: 0.15 }, 0.05)
-        .to(
-          scrollCloudRef.current,
-          { xPercent: -15, yPercent: -8, scale: 1.25, duration: 0.6 },
-          0.2,
-        )
-        // Window zoom: steady and immersive across the full scroll
-        .to(
-          wrapRef.current,
-          { scale: 12.0, rotation: -3, xPercent: -2, yPercent: -1, duration: 0.6 },
-          0.2,
-        )
-        .to(".scene-img", { scale: 0.18, duration: 0.6 }, 0.2)
-        .to(frameRef.current, { opacity: 0, duration: 0.3 }, 0.45)
-        .to(wallRef.current, { opacity: 0, duration: 0.3 }, 0.45)
-        .to(
-          fullCloudRef.current,
-          { opacity: 1, scale: 1.35, xPercent: -18, yPercent: -10, duration: 0.35 },
-          0.45,
-        )
-        // Zoom seamlessly into #F8F0E5 color background for next section
-        .to(dimRef.current, { opacity: 1, duration: 0.25 }, 0.75);
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
-  /* Logo travels from the centre of the hero up into the navbar */
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-
-    const el = document.getElementById("brand-logo");
-    if (!el) return;
-
-    const ctx = gsap.context(() => {
-      // Ensure GSAP manages translate via percent so center is always the pivot
-      gsap.set(el, { xPercent: -50, yPercent: -50, transformOrigin: "50% 50%" });
-
-      gsap.to(el, {
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top top",
-          end: "+=1100",
-          scrub: 1.2,
-          invalidateOnRefresh: true,
-        },
-        ease: "none",
-        x: () => {
-          const vw = window.innerWidth;
-          const slot = document.getElementById("navbar-brand-slot");
-          if (slot) {
-            const rect = slot.getBoundingClientRect();
-            if (rect.width > 0) {
-              const targetCenterX = rect.left + rect.width / 2;
-              return targetCenterX - vw * 0.5;
-            }
-          }
-          const pad = vw >= 768 ? 64 : vw >= 640 ? 32 : 16;
-          const slotW = vw >= 768 ? 130 : vw >= 640 ? 76 : 72;
-          const left = Math.max(0, (vw - 2 * pad - 1350) / 2) + pad;
-          return left + slotW / 2 - vw * 0.5;
-        },
-        y: () => {
-          const vh = window.innerHeight;
-          const slot = document.getElementById("navbar-brand-slot");
-          if (slot) {
-            const rect = slot.getBoundingClientRect();
-            if (rect.height > 0) {
-              const targetCenterY = rect.top + rect.height / 2;
-              return targetCenterY - vh * 0.5;
-            }
-          }
-          const navCenter = window.innerWidth >= 768 ? 46 : 28;
-          return navCenter - vh * 0.5;
-        },
-        scale: () => {
-          const vw = window.innerWidth;
-          if (vw >= 768) {
-            // Full original logo size (54px tall) on desktop
-            return 54 / (el.offsetWidth * (174 / 416));
-          }
-          const slot = document.getElementById("navbar-brand-slot");
-          const targetH = slot && slot.offsetHeight > 0 ? slot.offsetHeight : vw >= 640 ? 32 : 30;
-          const initialH = el.offsetHeight || el.offsetWidth * (174 / 416) || 48;
-          return targetH / initialH;
-        },
-      });
-    });
-
-    return () => ctx.revert();
+    return () => {
+      isCancelled = true;
+      if (idleId !== null && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId !== null) {
+        clearTimeout(timeoutId);
+      }
+      if (ctx) ctx.revert();
+    };
   }, []);
 
   return (
@@ -357,6 +374,11 @@ export function HeroWindow() {
                   fetchPriority="high"
                   decoding="sync"
                   className="pointer-events-none h-full w-full select-none object-fill"
+                  onLoad={() => {
+                    import("gsap/ScrollTrigger").then(({ ScrollTrigger }) => {
+                      ScrollTrigger.refresh();
+                    });
+                  }}
                 />
               </picture>
 

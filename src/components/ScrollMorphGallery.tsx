@@ -1,12 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { VISAS, Visa } from "@/data/visas";
-
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-}
 
 export type AnimationPhase = "scatter" | "line" | "circle" | "bottom-strip";
 
@@ -310,133 +304,183 @@ export function ScrollMorphGallery() {
     }
   }, [scatterPositions]);
 
-  // Intro sequence timers and spring animation
+  // Intro sequence timers and spring animation: deferred until section enters viewport
   useEffect(() => {
     if (!hasEnteredView) {
       renderCards();
       return;
     }
 
-    const cards = cardElementsRef.current;
+    let isCancelled = false;
+    let timer1: ReturnType<typeof setTimeout>;
+    let timer2: ReturnType<typeof setTimeout>;
+    let ctx: { revert: () => void } | null = null;
 
-    // Transition from scatter to line
-    const timer1 = setTimeout(() => {
-      animState.current.introPhase = "line";
-      setIntroPhase("line");
+    import("gsap").then(({ gsap }) => {
+      if (isCancelled) return;
 
-      const lineSpacing = 82;
-      const lineTotalWidth = TOTAL_IMAGES * lineSpacing;
-      cards.forEach((card, i) => {
-        if (!card) return;
-        const lineX = i * lineSpacing - lineTotalWidth / 2;
-        gsap.to(card, {
-          x: lineX,
-          y: 0,
-          rotation: 0,
-          scale: 1,
-          opacity: 1,
-          duration: 0.7,
-          ease: "power2.out",
-          overwrite: "auto",
-        });
-      });
-    }, 150);
+      ctx = gsap.context(() => {
+        const cards = cardElementsRef.current;
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduceMotion) {
+          animState.current.introPhase = "circle";
+          setIntroPhase("circle");
+          renderCards();
+          return;
+        }
 
-    // Transition from line to circle
-    const timer2 = setTimeout(() => {
-      animState.current.introPhase = "circle";
-      setIntroPhase("circle");
+        // Transition from scatter to line
+        timer1 = setTimeout(() => {
+          animState.current.introPhase = "line";
+          setIntroPhase("line");
 
-      const width = animState.current.containerWidth || window.innerWidth;
-      const height = animState.current.containerHeight || window.innerHeight;
-      const minDimension = Math.min(width, height);
-      const circleRadius = Math.min(minDimension * 0.4, 390);
+          const lineSpacing = 82;
+          const lineTotalWidth = TOTAL_IMAGES * lineSpacing;
+          cards.forEach((card, i) => {
+            if (!card) return;
+            const lineX = i * lineSpacing - lineTotalWidth / 2;
+            gsap.to(card, {
+              x: lineX,
+              y: 0,
+              rotation: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.7,
+              ease: "power2.out",
+              overwrite: "auto",
+            });
+          });
+        }, 150);
 
-      cards.forEach((card, i) => {
-        if (!card) return;
-        const circleAngle = (i / TOTAL_IMAGES) * 360;
-        const circleRad = (circleAngle * Math.PI) / 180;
-        const targetX = Math.cos(circleRad) * circleRadius;
-        const targetY = Math.sin(circleRad) * circleRadius;
+        // Transition from line to circle
+        timer2 = setTimeout(() => {
+          animState.current.introPhase = "circle";
+          setIntroPhase("circle");
 
-        gsap.to(card, {
-          x: targetX,
-          y: targetY,
-          rotation: circleAngle + 90,
-          scale: 1,
-          opacity: 1,
-          duration: 0.9,
-          ease: "power2.out",
-          overwrite: "auto",
-        });
-      });
+          const width = animState.current.containerWidth || window.innerWidth;
+          const height = animState.current.containerHeight || window.innerHeight;
+          const minDimension = Math.min(width, height);
+          const circleRadius = Math.min(minDimension * 0.4, 390);
 
-      if (introTitleRef.current) {
-        gsap.to(introTitleRef.current, {
-          opacity: 1,
-          scale: 1,
-          duration: 0.8,
-          ease: "power2.out",
-        });
-      }
-    }, 650);
+          cards.forEach((card, i) => {
+            if (!card) return;
+            const circleAngle = (i / TOTAL_IMAGES) * 360;
+            const circleRad = (circleAngle * Math.PI) / 180;
+            const targetX = Math.cos(circleRad) * circleRadius;
+            const targetY = Math.sin(circleRad) * circleRadius;
+
+            gsap.to(card, {
+              x: targetX,
+              y: targetY,
+              rotation: circleAngle + 90,
+              scale: 1,
+              opacity: 1,
+              duration: 0.9,
+              ease: "power2.out",
+              overwrite: "auto",
+            });
+          });
+
+          if (introTitleRef.current) {
+            gsap.to(introTitleRef.current, {
+              opacity: 1,
+              scale: 1,
+              duration: 0.8,
+              ease: "power2.out",
+            });
+          }
+        }, 650);
+      }, containerRef);
+    });
 
     return () => {
+      isCancelled = true;
       clearTimeout(timer1);
       clearTimeout(timer2);
+      if (ctx) ctx.revert();
     };
   }, [hasEnteredView, renderCards]);
 
   // Setup GSAP ScrollTrigger for smooth scrub morphing across 400vh
   useEffect(() => {
-    if (!sectionRef.current) return;
+    if (!sectionRef.current || !hasEnteredView) return;
 
-    const ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: sectionRef.current,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 1.5,
-        onUpdate: (self) => {
-          if (animState.current.introPhase === "circle") {
-            animState.current.smoothProgress = self.progress;
-            renderCards();
-          }
-        },
-      });
-    });
+    let isCancelled = false;
+    let ctx: { revert: () => void } | null = null;
 
-    return () => ctx.revert();
-  }, [renderCards]);
+    Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
+      ([{ gsap }, { ScrollTrigger }]) => {
+        if (isCancelled || !sectionRef.current) return;
+        gsap.registerPlugin(ScrollTrigger);
+
+        ctx = gsap.context(() => {
+          ScrollTrigger.create({
+            trigger: sectionRef.current,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 1.5,
+            onUpdate: (self) => {
+              if (animState.current.introPhase === "circle") {
+                animState.current.smoothProgress = self.progress;
+                renderCards();
+              }
+            },
+          });
+        }, sectionRef);
+      },
+    );
+
+    return () => {
+      isCancelled = true;
+      if (ctx) ctx.revert();
+    };
+  }, [hasEnteredView, renderCards]);
 
   // Mouse Parallax across container
   useEffect(() => {
     const container = containerRef.current;
-    if (!container) return;
+    if (!container || !hasEnteredView) return;
 
-    const handleMouseMove = (e: MouseEvent) => {
-      if (animState.current.introPhase !== "circle") return;
-      const rect = container.getBoundingClientRect();
-      const relativeX = e.clientX - rect.left;
-      const normalizedX = (relativeX / rect.width) * 2 - 1;
-      const targetParallax = normalizedX * 80;
+    let isCancelled = false;
+    let ctx: { revert: () => void } | null = null;
+    let mouseHandler: ((e: MouseEvent) => void) | null = null;
 
-      gsap.to(animState.current, {
-        parallaxX: targetParallax,
-        duration: 0.5,
-        ease: "power2.out",
-        overwrite: "auto",
-        onUpdate: () => {
-          if (animState.current.smoothProgress > 0.1) {
-            renderCards();
-          }
-        },
-      });
+    import("gsap").then(({ gsap }) => {
+      if (isCancelled || !containerRef.current) return;
+
+      ctx = gsap.context(() => {
+        mouseHandler = (e: MouseEvent) => {
+          if (animState.current.introPhase !== "circle") return;
+          const rect = container.getBoundingClientRect();
+          const relativeX = e.clientX - rect.left;
+          const normalizedX = (relativeX / rect.width) * 2 - 1;
+          const targetParallax = normalizedX * 80;
+
+          gsap.to(animState.current, {
+            parallaxX: targetParallax,
+            duration: 0.5,
+            ease: "power2.out",
+            overwrite: "auto",
+            onUpdate: () => {
+              if (animState.current.smoothProgress > 0.1) {
+                renderCards();
+              }
+            },
+          });
+        };
+
+        container.addEventListener("mousemove", mouseHandler);
+      }, containerRef);
+    });
+
+    return () => {
+      isCancelled = true;
+      if (container && mouseHandler) {
+        container.removeEventListener("mousemove", mouseHandler);
+      }
+      if (ctx) ctx.revert();
     };
-
-    container.addEventListener("mousemove", handleMouseMove);
-    return () => container.removeEventListener("mousemove", handleMouseMove);
-  }, [renderCards]);
+  }, [hasEnteredView, renderCards]);
 
   return (
     <section

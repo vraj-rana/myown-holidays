@@ -1,12 +1,17 @@
-import { useEffect } from "react";
+import { useEffect, lazy, Suspense } from "react";
 import { createLazyFileRoute } from "@tanstack/react-router";
 import { SiteNav } from "@/components/SiteNav";
 import { Preloader } from "@/components/Preloader";
 import { HeroWindow } from "@/components/HeroWindow";
 import { ScrollMorphGallery } from "@/components/ScrollMorphGallery";
 import { Countries, Contact } from "@/components/Sections";
-import { Testimonials } from "@/components/Testimonials";
-import { VisualInspectorHUD } from "@/components/VisualInspectorHUD";
+
+const Testimonials = lazy(() =>
+  import("@/components/Testimonials").then((m) => ({ default: m.Testimonials })),
+);
+const VisualInspectorHUD = lazy(() =>
+  import("@/components/VisualInspectorHUD").then((m) => ({ default: m.VisualInspectorHUD })),
+);
 
 export const Route = createLazyFileRoute("/")({
   component: Index,
@@ -52,10 +57,14 @@ function Index() {
       <HeroWindow />
       <ScrollMorphGallery />
       <Countries />
-      <Testimonials />
+      <Suspense fallback={<div className="min-h-[300px]" />}>
+        <Testimonials />
+      </Suspense>
       <Contact />
       <SiteNav />
-      <VisualInspectorHUD />
+      <Suspense fallback={null}>
+        <VisualInspectorHUD />
+      </Suspense>
     </main>
   );
 }

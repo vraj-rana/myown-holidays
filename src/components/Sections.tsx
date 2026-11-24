@@ -1,16 +1,54 @@
+import { lazy, Suspense, useState, useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { Phone } from "lucide-react";
-import { VisaExplorer } from "./VisaExplorer";
 import logoAsset from "@/assets/myown-logo.png";
 
+const LazyVisaExplorer = lazy(() =>
+  import("./VisaExplorer").then((m) => ({ default: m.VisaExplorer })),
+);
+
 export function Countries() {
+  const [inView, setInView] = useState(false);
+  const containerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "600px" },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
       id="countries"
-      className="relative bg-background px-4 sm:px-8 md:px-16 pb-16 pt-16 md:pb-20 md:pt-20"
+      ref={containerRef}
+      className="relative bg-background px-4 sm:px-8 md:px-16 pb-16 pt-16 md:pb-20 md:pt-20 min-h-[500px]"
     >
       <div className="mx-auto max-w-[1350px]">
-        <VisaExplorer />
+        {inView ? (
+          <Suspense
+            fallback={
+              <div className="min-h-[400px] flex items-center justify-center">
+                <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#082052] border-t-transparent" />
+              </div>
+            }
+          >
+            <LazyVisaExplorer />
+          </Suspense>
+        ) : (
+          <div className="min-h-[400px]" />
+        )}
       </div>
     </section>
   );

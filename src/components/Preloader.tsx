@@ -5,11 +5,17 @@ import cloudSeaAsset from "@/assets/cloud-sea.webp";
 import sceneUsa from "@/assets/scene-usa.webp";
 
 export function Preloader() {
+  const [mounted, setMounted] = useState(false);
   const [gone, setGone] = useState(false);
   const [fading, setFading] = useState(false);
 
   useEffect(() => {
-    if (typeof window !== "undefined" && sessionStorage.getItem("preloader-shown") === "1") {
+    setMounted(true);
+
+    if (
+      (typeof window !== "undefined" && sessionStorage.getItem("preloader-shown") === "1") ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       setGone(true);
       return;
     }
@@ -36,12 +42,12 @@ export function Preloader() {
       typeof document !== "undefined" && document.fonts ? document.fonts.ready : Promise.resolve();
 
     const assetsLoaded = Promise.all([...imagePromises, fontsPromise]);
-    const hardCapTimeout = new Promise((resolve) => setTimeout(resolve, 800));
+    const hardCapTimeout = new Promise((resolve) => setTimeout(resolve, 350));
 
     Promise.race([assetsLoaded, hardCapTimeout]).then(() => {
       if (!isMounted) return;
       const elapsed = Date.now() - startTime;
-      const remainingMin = Math.max(0, 300 - elapsed);
+      const remainingMin = Math.max(0, 150 - elapsed);
 
       fadeTimer = setTimeout(() => {
         if (!isMounted) return;
@@ -55,7 +61,7 @@ export function Preloader() {
           } catch {
             // ignore
           }
-        }, 400);
+        }, 250);
       }, remainingMin);
     });
 
@@ -66,12 +72,12 @@ export function Preloader() {
     };
   }, []);
 
-  if (gone) return null;
+  if (!mounted || gone) return null;
 
   return (
     <div
       aria-hidden
-      className="theme-dark pointer-events-none fixed inset-0 z-[100] grid place-items-center bg-background transition-opacity duration-1000 ease-out"
+      className="theme-dark pointer-events-none fixed inset-0 z-[100] grid place-items-center bg-background transition-opacity duration-500 ease-out"
       style={{ opacity: fading ? 0 : 1 }}
     >
       <div className="flex flex-col items-center select-none">

@@ -77,6 +77,6 @@ export default defineConfig(async ({ command }): Promise<UserConfig> => {
         },
       },
     },
-    plugins: plugins as unknown as UserConfig["plugins"],
+    plugins: plugins as unknown as NonNullable<UserConfig["plugins"]>,
   };
 });

@@ -1,8 +1,8 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { getDestinationData } from "@/data/destinations";
 
 export const Route = createFileRoute("/visa/$country")({
   loader: async ({ params }) => {
+    const { getDestinationData } = await import("@/data/destinations");
     const data = await getDestinationData(params.country);
     if (!data) {
       throw notFound();

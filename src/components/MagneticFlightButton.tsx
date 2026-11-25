@@ -177,12 +177,12 @@ export function MagneticFlightButton({
       ref={btnRef}
       href={href}
       onClick={handleClick}
-      aria-label={text}
       className={`flight-magnet-btn select-none ${isGo ? "go" : ""} ${className}`}
       style={style}
     >
-      <span className="flight-magnet-pill">
-        <span className="flight-magnet-label" aria-hidden="true" data-text={text}>
+      <span className="sr-only">{text}</span>
+      <span className="flight-magnet-pill" aria-hidden="true">
+        <span className="flight-magnet-label" data-text={text}>
           {characters.map((char, i) => (
             <span key={i} className="flight-magnet-ch" style={{ "--i": i } as React.CSSProperties}>
               <i>{char === " " ? "\u00a0" : char}</i>

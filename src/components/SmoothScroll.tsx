@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "@tanstack/react-router";
 import type Lenis from "lenis";
+import { scheduleAfterLcp, yieldToMain } from "@/lib/afterLcp";
 
 declare global {
   interface Window {
@@ -41,11 +42,16 @@ export function SmoothScroll() {
         ]);
 
         if (isCancelled) return;
+        await yieldToMain();
+        if (isCancelled) return;
 
         gsap.registerPlugin(ScrollTrigger);
         ScrollTrigger.defaults({
           scrub: 1.2,
         });
+
+        await yieldToMain();
+        if (isCancelled) return;
 
         const lenis = new LenisConstructor({
           duration: 1.2,
@@ -89,27 +95,13 @@ export function SmoothScroll() {
       }
     };
 
-    let idleId: number | null = null;
-    let timeoutId: ReturnType<typeof setTimeout> | null = null;
-
-    if (typeof window.requestIdleCallback === "function") {
-      idleId = window.requestIdleCallback(() => {
-        void init();
-      });
-    } else {
-      timeoutId = setTimeout(() => {
-        void init();
-      }, 1);
-    }
+    const cancelSchedule = scheduleAfterLcp(() => {
+      void init();
+    });
 
     return () => {
       isCancelled = true;
-      if (idleId !== null && typeof window.cancelIdleCallback === "function") {
-        window.cancelIdleCallback(idleId);
-      }
-      if (timeoutId !== null) {
-        clearTimeout(timeoutId);
-      }
+      cancelSchedule();
       if (refreshTimer) clearTimeout(refreshTimer);
       if (resizeHandler) window.removeEventListener("resize", resizeHandler);
       if (lenisInstance) {

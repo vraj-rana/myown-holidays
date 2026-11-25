@@ -1,17 +1,50 @@
-import { useEffect, lazy, Suspense } from "react";
+import { useEffect, useRef, useState, lazy, Suspense, type ReactNode } from "react";
 import { createLazyFileRoute } from "@tanstack/react-router";
 import { SiteNav } from "@/components/SiteNav";
-import { Preloader } from "@/components/Preloader";
 import { HeroWindow } from "@/components/HeroWindow";
-import { ScrollMorphGallery } from "@/components/ScrollMorphGallery";
-import { Countries, Contact } from "@/components/Sections";
 
+const ScrollMorphGallery = lazy(() =>
+  import("@/components/ScrollMorphGallery").then((m) => ({ default: m.ScrollMorphGallery })),
+);
+const Countries = lazy(() =>
+  import("@/components/Sections").then((m) => ({ default: m.Countries })),
+);
+const Contact = lazy(() => import("@/components/Sections").then((m) => ({ default: m.Contact })));
 const Testimonials = lazy(() =>
   import("@/components/Testimonials").then((m) => ({ default: m.Testimonials })),
 );
-const VisualInspectorHUD = lazy(() =>
-  import("@/components/VisualInspectorHUD").then((m) => ({ default: m.VisualInspectorHUD })),
-);
+const VisualInspectorHUD = import.meta.env.DEV
+  ? lazy(() =>
+      import("@/components/VisualInspectorHUD").then((m) => ({ default: m.VisualInspectorHUD })),
+    )
+  : null;
+
+function LazyOnView({ children, minHeight }: { children: ReactNode; minHeight: string }) {
+  const [visible, setVisible] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "500px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  if (!visible) {
+    return <div ref={ref} style={{ minHeight }} />;
+  }
+
+  return <Suspense fallback={<div style={{ minHeight }} />}>{children}</Suspense>;
+}
 
 export const Route = createLazyFileRoute("/")({
   component: Index,
@@ -53,18 +86,25 @@ function Index() {
 
   return (
     <main className="relative bg-background">
-      <Preloader />
       <HeroWindow />
-      <ScrollMorphGallery />
-      <Countries />
-      <Suspense fallback={<div className="min-h-[300px]" />}>
+      <LazyOnView minHeight="400vh">
+        <ScrollMorphGallery />
+      </LazyOnView>
+      <LazyOnView minHeight="500px">
+        <Countries />
+      </LazyOnView>
+      <LazyOnView minHeight="300px">
         <Testimonials />
-      </Suspense>
-      <Contact />
+      </LazyOnView>
+      <LazyOnView minHeight="400px">
+        <Contact />
+      </LazyOnView>
       <SiteNav />
-      <Suspense fallback={null}>
-        <VisualInspectorHUD />
-      </Suspense>
+      {VisualInspectorHUD ? (
+        <Suspense fallback={null}>
+          <VisualInspectorHUD />
+        </Suspense>
+      ) : null}
     </main>
   );
 }

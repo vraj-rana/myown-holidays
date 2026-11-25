@@ -147,23 +147,6 @@ export function ScrollMorphGallery() {
     [navigate],
   );
 
-  // Measure container dimensions
-  useEffect(() => {
-    if (!containerRef.current) return;
-
-    const updateSize = () => {
-      if (!containerRef.current) return;
-      animState.current.containerWidth = containerRef.current.offsetWidth;
-      animState.current.containerHeight = containerRef.current.offsetHeight;
-    };
-
-    updateSize();
-    const observer = new ResizeObserver(updateSize);
-    observer.observe(containerRef.current);
-
-    return () => observer.disconnect();
-  }, []);
-
   // Trigger intro animation sequence when section enters viewport
   useEffect(() => {
     const el = sectionRef.current;
@@ -304,6 +287,24 @@ export function ScrollMorphGallery() {
     }
   }, [scatterPositions]);
 
+  // Measure container dimensions
+  useEffect(() => {
+    if (!containerRef.current) return;
+
+    const updateSize = () => {
+      if (!containerRef.current) return;
+      animState.current.containerWidth = containerRef.current.offsetWidth;
+      animState.current.containerHeight = containerRef.current.offsetHeight;
+      renderCards();
+    };
+
+    updateSize();
+    const observer = new ResizeObserver(updateSize);
+    observer.observe(containerRef.current);
+
+    return () => observer.disconnect();
+  }, [renderCards]);
+
   // Intro sequence timers and spring animation: deferred until section enters viewport
   useEffect(() => {
     if (!hasEnteredView) {
@@ -331,6 +332,7 @@ export function ScrollMorphGallery() {
 
         // Transition from scatter to line
         timer1 = setTimeout(() => {
+          if (isCancelled) return;
           animState.current.introPhase = "line";
           setIntroPhase("line");
 
@@ -354,6 +356,7 @@ export function ScrollMorphGallery() {
 
         // Transition from line to circle
         timer2 = setTimeout(() => {
+          if (isCancelled) return;
           animState.current.introPhase = "circle";
           setIntroPhase("circle");
 

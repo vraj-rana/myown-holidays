@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { MagneticFlightButton } from "./MagneticFlightButton";
+import { scheduleAfterLcp, yieldToMain } from "@/lib/afterLcp";
 
 import frameWebp800 from "@/assets/airplane-window-800.webp";
 import frameWebp1280 from "@/assets/airplane-window-1280.webp";
@@ -88,7 +89,7 @@ export function HeroWindow() {
     };
   }, [index]);
 
-  /* Cinematic scroll & logo flight: deferred until after first paint */
+  /* Cinematic scroll & logo flight: deferred until after LCP / load + idle or first interaction */
   useEffect(() => {
     let ctx: { revert: () => void } | null = null;
     let isCancelled = false;
@@ -101,7 +102,12 @@ export function HeroWindow() {
         ]);
 
         if (isCancelled || !sectionRef.current) return;
+        await yieldToMain();
+        if (isCancelled || !sectionRef.current) return;
+
         gsap.registerPlugin(ScrollTrigger);
+        await yieldToMain();
+        if (isCancelled || !sectionRef.current) return;
 
         ctx = gsap.context(() => {
           const mm = gsap.matchMedia();
@@ -241,33 +247,22 @@ export function HeroWindow() {
           );
         }, sectionRef);
 
-        ScrollTrigger.refresh();
+        await yieldToMain();
+        if (!isCancelled) {
+          ScrollTrigger.refresh();
+        }
       } catch (err) {
         console.error("HeroWindow GSAP initialization failed:", err);
       }
     };
 
-    let idleId: number | null = null;
-    let timeoutId: ReturnType<typeof setTimeout> | null = null;
-
-    if (typeof window.requestIdleCallback === "function") {
-      idleId = window.requestIdleCallback(() => {
-        void init();
-      });
-    } else {
-      timeoutId = setTimeout(() => {
-        void init();
-      }, 1);
-    }
+    const cancelSchedule = scheduleAfterLcp(() => {
+      void init();
+    });
 
     return () => {
       isCancelled = true;
-      if (idleId !== null && typeof window.cancelIdleCallback === "function") {
-        window.cancelIdleCallback(idleId);
-      }
-      if (timeoutId !== null) {
-        clearTimeout(timeoutId);
-      }
+      cancelSchedule();
       if (ctx) ctx.revert();
     };
   }, []);
@@ -375,11 +370,6 @@ export function HeroWindow() {
                   fetchPriority="high"
                   decoding="sync"
                   className="pointer-events-none h-full w-full select-none object-fill"
-                  onLoad={() => {
-                    import("gsap/ScrollTrigger").then(({ ScrollTrigger }) => {
-                      ScrollTrigger.refresh();
-                    });
-                  }}
                 />
               </picture>
 

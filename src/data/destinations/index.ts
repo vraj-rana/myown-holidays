@@ -90,6 +90,35 @@ const evisaSlugs = new Set([
 
 const final4Slugs = new Set(["new-zealand", "south-africa", "south-korea", "korea", "colombia"]);
 
+const aliasSlugs = new Set([
+  "united-states",
+  "united-kingdom",
+  "europe-schengen",
+  "schengen",
+  "czech",
+  "uae",
+  "dubai-uae",
+  "srilanka",
+  "hongkong",
+  "saudi",
+  "korea",
+]);
+
+export function getDestinationRoutes(): Array<{ path: string; isAlias: boolean }> {
+  const allSlugs = new Set([
+    ...Object.keys(individualSlugs),
+    ...schengenSlugs,
+    ...evisaSlugs,
+    ...final4Slugs,
+  ]);
+  return Array.from(allSlugs)
+    .sort()
+    .map((slug) => ({
+      path: `/visa/${slug}`,
+      isAlias: aliasSlugs.has(slug),
+    }));
+}
+
 export async function getDestinationData(slug: string): Promise<DestinationData | null> {
   const normalized = slug.toLowerCase().trim();
 

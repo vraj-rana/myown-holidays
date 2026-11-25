@@ -50,6 +50,7 @@ function applyResponseHeaders(res: Response, request: Request): Response {
   newHeaders.set("X-Frame-Options", "SAMEORIGIN");
   newHeaders.set("Referrer-Policy", "strict-origin-when-cross-origin");
   newHeaders.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  newHeaders.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
   newHeaders.set(
     "Content-Security-Policy",
     "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://api.whatsapp.com https://wa.me; frame-ancestors 'self' *;",

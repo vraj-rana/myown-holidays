@@ -319,8 +319,9 @@ export function HeroWindow() {
                         src={scene.src}
                         alt={`View of ${scene.label} from an aircraft window`}
                         className="scene-img absolute inset-0 h-full w-full object-contain will-change-transform"
-                        loading="lazy"
-                        decoding="async"
+                        loading={i === 0 ? "eager" : "lazy"}
+                        decoding={i === 0 ? "sync" : "async"}
+                        fetchPriority={i === 0 ? "high" : "auto"}
                         width={1600}
                         height={900}
                       />

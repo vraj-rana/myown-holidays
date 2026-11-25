@@ -1,0 +1,11 @@
+Font Licenses for Kept Webfonts (WOFF2)
+
+1. Clash Display (ClashDisplay-Variable.woff2)
+   - Designer / Foundry: Indian Type Foundry (ITF)
+   - License: ITF Free Font License (Free for personal and commercial use)
+   - Source: https://www.fontshare.com/fonts/clash-display
+
+2. Manrope (manrope-400.woff2, manrope-600.woff2)
+   - Designer: Mikhail Sharanda
+   - License: SIL Open Font License, Version 1.1 (OFL-1.1)
+   - Source: https://fonts.google.com/specimen/Manrope

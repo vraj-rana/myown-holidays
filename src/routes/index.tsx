@@ -1,12 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import sceneUsa from "@/assets/scene-usa.webp";
-
 export const Route = createFileRoute("/")({
   head: () => ({
-    links: [
-      { rel: "canonical", href: "https://myownvisa.in/" },
-      { rel: "preload", as: "image", href: sceneUsa, fetchPriority: "high" },
-    ],
+    links: [{ rel: "canonical", href: "https://myownvisa.in/" }],
     meta: [
       { title: "My Own Holidays — Premium Visa & Immigration Consultancy" },
       {

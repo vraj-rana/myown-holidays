@@ -60,6 +60,7 @@ export function HeroWindow() {
   const [index, setIndex] = useState(0);
   const [wiping, setWiping] = useState(false);
   const [rotate, setRotate] = useState(0);
+  const [scenesReady, setScenesReady] = useState(false);
 
   useEffect(() => {
     const id = setInterval(() => setRotate((r) => (r + 1) % ROTATING.length), 1600);
@@ -257,6 +258,7 @@ export function HeroWindow() {
     };
 
     const cancelSchedule = scheduleAfterLcp(() => {
+      setScenesReady(true);
       void init();
     });
 
@@ -297,7 +299,7 @@ export function HeroWindow() {
                   WebkitClipPath: "url(#windowClip)",
                 }}
               >
-                {SCENES.map((scene, i) => {
+                {(scenesReady ? SCENES : SCENES.slice(0, 1)).map((scene, i) => {
                   const isActive = i === index;
                   return (
                     <div
@@ -328,7 +330,7 @@ export function HeroWindow() {
                 <div
                   className="absolute inset-0 bg-cover bg-center transition-opacity duration-[1000ms] ease-in-out"
                   style={{
-                    backgroundImage: `url(${cloudWipe})`,
+                    backgroundImage: scenesReady ? `url(${cloudWipe})` : undefined,
                     opacity: wiping ? 1 : 0,
                   }}
                 />
@@ -338,7 +340,7 @@ export function HeroWindow() {
                   ref={scrollCloudRef}
                   className="absolute -inset-[10%] bg-cover bg-center opacity-0 will-change-transform animate-[cloud-drift-gpu_5s_ease-in-out_infinite]"
                   style={{
-                    backgroundImage: `url(${cloudSeaAsset})`,
+                    backgroundImage: scenesReady ? `url(${cloudSeaAsset})` : undefined,
                     backfaceVisibility: "hidden",
                     transform: "translate3d(0,0,0)",
                   }}
@@ -504,7 +506,7 @@ export function HeroWindow() {
           ref={fullCloudRef}
           className="pointer-events-none absolute -inset-[10%] bg-cover bg-center opacity-0 scale-100 will-change-transform animate-[cloud-drift-gpu_6s_ease-in-out_infinite]"
           style={{
-            backgroundImage: `url(${cloudSeaAsset})`,
+            backgroundImage: scenesReady ? `url(${cloudSeaAsset})` : undefined,
             backfaceVisibility: "hidden",
             transform: "translate3d(0,0,0)",
           }}

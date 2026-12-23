@@ -81,7 +81,10 @@ export default defineConfig(async ({ command }): Promise<UserConfig> => {
                 fetch: (req: Request, env: unknown, ctx: unknown) => Promise<Response>;
               };
             };
-            const outDir = path.resolve(import.meta.dirname, ".output/public");
+            const outDir = path.resolve(
+              import.meta.dirname,
+              process.env["VERCEL"] ? ".vercel/output/static" : ".output/public",
+            );
             fs.mkdirSync(outDir, { recursive: true });
 
             for (const routePath of prerenderRoutes) {

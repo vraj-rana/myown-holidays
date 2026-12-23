@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { MagneticFlightButton } from "./MagneticFlightButton";
 import { scheduleAfterLcp, yieldToMain } from "@/lib/afterLcp";
+import { scrollToTarget } from "@/lib/scrollTo";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 
 import frameWebp800 from "@/assets/airplane-window-800.webp";
 import frameWebp1280 from "@/assets/airplane-window-1280.webp";
@@ -10,7 +12,6 @@ import frameAvif800 from "@/assets/airplane-window-800.avif";
 import frameAvif1280 from "@/assets/airplane-window-1280.avif";
 import frameAvif1920 from "@/assets/airplane-window-1920.avif";
 import cloudSeaAsset from "@/assets/cloud-sea.webp";
-import sceneUsa from "@/assets/scene-usa.webp";
 import sceneCanada from "@/assets/scene-canada.webp";
 import sceneUk from "@/assets/scene-uk.webp";
 import sceneJapan from "@/assets/scene-japan.webp";
@@ -18,7 +19,7 @@ import sceneEurope from "@/assets/scene-europe.webp";
 import cloudWipe from "@/assets/cloud-wipe.webp";
 
 const SCENES = [
-  { src: sceneUsa, label: "United States" },
+  { src: "/images/destinations/scene-usa.webp", label: "United States" },
   { src: sceneCanada, label: "Canada" },
   { src: sceneUk, label: "United Kingdom" },
   { src: sceneJapan, label: "Japan" },
@@ -44,6 +45,7 @@ const HOLD = 2000;
 const WIPE = 1000;
 
 export function HeroWindow() {
+  const reducedMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLImageElement>(null);
@@ -63,12 +65,14 @@ export function HeroWindow() {
   const [scenesReady, setScenesReady] = useState(false);
 
   useEffect(() => {
+    if (reducedMotion) return;
     const id = setInterval(() => setRotate((r) => (r + 1) % ROTATING.length), 1600);
     return () => clearInterval(id);
-  }, []);
+  }, [reducedMotion]);
 
   /* Automatic destination sequence with soft cloud wipes */
   useEffect(() => {
+    if (reducedMotion) return;
     let t2: ReturnType<typeof setTimeout>;
 
     const tick = () => {
@@ -88,7 +92,7 @@ export function HeroWindow() {
       clearInterval(id);
       clearTimeout(t2);
     };
-  }, [index]);
+  }, [index, reducedMotion]);
 
   /* Cinematic scroll & logo flight: deferred until after LCP / load + idle or first interaction */
   useEffect(() => {
@@ -132,7 +136,6 @@ export function HeroWindow() {
                   start: "top top",
                   end: "bottom bottom",
                   scrub: 1.2,
-                  fastScrollEnd: true,
                 },
               });
 
@@ -178,10 +181,10 @@ export function HeroWindow() {
                 )
                 .to(
                   wrapRef.current,
-                  { scale: 12.0, rotation: -3, xPercent: -2, yPercent: -1, duration: 0.6 },
+                  { scale: 4.5, rotation: -3, xPercent: -2, yPercent: -1, duration: 0.6 },
                   0.2,
                 )
-                .to(".scene-img", { scale: 0.18, duration: 0.6 }, 0.2)
+                .to(".scene-img", { scale: 0.48, duration: 0.6 }, 0.2)
                 .to(frameRef.current, { opacity: 0, duration: 0.3 }, 0.45)
                 .to(wallRef.current, { opacity: 0, duration: 0.3 }, 0.45)
                 .to(
@@ -189,6 +192,7 @@ export function HeroWindow() {
                   { opacity: 1, scale: 1.35, xPercent: -18, yPercent: -10, duration: 0.35 },
                   0.45,
                 )
+                .to(wrapRef.current, { autoAlpha: 0, duration: 0.05 }, 0.8)
                 .to(dimRef.current, { opacity: 1, duration: 0.25 }, 0.75);
 
               // Brand logo flight from hero center to navbar slot
@@ -259,8 +263,9 @@ export function HeroWindow() {
 
     const cancelSchedule = scheduleAfterLcp(() => {
       setScenesReady(true);
-      void init();
     });
+    // Scroll-linked effects must be ready before the first scroll crosses the hero.
+    void init();
 
     return () => {
       isCancelled = true;
@@ -280,7 +285,7 @@ export function HeroWindow() {
           <div className="absolute left-1/2 top-1/2 w-[max(100vw,215vh)] -translate-x-1/2 -translate-y-[49.1%]">
             <div
               ref={wrapRef}
-              className="relative aspect-[1487/703] w-[max(100vw,215vh)] will-change-transform"
+              className="relative aspect-[1487/703] w-[max(100vw,215vh)]"
               style={{ transformOrigin: "50.5% 49.1%" }}
             >
               <svg className="absolute h-0 w-0" aria-hidden="true">
@@ -372,6 +377,7 @@ export function HeroWindow() {
                   fetchPriority="high"
                   decoding="sync"
                   className="pointer-events-none h-full w-full select-none object-fill"
+                  style={{ backfaceVisibility: "hidden", transform: "translate3d(0,0,0)" }}
                 />
               </picture>
 
@@ -475,15 +481,7 @@ export function HeroWindow() {
                 onClick={() => {
                   const target =
                     document.getElementById("gallery") || document.getElementById("countries");
-                  if (window.__lenis) {
-                    window.__lenis.scrollTo(target || window.innerHeight * 1.5, { duration: 1.2 });
-                  } else if (target) {
-                    target.scrollIntoView();
-                  } else {
-                    window.scrollTo({
-                      top: window.innerHeight * 1.5,
-                    });
-                  }
+                  scrollToTarget(target || window.innerHeight * 1.5);
                 }}
                 className="group inline-flex items-center gap-2 cursor-pointer select-none text-white hover:text-white/80 transition-colors focus:outline-none"
                 aria-label="Scroll down to explore"

@@ -130,11 +130,7 @@ export const getPassportEligibility = (
   return defaultType === "E-Visa" ? "eVisa" : "Sticker Visa";
 };
 
-export const getVisaDocumentCategory = (
-  visaName: string,
-  visaType: string,
-  eligibility: string,
-): string => {
+export const getVisaDocumentCategory = (visaName: string, eligibility: string): string => {
   const name = visaName.toLowerCase();
 
   if (
@@ -203,8 +199,6 @@ export const getVisaDeliveryTimeCategory = (processingStr: string): string => {
   }
   return "3-4 weeks";
 };
-
-const B = "/images/destinations/";
 
 export const VISAS: Visa[] = [
   {

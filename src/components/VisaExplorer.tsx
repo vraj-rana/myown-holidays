@@ -1,11 +1,9 @@
 import { useState, useMemo, useEffect, useRef } from "react";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import {
   Search,
   Compass,
-  Clock,
   SlidersHorizontal,
-  ArrowUpRight,
   Globe2,
   ChevronDown,
   ChevronRight,
@@ -16,14 +14,11 @@ import {
   VISAS,
   Visa,
   getIndianVisaDetails,
-  VisaEligibility,
   getVisaDocumentCategory,
   getVisaDeliveryTimeCategory,
   getPassportEligibility,
 } from "@/data/visas";
 import { openWhatsAppChat } from "@/utils/whatsapp";
-
-const VISA_TYPES = ["All", "Schengen", "Sticker", "E-Visa"];
 
 const PASSPORTS = [
   { code: "India", label: "🇮🇳 Indian Passport" },
@@ -238,23 +233,6 @@ const getCardAmbientShadow = (name: string) => {
   return "shadow-[0_20px_45px_-12px_rgba(15,23,42,0.45)] hover:shadow-[0_28px_55px_-10px_rgba(15,23,42,0.65)]";
 };
 
-const getCardGradient = (name: string) => {
-  const n = name.toLowerCase();
-  if (n === "usa" || n.includes("united states")) {
-    return "from-[#081226]/95 via-[#0b1b36]/70 via-50% to-transparent";
-  }
-  if (n.includes("dubai") || n.includes("uae")) {
-    return "from-[#1d0b30]/95 via-[#2b1047]/70 via-50% to-transparent";
-  }
-  if (n.includes("indonesia") || n.includes("vietnam")) {
-    return "from-[#07241c]/95 via-[#0b382d]/70 via-50% to-transparent";
-  }
-  if (n.includes("turkey")) {
-    return "from-[#111a2d]/95 via-[#18263f]/70 via-50% to-transparent";
-  }
-  return "from-slate-950/95 via-slate-950/70 via-50% to-transparent";
-};
-
 const TRENDING_NAMES = ["United Kingdom", "USA", "Dubai", "Vietnam", "Australia"];
 const FAST_VISA_NAMES = ["Dubai", "Singapore", "Sri Lanka", "Malaysia", "Thailand"];
 const SCHENGEN_NAMES = ["France", "Switzerland", "Germany", "Italy", "Spain"];
@@ -356,14 +334,11 @@ function VisaCardItem({ c, onApplySelect }: VisaCardItemProps) {
 }
 
 export function VisaExplorer() {
-  const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const [selectedVisaType, setSelectedVisaType] = useState("All");
   const [selectedDoc, setSelectedDoc] = useState("Any Documents");
   const [selectedTime, setSelectedTime] = useState("Any Delivery Time");
-  const [activeDropdown, setActiveDropdown] = useState<"type" | "doc" | "time" | null>(null);
   const [sortBy, setSortBy] = useState("default");
-  const [isSticky, setIsSticky] = useState(false);
   const [passport, setPassport] = useState("India");
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const filterRef = useRef<HTMLDivElement>(null);
@@ -381,10 +356,6 @@ export function VisaExplorer() {
 
   // Lead / Application Modal state
   const [selectedVisaForApply, setSelectedVisaForApply] = useState<Visa | null>(null);
-
-  // Stable initial count & loaded more state (eliminates 20->5 hydration flash)
-  const [visibleLimit, setVisibleLimit] = useState(20);
-  const [hasLoadedMore, setHasLoadedMore] = useState(false);
 
   const visaTypeCounts = useMemo(() => {
     const counts: Record<string, number> = {
@@ -412,7 +383,6 @@ export function VisaExplorer() {
     for (const v of VISAS) {
       const cat = getVisaDocumentCategory(
         v.name,
-        v.visaType,
         getPassportEligibility(v.name, passport, v.visaType),
       );
       if (counts[cat] !== undefined) {
@@ -440,24 +410,6 @@ export function VisaExplorer() {
     return counts;
   }, []);
 
-  const handleCardClick = (visa: Visa) => {
-    const slug = DESTINATION_SLUG_MAP[visa.name];
-    if (slug) {
-      navigate({
-        to: "/visa/$country",
-        params: { country: slug },
-      });
-    } else {
-      setSelectedVisaForApply(visa);
-    }
-  };
-
-  useEffect(() => {
-    // Reset limit and load more state when filters change
-    setHasLoadedMore(false);
-    setVisibleLimit(20);
-  }, [search, selectedVisaType, selectedDoc, selectedTime, sortBy, passport]);
-
   useEffect(() => {
     const sentinel = document.getElementById("search-sticky-sentinel");
     if (!sentinel) return;
@@ -466,7 +418,6 @@ export function VisaExplorer() {
       ([entry]) => {
         if (!entry) return;
         const stuck = !entry.isIntersecting && entry.boundingClientRect.top <= 0;
-        setIsSticky(stuck);
         window.dispatchEvent(new CustomEvent("search-sticky-change", { detail: stuck }));
       },
       { threshold: 0 },
@@ -492,7 +443,6 @@ export function VisaExplorer() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setIsFilterOpen(false);
-        setActiveDropdown(null);
         setSelectedVisaForApply(null);
       }
     };
@@ -659,7 +609,6 @@ export function VisaExplorer() {
       result = result.filter((v) => {
         const docCat = getVisaDocumentCategory(
           v.name,
-          v.visaType,
           getPassportEligibility(v.name, passport, v.visaType),
         );
         return docCat === selectedDoc;

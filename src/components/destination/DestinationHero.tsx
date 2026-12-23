@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import {
-  ArrowRight,
   ArrowDown,
   FileText,
   Calendar,
@@ -14,6 +13,8 @@ import { DestinationData } from "@/data/destinations/types";
 import { VisaOnArrivalStamp } from "./VisaOnArrivalStamp";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { openWhatsAppChat } from "@/utils/whatsapp";
+import { scrollToTarget } from "@/lib/scrollTo";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 
 interface DestinationHeroProps {
   data: DestinationData;
@@ -30,26 +31,23 @@ const iconMap = {
 };
 
 export function DestinationHero({ data, onStartClick }: DestinationHeroProps) {
+  const reducedMotion = useReducedMotion();
   const [carouselIdx, setCarouselIdx] = useState(0);
   const images = data.hero.carouselImages;
 
   // Automatic slide transition for the destination card carousel
   useEffect(() => {
-    if (!images || images.length === 0) return;
+    if (reducedMotion || !images || images.length === 0) return;
     const timer = setInterval(() => {
       setCarouselIdx((prev) => (prev + 1) % images.length);
     }, 3500);
     return () => clearInterval(timer);
-  }, [images]);
+  }, [images, reducedMotion]);
 
   const handleRequirementsClick = () => {
     const el = document.getElementById("destination-snapshot");
     if (el) {
-      if (window.__lenis) {
-        window.__lenis.scrollTo(el, { duration: 1.2 });
-      } else {
-        el.scrollIntoView();
-      }
+      scrollToTarget(el);
     }
   };
 

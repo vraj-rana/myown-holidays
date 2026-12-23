@@ -1,7 +1,7 @@
 import { lazy, Suspense, useState, useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { Phone } from "lucide-react";
-import logoAsset from "@/assets/myown-logo.png";
+import logoAsset from "@/assets/myown-logo.webp";
 
 const LazyVisaExplorer = lazy(() =>
   import("./VisaExplorer").then((m) => ({ default: m.VisaExplorer })),

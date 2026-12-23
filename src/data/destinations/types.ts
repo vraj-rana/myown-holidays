@@ -25,12 +25,6 @@ interface JourneyStep {
   tip: string;
 }
 
-interface DocumentItem {
-  id: string;
-  name: string;
-  description: string;
-}
-
 interface VerificationQA {
   id: number;
   question: string;

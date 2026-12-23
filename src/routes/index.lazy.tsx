@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, lazy, Suspense, type ReactNode } from "rea
 import { createLazyFileRoute } from "@tanstack/react-router";
 import { SiteNav } from "@/components/SiteNav";
 import { HeroWindow } from "@/components/HeroWindow";
+import { scrollToTarget } from "@/lib/scrollTo";
 
 const ScrollMorphGallery = lazy(() =>
   import("@/components/ScrollMorphGallery").then((m) => ({ default: m.ScrollMorphGallery })),
@@ -33,7 +34,7 @@ function LazyOnView({ children, minHeight }: { children: ReactNode; minHeight: s
           observer.disconnect();
         }
       },
-      { rootMargin: "500px" },
+      { rootMargin: "1500px" },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -63,18 +64,7 @@ function Index() {
             const targetEl = document.getElementById(targetId);
             if (targetEl) {
               e.preventDefault();
-              const lenis = (
-                window as unknown as {
-                  __lenis?: {
-                    scrollTo: (target: HTMLElement, options?: { duration?: number }) => void;
-                  };
-                }
-              ).__lenis;
-              if (lenis) {
-                lenis.scrollTo(targetEl, { duration: 1.2 });
-              } else {
-                targetEl.scrollIntoView();
-              }
+              scrollToTarget(targetEl);
             }
           }
         }
@@ -87,9 +77,9 @@ function Index() {
   return (
     <main className="relative bg-background">
       <HeroWindow />
-      <LazyOnView minHeight="400vh">
+      <Suspense fallback={<div id="gallery" style={{ minHeight: "400vh" }} />}>
         <ScrollMorphGallery />
-      </LazyOnView>
+      </Suspense>
       <LazyOnView minHeight="500px">
         <Countries />
       </LazyOnView>

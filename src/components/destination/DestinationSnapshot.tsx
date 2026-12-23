@@ -1,4 +1,3 @@
-import { Globe, FileText, Fingerprint, Award, FileCheck } from "lucide-react";
 import { DestinationData } from "@/data/destinations/types";
 
 interface DestinationSnapshotProps {

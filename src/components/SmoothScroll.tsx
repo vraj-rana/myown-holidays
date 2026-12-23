@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "@tanstack/react-router";
 import type Lenis from "lenis";
-import { scheduleAfterLcp, yieldToMain } from "@/lib/afterLcp";
 
 declare global {
   interface Window {
@@ -32,6 +31,7 @@ export function SmoothScroll() {
     let refreshTimer: ReturnType<typeof setTimeout> | null = null;
     let resizeHandler: (() => void) | null = null;
     let lenisInstance: Lenis | null = null;
+    let removeTicker: (() => void) | null = null;
 
     const init = async () => {
       try {
@@ -42,27 +42,15 @@ export function SmoothScroll() {
         ]);
 
         if (isCancelled) return;
-        await yieldToMain();
-        if (isCancelled) return;
-
         gsap.registerPlugin(ScrollTrigger);
-        ScrollTrigger.defaults({
-          scrub: 1.2,
-        });
-
-        await yieldToMain();
-        if (isCancelled) return;
 
         const lenis = new LenisConstructor({
-          duration: 1.2,
-          easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          lerp: 0.075,
           orientation: "vertical",
           gestureOrientation: "vertical",
           smoothWheel: true,
-          wheelMultiplier: 1.0,
-          touchMultiplier: 1.6,
-          syncTouch: true,
-          syncTouchLerp: 0.08,
+          wheelMultiplier: 0.85,
+          syncTouch: false,
           infinite: false,
           autoResize: true,
         });
@@ -79,7 +67,9 @@ export function SmoothScroll() {
           lenis.raf(time * 1000);
         };
         gsap.ticker.add(onTick);
-        gsap.ticker.lagSmoothing(0);
+        removeTicker = () => {
+          if (onTick) gsap.ticker.remove(onTick);
+        };
 
         refreshTimer = setTimeout(() => {
           ScrollTrigger.refresh();
@@ -95,19 +85,14 @@ export function SmoothScroll() {
       }
     };
 
-    const cancelSchedule = scheduleAfterLcp(() => {
-      void init();
-    });
+    void init();
 
     return () => {
       isCancelled = true;
-      cancelSchedule();
       if (refreshTimer) clearTimeout(refreshTimer);
       if (resizeHandler) window.removeEventListener("resize", resizeHandler);
       if (lenisInstance) {
-        import("gsap").then(({ gsap }) => {
-          if (onTick) gsap.ticker.remove(onTick);
-        });
+        removeTicker?.();
         lenisInstance.destroy();
         delete window.__lenis;
         lenisRef.current = null;

@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Compass, FileText, CheckCircle, Award, Info, Calendar } from "lucide-react";
 import { DestinationData } from "@/data/destinations/types";
+import { scrollToTarget } from "@/lib/scrollTo";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 
 interface DestinationJourneyStackProps {
   data: DestinationData;
@@ -464,12 +466,15 @@ function renderIllustration(stepNumber: string) {
 }
 
 export function DestinationJourneyStack({ data }: DestinationJourneyStackProps) {
+  const reducedMotion = useReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [activeStep, setActiveStep] = useState(0);
   const [openMobileStep, setOpenMobileStep] = useState<string | null>("01");
   const steps = data.journey.steps;
 
   useEffect(() => {
+    if (reducedMotion) return;
     let rafId: number | null = null;
 
     const handleScroll = () => {
@@ -480,29 +485,59 @@ export function DestinationJourneyStack({ data }: DestinationJourneyStackProps) 
         const rect = containerRef.current.getBoundingClientRect();
         const viewHeight = window.innerHeight;
 
-        if (rect.top <= 0 && rect.bottom >= viewHeight) {
-          const totalScrollable = rect.height - viewHeight;
-          const currentScrolled = -rect.top;
-          const progress = currentScrolled / totalScrollable;
-          const stepIndex = Math.min(
-            steps.length - 1,
-            Math.max(0, Math.floor(progress * steps.length)),
-          );
-          setActiveStep(stepIndex);
-        } else if (rect.top > 0) {
-          setActiveStep(0);
-        } else if (rect.bottom < viewHeight) {
-          setActiveStep(steps.length - 1);
-        }
+        const totalScrollable = Math.max(1, rect.height - viewHeight);
+        const progress = Math.min(1, Math.max(0, -rect.top / totalScrollable));
+        const position = progress * Math.max(0, steps.length - 1);
+        setActiveStep(Math.round(position));
+
+        cardRefs.current.forEach((card, index) => {
+          if (!card) return;
+          const diff = index - position;
+          const older = diff < 0;
+          const opacity = older ? Math.max(0, 1 + diff * 0.4) : Math.max(0, 1 - diff * 0.55);
+          const scale = older ? Math.max(0.7, 1 + diff * 0.08) : Math.max(0.7, 1 - diff * 0.05);
+          const y = older ? diff * 120 : diff * 20;
+          const rotate = older ? diff * 8 : diff;
+          card.style.transform = `translate3d(0, ${y}px, 0) scale(${scale}) rotate(${rotate}deg)`;
+          card.style.opacity = String(opacity);
+          card.style.zIndex = String(50 - Math.round(Math.abs(diff) * 10));
+          card.style.pointerEvents = index === Math.round(position) ? "auto" : "none";
+        });
       });
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+    handleScroll();
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
       if (rafId !== null) cancelAnimationFrame(rafId);
     };
-  }, [steps.length]);
+  }, [steps.length, reducedMotion]);
+
+  if (reducedMotion) {
+    return (
+      <section
+        id="journey-stack"
+        className="bg-background px-6 py-16 text-[#082052]"
+        data-nav-theme="light"
+      >
+        <h2 className="text-3xl font-semibold font-display">{data.journey.title}</h2>
+        <p className="mt-3">{data.journey.subtitle}</p>
+        <ol className="mt-8 grid gap-4">
+          {steps.map((step) => (
+            <li key={step.number} className="rounded-2xl border border-[#082052]/15 p-5">
+              <h3 className="font-bold">
+                {step.number} · {step.title}
+              </h3>
+              <p className="mt-2">{step.description}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    );
+  }
 
   return (
     <div
@@ -543,9 +578,9 @@ export function DestinationJourneyStack({ data }: DestinationJourneyStackProps) 
                       const rect = containerRef.current.getBoundingClientRect();
                       const viewHeight = window.innerHeight;
                       const scrollY = window.scrollY;
-                      const progress = idx / steps.length;
+                      const progress = idx / Math.max(1, steps.length - 1);
                       const targetY = scrollY + rect.top + progress * (rect.height - viewHeight);
-                      window.scrollTo({ top: targetY, behavior: "smooth" });
+                      scrollToTarget(targetY);
                     }}
                     className="group text-left focus:outline-none cursor-pointer"
                   >
@@ -642,38 +677,17 @@ export function DestinationJourneyStack({ data }: DestinationJourneyStackProps) 
                 const Icon = icons[step.number] || Compass;
                 const isActive = idx === activeStep;
 
-                // Stack layout physics calculations
-                const diff = idx - activeStep;
-                const isOlder = diff < 0;
-
-                const opacity = isActive
-                  ? 1
-                  : isOlder
-                    ? Math.max(0, 1 + diff * 0.4)
-                    : Math.max(0, 0.45 - diff * 0.15);
-
-                const scale = isActive ? 1 : isOlder ? 1 + diff * 0.08 : 1 - diff * 0.05;
-
-                const translateY = isActive ? 0 : isOlder ? diff * 120 : diff * 20;
-
-                const rotate = isActive ? 0 : isOlder ? diff * 8 : diff * 1;
-
-                const zIndex = 50 - Math.abs(diff);
-
                 return (
                   <div
                     key={step.number}
-                    className={`absolute left-0 right-0 w-full rounded-3xl p-8 text-left border-2 grid grid-cols-[1.1fr_0.9fr] gap-6 h-[370px] transition-all duration-700 ease-cinema shadow-md select-none ${
+                    ref={(el) => {
+                      cardRefs.current[idx] = el;
+                    }}
+                    className={`absolute left-0 right-0 w-full rounded-3xl p-8 text-left border-2 grid grid-cols-[1.1fr_0.9fr] gap-6 h-[370px] transition-colors duration-300 shadow-md select-none ${
                       isActive
                         ? "bg-white border-[#082052] ring-4 ring-[#082052]/10 shadow-xl shadow-[#082052]/10 text-[#082052]"
                         : "bg-[#F8F0E5] border-[#082052]/10 text-[#082052]/80"
                     }`}
-                    style={{
-                      transform: `translateY(${translateY}px) scale(${scale}) rotate(${rotate}deg)`,
-                      opacity,
-                      zIndex,
-                      pointerEvents: isActive ? "auto" : "none",
-                    }}
                   >
                     {/* Left details inside card */}
                     <div className="flex flex-col justify-center h-full pr-2">

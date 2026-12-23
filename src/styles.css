@@ -25,15 +25,7 @@
 @font-face {
   font-family: "Manrope";
   src: url("/fonts/manrope-400.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "Manrope";
-  src: url("/fonts/manrope-600.woff2") format("woff2");
-  font-weight: 600;
+  font-weight: 400 600;
   font-display: swap;
   font-style: normal;
 }
@@ -239,22 +231,6 @@
   font-family: "Clash Display", "Clash Display Fallback", ui-sans-serif, system-ui, sans-serif !important;
   font-weight: 700 !important;
 }
-.font-clash-semibold {
-  font-family: "Clash Display", "Clash Display Fallback", ui-sans-serif, system-ui, sans-serif !important;
-  font-weight: 600 !important;
-}
-.font-clash-medium {
-  font-family: "Clash Display", "Clash Display Fallback", ui-sans-serif, system-ui, sans-serif !important;
-  font-weight: 500 !important;
-}
-.font-clash-regular {
-  font-family: "Clash Display", "Clash Display Fallback", ui-sans-serif, system-ui, sans-serif !important;
-  font-weight: 400 !important;
-}
-.font-clash-light {
-  font-family: "Clash Display", "Clash Display Fallback", ui-sans-serif, system-ui, sans-serif !important;
-  font-weight: 300 !important;
-}
 
 /* Minimal replacement for tw-animate-css utilities actually used in components */
 @keyframes ui-fade-in {
@@ -302,13 +278,6 @@
 }
 
 /* Jesko-style geometric display type: tight, heavy, optically large */
-@utility display-xl {
-  font-family: var(--font-display);
-  font-weight: 500;
-  line-height: 0.92;
-  letter-spacing: -0.035em;
-}
-
 @utility display-md {
   font-family: var(--font-display);
   font-weight: 500;
@@ -328,10 +297,6 @@
   animation: rise-in 1.2s var(--ease-cinema) both;
 }
 
-@utility hairline {
-  border-top: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent);
-}
-
 @keyframes rise-in {
   from {
     opacity: 0;
@@ -343,46 +308,10 @@
   }
 }
 
-@utility mesh-glow {
-  background:
-    radial-gradient(circle at 10% 20%, oklch(0.55 0.09 235 / 7%) 0%, transparent 40%),
-    radial-gradient(circle at 90% 80%, oklch(0.5 0.022 66 / 7%) 0%, transparent 40%);
-}
-
 @utility glassmorphic {
   background: color-mix(in oklab, var(--card) 68%, transparent);
   border: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent);
   backdrop-filter: blur(12px) saturate(110%);
-}
-
-@utility hover-glow {
-  transition: all 0.5s var(--ease-cinema);
-  &:hover {
-    border-color: color-mix(in oklab, var(--primary) 35%, transparent);
-    box-shadow: 0 10px 30px -10px color-mix(in oklab, var(--primary) 12%, transparent);
-  }
-}
-
-@keyframes cloud-drift-horizontal {
-  0% {
-    background-position: 0% 0%;
-  }
-  100% {
-    background-position: 200% 0%;
-  }
-}
-
-@utility cloud-drift-bg {
-  background-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.03) 25%,
-    rgba(255, 255, 255, 0.08) 50%,
-    rgba(255, 255, 255, 0.03) 75%,
-    transparent 100%
-  );
-  background-size: 200% 100%;
-  animation: cloud-drift-horizontal 12s linear infinite;
 }
 
 @keyframes shine-continuous {
@@ -593,6 +522,30 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  #home {
+    height: auto;
+  }
+
+  #home > .sticky {
+    position: relative;
+    min-height: 100svh;
+  }
+
+  #brand-logo {
+    top: 1rem !important;
+    left: clamp(1rem, 4vw, 4rem) !important;
+    width: 60px !important;
+    transform: none !important;
+    will-change: auto;
+  }
+
+  *:not(.flight-magnet-btn) {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
   .flight-magnet-btn.go .flight-magnet-ch i,
   .flight-magnet-btn.go .flight-magnet-plane {
     animation: none;

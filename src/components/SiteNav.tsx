@@ -1,7 +1,7 @@
 import { useEffect, useState, useMemo } from "react";
 import { useLocation, Link } from "@tanstack/react-router";
-import { Search, ChevronDown, BadgeCheck, Menu, X, Phone, Globe2, MapPin } from "lucide-react";
-import logoAsset from "@/assets/myown-logo.png";
+import { Search, ChevronDown, BadgeCheck, Menu, X, Globe2, MapPin } from "lucide-react";
+import logoAsset from "@/assets/myown-logo.webp";
 import {
   VISAS,
   getVisaDocumentCategory,
@@ -50,7 +50,6 @@ export function SiteNav() {
     for (const v of VISAS) {
       const cat = getVisaDocumentCategory(
         v.name,
-        v.visaType,
         getPassportEligibility(v.name, passport, v.visaType),
       );
       if (counts[cat] !== undefined) {

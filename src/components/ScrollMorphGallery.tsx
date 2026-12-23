@@ -1,8 +1,8 @@
-import React, { useState, useEffect, useMemo, useRef, useCallback } from "react";
+import { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { VISAS, Visa } from "@/data/visas";
-
-export type AnimationPhase = "scatter" | "line" | "circle" | "bottom-strip";
+import { useReducedMotion } from "@/lib/useReducedMotion";
+import { scrollToTarget } from "@/lib/scrollTo";
 
 const IMG_WIDTH = 68;
 const IMG_HEIGHT = 96;
@@ -87,6 +87,7 @@ const lerp = (start: number, end: number, t: number) => start * (1 - t) + end * 
 const clamp = (val: number, min: number, max: number) => Math.min(Math.max(val, min), max);
 
 export function ScrollMorphGallery() {
+  const reducedMotion = useReducedMotion();
   const navigate = useNavigate();
   const sectionRef = useRef<HTMLElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -95,27 +96,14 @@ export function ScrollMorphGallery() {
   const arcContentRef = useRef<HTMLDivElement>(null);
 
   const [hasEnteredView, setHasEnteredView] = useState(false);
-  const [introPhase, setIntroPhase] = useState<AnimationPhase>("scatter");
 
   // Take the first 20 countries from the visas database
   const visaItems = useMemo(() => VISAS.slice(0, TOTAL_IMAGES), []);
-
-  // Scatter positions
-  const scatterPositions = useMemo(() => {
-    return visaItems.map(() => ({
-      x: (Math.random() - 0.5) * 1400,
-      y: (Math.random() - 0.5) * 900,
-      rotation: (Math.random() - 0.5) * 180,
-      scale: 0.6,
-      opacity: 0,
-    }));
-  }, [visaItems]);
 
   // Keep latest mutable animation states
   const animState = useRef({
     smoothProgress: 0,
     parallaxX: 0,
-    introPhase: "scatter" as AnimationPhase,
     containerWidth: 0,
     containerHeight: 0,
   });
@@ -129,18 +117,7 @@ export function ScrollMorphGallery() {
       } else {
         const el = document.getElementById("countries");
         if (el) {
-          const lenis = (
-            window as unknown as {
-              __lenis?: {
-                scrollTo: (target: HTMLElement, options?: { duration?: number }) => void;
-              };
-            }
-          ).__lenis;
-          if (lenis) {
-            lenis.scrollTo(el, { duration: 1.2 });
-          } else {
-            el.scrollIntoView();
-          }
+          scrollToTarget(el);
         }
       }
     },
@@ -158,7 +135,7 @@ export function ScrollMorphGallery() {
           setHasEnteredView(true);
         }
       },
-      { threshold: 0.15 },
+      { rootMargin: "100% 0px", threshold: 0 },
     );
 
     observer.observe(el);
@@ -167,45 +144,11 @@ export function ScrollMorphGallery() {
 
   // Execute frame calculation and direct transform updates
   const renderCards = useCallback(() => {
-    const {
-      introPhase: phase,
-      containerWidth,
-      containerHeight,
-      smoothProgress,
-      parallaxX,
-    } = animState.current;
+    const { containerWidth, containerHeight, smoothProgress, parallaxX } = animState.current;
     const cards = cardElementsRef.current;
     if (!cards || cards.length === 0 || containerWidth === 0) return;
 
-    // 1. Scatter Phase
-    if (phase === "scatter") {
-      cards.forEach((card, i) => {
-        if (!card) return;
-        const s = scatterPositions[i] || { x: 0, y: 0, rotation: 0, scale: 0.6, opacity: 0 };
-        card.style.transform = `translate3d(${s.x}px, ${s.y}px, 0) rotate(${s.rotation}deg) scale(${s.scale})`;
-        card.style.opacity = `${s.opacity}`;
-      });
-      if (introTitleRef.current) introTitleRef.current.style.opacity = "0";
-      if (arcContentRef.current) arcContentRef.current.style.opacity = "0";
-      return;
-    }
-
-    // 2. Line Phase
-    if (phase === "line") {
-      const lineSpacing = 82;
-      const lineTotalWidth = TOTAL_IMAGES * lineSpacing;
-      cards.forEach((card, i) => {
-        if (!card) return;
-        const lineX = i * lineSpacing - lineTotalWidth / 2;
-        card.style.transform = `translate3d(${lineX}px, 0px, 0) rotate(0deg) scale(1)`;
-        card.style.opacity = "1";
-      });
-      if (introTitleRef.current) introTitleRef.current.style.opacity = "0";
-      if (arcContentRef.current) arcContentRef.current.style.opacity = "0";
-      return;
-    }
-
-    // 3. Circle Phase & Morph into Bottom Arc
+    // Circle Phase & Morph into Bottom Arc
     const isMobile = containerWidth < 768;
     const minDimension = Math.min(containerWidth, containerHeight);
 
@@ -265,7 +208,7 @@ export function ScrollMorphGallery() {
 
     // Intro Title Opacity & Scale
     if (introTitleRef.current) {
-      if (phase === "circle" && morphProgress < 0.6) {
+      if (morphProgress < 0.6) {
         const titleOpacity = Math.max(0, 1 - morphProgress * 1.8);
         introTitleRef.current.style.opacity = `${titleOpacity}`;
         introTitleRef.current.style.transform = `scale(1)`;
@@ -285,7 +228,7 @@ export function ScrollMorphGallery() {
         arcContentRef.current.style.transform = `translateY(25px)`;
       }
     }
-  }, [scatterPositions]);
+  }, []);
 
   // Measure container dimensions
   useEffect(() => {
@@ -303,110 +246,11 @@ export function ScrollMorphGallery() {
     observer.observe(containerRef.current);
 
     return () => observer.disconnect();
-  }, [renderCards]);
-
-  // Intro sequence timers and spring animation: deferred until section enters viewport
-  useEffect(() => {
-    if (!hasEnteredView) {
-      renderCards();
-      return;
-    }
-
-    let isCancelled = false;
-    let timer1: ReturnType<typeof setTimeout>;
-    let timer2: ReturnType<typeof setTimeout>;
-    let ctx: { revert: () => void } | null = null;
-
-    import("gsap").then(({ gsap }) => {
-      if (isCancelled) return;
-
-      ctx = gsap.context(() => {
-        const cards = cardElementsRef.current;
-        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (reduceMotion) {
-          animState.current.introPhase = "circle";
-          setIntroPhase("circle");
-          renderCards();
-          return;
-        }
-
-        // Transition from scatter to line
-        timer1 = setTimeout(() => {
-          if (isCancelled) return;
-          animState.current.introPhase = "line";
-          setIntroPhase("line");
-
-          const lineSpacing = 82;
-          const lineTotalWidth = TOTAL_IMAGES * lineSpacing;
-          cards.forEach((card, i) => {
-            if (!card) return;
-            const lineX = i * lineSpacing - lineTotalWidth / 2;
-            gsap.to(card, {
-              x: lineX,
-              y: 0,
-              rotation: 0,
-              scale: 1,
-              opacity: 1,
-              duration: 0.7,
-              ease: "power2.out",
-              overwrite: "auto",
-            });
-          });
-        }, 150);
-
-        // Transition from line to circle
-        timer2 = setTimeout(() => {
-          if (isCancelled) return;
-          animState.current.introPhase = "circle";
-          setIntroPhase("circle");
-
-          const width = animState.current.containerWidth || window.innerWidth;
-          const height = animState.current.containerHeight || window.innerHeight;
-          const minDimension = Math.min(width, height);
-          const circleRadius = Math.min(minDimension * 0.4, 390);
-
-          cards.forEach((card, i) => {
-            if (!card) return;
-            const circleAngle = (i / TOTAL_IMAGES) * 360;
-            const circleRad = (circleAngle * Math.PI) / 180;
-            const targetX = Math.cos(circleRad) * circleRadius;
-            const targetY = Math.sin(circleRad) * circleRadius;
-
-            gsap.to(card, {
-              x: targetX,
-              y: targetY,
-              rotation: circleAngle + 90,
-              scale: 1,
-              opacity: 1,
-              duration: 0.9,
-              ease: "power2.out",
-              overwrite: "auto",
-            });
-          });
-
-          if (introTitleRef.current) {
-            gsap.to(introTitleRef.current, {
-              opacity: 1,
-              scale: 1,
-              duration: 0.8,
-              ease: "power2.out",
-            });
-          }
-        }, 650);
-      }, containerRef);
-    });
-
-    return () => {
-      isCancelled = true;
-      clearTimeout(timer1);
-      clearTimeout(timer2);
-      if (ctx) ctx.revert();
-    };
-  }, [hasEnteredView, renderCards]);
+  }, [renderCards, reducedMotion]);
 
   // Setup GSAP ScrollTrigger for smooth scrub morphing across 400vh
   useEffect(() => {
-    if (!sectionRef.current || !hasEnteredView) return;
+    if (!sectionRef.current || reducedMotion) return;
 
     let isCancelled = false;
     let ctx: { revert: () => void } | null = null;
@@ -417,16 +261,20 @@ export function ScrollMorphGallery() {
         gsap.registerPlugin(ScrollTrigger);
 
         ctx = gsap.context(() => {
-          ScrollTrigger.create({
-            trigger: sectionRef.current,
-            start: "top top",
-            end: "bottom bottom",
-            scrub: 1.5,
-            onUpdate: (self) => {
-              if (animState.current.introPhase === "circle") {
-                animState.current.smoothProgress = self.progress;
-                renderCards();
-              }
+          const progress = { value: 0 };
+          gsap.to(progress, {
+            value: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top top",
+              end: "bottom bottom",
+              scrub: 0.7,
+              invalidateOnRefresh: true,
+            },
+            onUpdate: () => {
+              animState.current.smoothProgress = progress.value;
+              renderCards();
             },
           });
         }, sectionRef);
@@ -437,7 +285,7 @@ export function ScrollMorphGallery() {
       isCancelled = true;
       if (ctx) ctx.revert();
     };
-  }, [hasEnteredView, renderCards]);
+  }, [renderCards, reducedMotion]);
 
   // Mouse Parallax across container
   useEffect(() => {
@@ -453,7 +301,6 @@ export function ScrollMorphGallery() {
 
       ctx = gsap.context(() => {
         mouseHandler = (e: MouseEvent) => {
-          if (animState.current.introPhase !== "circle") return;
           const rect = container.getBoundingClientRect();
           const relativeX = e.clientX - rect.left;
           const normalizedX = (relativeX / rect.width) * 2 - 1;
@@ -485,6 +332,36 @@ export function ScrollMorphGallery() {
     };
   }, [hasEnteredView, renderCards]);
 
+  if (reducedMotion) {
+    return (
+      <section
+        id="gallery"
+        className="bg-[#F8F0E5] px-6 py-16 text-[#082052]"
+        data-nav-theme="light"
+      >
+        <h2 className="mb-8 text-3xl font-bold font-display">Explore Visa Destinations</h2>
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+          {visaItems.map((visa) => (
+            <button
+              key={visa.name}
+              type="button"
+              onClick={() => handleSelectVisa(visa)}
+              className="overflow-hidden rounded-xl bg-white text-left font-semibold"
+            >
+              <img
+                src={visa.img}
+                alt=""
+                loading="lazy"
+                className="aspect-[4/3] w-full object-cover"
+              />
+              <span className="block p-3">{visa.name}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section
       id="gallery"
@@ -503,11 +380,11 @@ export function ScrollMorphGallery() {
           aria-hidden="true"
         />
 
-        {/* Phase 1 & 2 Intro Text (Fades out when morphing to arc) */}
+        {/* Circle Phase Intro Text (Fades out when morphing to arc) */}
         <div className="absolute z-0 flex flex-col items-center justify-center text-center pointer-events-none top-1/2 -translate-y-1/2 px-4">
           <h2
             ref={introTitleRef}
-            style={{ opacity: 0, transform: "scale(0.95)", willChange: "opacity, transform" }}
+            style={{ opacity: 1, transform: "scale(1)", willChange: "opacity, transform" }}
             className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-[#082052] font-display uppercase"
           >
             40+ Global Destinations

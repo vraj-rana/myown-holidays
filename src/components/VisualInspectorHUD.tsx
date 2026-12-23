@@ -13,7 +13,6 @@ import {
   X,
   ChevronDown,
   ChevronUp,
-  Sliders,
   Sparkles,
 } from "lucide-react";
 
@@ -39,7 +38,6 @@ export function VisualInspectorHUD() {
   const [posX, setPosX] = useState(0);
   const [posY, setPosY] = useState(0);
   const [opacity, setOpacity] = useState(100);
-  const [color, setColor] = useState("#ffffff");
 
   const [copied, setCopied] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);

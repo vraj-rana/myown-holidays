@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { scrollToTarget } from "@/lib/scrollTo";
 
 interface MagneticFlightButtonProps {
   text?: string;
@@ -160,13 +161,7 @@ export function MagneticFlightButton({
     if (href && href.startsWith("#")) {
       e.preventDefault();
       const target = document.querySelector(href);
-      if (window.__lenis) {
-        window.__lenis.scrollTo((target as HTMLElement) || href, { duration: 1.2 });
-      } else if (target) {
-        (target as HTMLElement).scrollIntoView();
-      } else {
-        window.scrollTo({ top: window.innerHeight * 1.5 });
-      }
+      scrollToTarget((target as HTMLElement | null) || window.innerHeight * 1.5);
     }
   };
 

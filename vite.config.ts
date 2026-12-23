@@ -155,8 +155,6 @@ export default defineConfig(async ({ command }): Promise<UserConfig> => {
         "react-dom",
         "react/jsx-runtime",
         "react/jsx-dev-runtime",
-        "@tanstack/react-query",
-        "@tanstack/query-core",
       ],
     },
     optimizeDeps: {
@@ -189,9 +187,7 @@ export default defineConfig(async ({ command }): Promise<UserConfig> => {
             }
             if (
               normalized.includes("/node_modules/@tanstack/react-router/") ||
-              normalized.includes("/node_modules/@tanstack/router-core/") ||
-              normalized.includes("/node_modules/@tanstack/react-query/") ||
-              normalized.includes("/node_modules/@tanstack/query-core/")
+              normalized.includes("/node_modules/@tanstack/router-core/")
             ) {
               return "vendor-tanstack";
             }
